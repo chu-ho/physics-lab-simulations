@@ -12,19 +12,18 @@ const LibraryHighlights = {
     { id: 'two-charges', note: '電場、電力線與等位線' }
   ],
   recent: [
-    { id: 'waveplate', date: '2026-11-24', note: '新增' },
-    { id: 'michelson', date: '2026-11-24', note: '新增' },
-    { id: 'newton-rings', date: '2026-11-24', note: '新增' },
-    { id: 'em-wave', date: '2026-11-22', note: '新增' },
-    { id: 'xray-bragg', date: '2026-11-22', note: '新增' },
-    { id: 'millikan-oil-drop', date: '2026-11-22', note: '新增' },
-    { id: 'cathode-ray', date: '2026-11-22', note: '新增' },
-    { id: 'current-balance', date: '2026-11-22', note: '新增' },
-    { id: 'emf-power', date: '2026-11-22', note: '新增' },
-    { id: 'gravitation-g', date: '2026-11-22', note: '新增' },
-    { id: 'power-hoist', date: '2026-11-22', note: '新增' },
-    { id: 'measurement-uncertainty', date: '2026-11-22', note: '新增' },
-    { id: 'dimensional-analysis', date: '2026-11-22', note: '新增' }
+    { id: 'ripple-tank', date: '2026-11-29', note: '新增' },
+    { id: 'beats', date: '2026-11-29', note: '新增' },
+    { id: 'melde-string', date: '2026-11-29', note: '新增' },
+    { id: 'tuning-fork-resonance', date: '2026-11-29', note: '新增' },
+    { id: 'wheatstone-bridge', date: '2026-11-29', note: '新增' },
+    { id: 'kirchhoff-loops', date: '2026-11-29', note: '新增' },
+    { id: 'joule-heating', date: '2026-11-29', note: '新增' },
+    { id: 'meter-conversion', date: '2026-11-29', note: '新增' },
+    { id: 'internal-resistance', date: '2026-11-29', note: '新增' },
+    { id: 'vernier-micrometer', date: '2026-11-29', note: '新增' },
+    { id: 'ticker-tape', date: '2026-11-29', note: '新增' },
+    { id: 'force-table', date: '2026-11-29', note: '新增' }
   ]
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = { LibraryHighlights };

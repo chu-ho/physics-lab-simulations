@@ -218,6 +218,7 @@
 24 題依[學習地圖計畫](docs/plans/2026-11-05-physics-learning-map.md)補齊十九分支，每題附預測、操作、核對觀察及換情境題。
 
 - 熱學：`pv-path`（兩路徑的功、熱與內能，可閉合循環）、`carnot-engine`（理想氣體可逆循環與效率上限）。
+- 靜電學補強（電位、電場概念）：`charge-landscape`（多電荷電力線、等位線、電位／qV 位能地形與試探電荷 K + qV 守恆）、`equipotential-mapping`（導電紙 Laplace 數值解、絕緣紙緣、檢流計零點描等位線）、`uniform-field-work`（平行板間四種路徑與閉合路徑，作功與路徑無關）、`conductor-spheres`（兩導體球鏡像電荷精確解、導體等電位與表面電荷密度、導線連接的電荷重分配）、`dipole-torque`（均勻電場中的電偶極：淨力零、力矩、位能、大角度週期與阻尼）。
 - 靜電與電路：`parallel-capacitor`（固定電壓／固定電荷）、`gauss-surface`（點電荷通量與數值積分）、`cathode-ray`（電子加速、平行板偏轉、交叉場速度選擇與湯姆森荷質比）、`circuit-rc`（串並聯與 RC 指數充放電）、`rlc-resonance`（串聯受迫穩態、相位與共振）、`emf-power`（電動勢與內電阻、端電壓、功率分配與最大功率傳輸）。
 - 磁與電磁感應：`wire-magnetic-field`（長直導線磁場與背景場合成）、`charged-particle`（均勻磁場圓周／螺旋）、`current-balance`（載流導線受力 F = IL × B 與電流天平）、`magnetic-induction`（磁通變化與感應電壓）、`eddy-current`（等效環電阻的磁阻尼與能量收支）、`generator-transformer`（交流發電與理想變壓器）、`em-wave`（真空單頻平面電磁波，E、B 與傳播方向及偏振）。
 - 光學：`thin-film`（單層膜雙光束干涉、s／p 偏振）、`optical-polarizers`（馬呂斯定律與三片偏振）、`waveplate`（雙折射波片的偏振態轉換：λ/4、λ/2 片與 Jones 計算）。
@@ -226,4 +227,24 @@
 - 靜力學：`hydrostatic-buoyancy`（靜水壓差與浮力平衡）。
 - 選修補充：`power-hoist`（等功不同時的功率、機械與馬達效率）、`gravitation-g`（卡文迪西扭秤 θeq 與地球 g(h, φ)）、`measurement-uncertainty`（固定種子計時、標準誤、有效數字）、`dimensional-analysis`（指數搜尋 m^a L^b g^c 與單擺預測）。
 
+- 翰林課本實驗補齊：`inertia-first-law`（選修Ⅰ 4-2：以雙斜面理想實驗推論不受力時保持等速直線運動，並比較滑動與滾動）
+- 翰林課本實驗補齊：`force-acceleration`（選修Ⅰ 4-3：固定總質量改變拉力、或固定拉力改變質量，驗證 a ∝ F、a ∝ 1/M，並討論 mg 近似誤差）
+- 翰林課本實驗補齊：`centripetal-stopper`（選修Ⅰ 4-5：甩橡皮塞驗證 T = mω²L 與圓錐角，說明水平轉動只是 M ≫ m 的近似）
+- 翰林課本實驗補齊：`impulse-ft`（選修Ⅱ 1-1：用力感測器的 F–t 圖驗證 ∫F dt = Δp，理解接觸時間與峰值力的取捨及恢復係數）
+- 翰林課本實驗補齊：`gas-laws`（選修Ⅱ 5-1：由 P–V、P–1/V、P–T、V–T 圖理解 PV = nRT，學會用死體積修正線性化並外插得到 0 K）
+- 翰林課本實驗補齊：`powers-of-ten`（必修 2-2：用 10 的次方表示物質的尺度，比較原子、原子核、細胞、地球到宇宙的數量級）
+- 翰林課本實驗補齊：`fundamental-forces`（必修 2-3：電磁力與重力比值約 10³⁶ 且與距離無關；強、弱作用為短程力（Yukawa 示意））
+- 翰林課本實驗補齊：`energy-forms`（必修第 5 章：能量的形式與轉換；電磁制動 ∝ ω 使重物達終端速度，能量收支守恆）
+- 翰林課本實驗補齊：`vernier-micrometer`（選修Ⅰ 1-1：游標尺與螺旋測微器的讀數規則、精度與零點誤差）
+- 翰林課本實驗補齊：`ticker-tape`（選修Ⅰ 2-4：用打點紙帶驗證 Δs = aT²，以及「平均速度 = 時間中點瞬時速度」）
+- 翰林課本實驗補齊：`force-table`（選修Ⅰ 3-1、4-1：用力桌驗證三力平衡、餘弦定理與拉密定理）
+- 翰林課本實驗補齊：`wheatstone-bridge`（選修Ⅴ 1-3：比較 R₁/R₂ = R₃/Rₓ 與 Rₓ = R·l/(L−l)，並討論讀數誤差與靈敏度）
+- 翰林課本實驗補齊：`kirchhoff-loops`（選修Ⅴ 1-4：用節點與迴路定則解出支路電流，並核對電荷守恆與能量守恆）
+- 翰林課本實驗補齊：`joule-heating`（選修Ⅴ 1-5：驗證 Q = I²Rt，討論散熱造成的系統誤差與能量收支）
+- 翰林課本實驗補齊：`meter-conversion`（選修Ⅴ 1-3：用 R_s = I_gR_g/(I − I_g)、R_m = V/I_g − R_g 改裝電表，並分析電表內阻造成的負載誤差）
+- 翰林課本實驗補齊：`internal-resistance`（選修Ⅴ 1-1：由 V = ε − Ir 的 V–I 圖求 ε、r，比較兩種電表接法的系統誤差）
+- 翰林課本實驗補齊：`ripple-tank`（選修Ⅲ 1-6：以水波槽驗證反射角＝入射角、司乃耳定律與單狹縫 a sinθ = λ）
+- 翰林課本實驗補齊：`beats`（選修Ⅲ 1-4：拍頻 |f₁ − f₂|，不等幅時包絡介於 |A₁ ± A₂|）
+- 翰林課本實驗補齊：`melde-string`（選修Ⅲ 1-5：f = nv/(2L)、v = √(Mg/μ)，固定 f、L 時 n√M 為常數）
+- 翰林課本實驗補齊：`tuning-fork-resonance`（選修Ⅲ 2-3：頻率相同才有完全能量轉移，交換週期 2π/(Ω₊ − Ω₋) 與耦合成反比）
 各題均為教學尺度的理想化模型，假設與適用範圍列在實驗側欄。

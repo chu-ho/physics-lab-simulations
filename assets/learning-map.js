@@ -12,13 +12,13 @@ const learningBranches = [
         '運動學',
         '運動學 天文',
         [
-          ['運動圖表與參考系', 'acceleration pursuit river relative-motion incline-shadow'],
+          ['運動圖表與參考系', 'acceleration pursuit river relative-motion incline-shadow ticker-tape'],
           [
             '拋體運動',
             'projectile stairs inclined-projectile vertical airplane-drop safe-parabola shoot-monkey optimal-projectile'
           ],
           ['天體運動與觀察', 'celestial-sphere sun-earth moon-earth sun-earth-moon'],
-          ['測量與不確定度', 'measurement-uncertainty dimensional-analysis']
+          ['測量與不確定度', 'measurement-uncertainty dimensional-analysis powers-of-ten vernier-micrometer']
         ]
       ],
       [
@@ -28,15 +28,15 @@ const learningBranches = [
         [
           [
             '受力與摩擦',
-            'drag friction incline elevator bicycle-friction conveyor-friction atwood table-pulley moving-atwood recoiling-wedge noninertial'
+            'drag friction incline elevator bicycle-friction conveyor-friction atwood table-pulley moving-atwood recoiling-wedge noninertial inertia-first-law force-acceleration'
           ],
           [
             '動量與碰撞',
-            'collision collision-2d ballistic-pendulum projectile-explosion center-of-mass ball-rod rough-bounce rocket ring-ball person-boat'
+            'collision collision-2d ballistic-pendulum projectile-explosion center-of-mass ball-rod rough-bounce rocket ring-ball person-boat impulse-ft'
           ],
           [
             '圓周與轉動',
-            'circular banked conical torque rolling angular-momentum massive-pulley belt-wheels bike-turn half-circle pulled-spool hole-table'
+            'circular banked conical torque rolling angular-momentum massive-pulley belt-wheels bike-turn half-circle pulled-spool hole-table centripetal-stopper'
           ],
           ['萬有引力與軌道', 'orbit binary-stars intercontinental projectile-cone gravitation-g'],
           [
@@ -51,7 +51,7 @@ const learningBranches = [
         '靜力學',
         '靜力學',
         [
-          ['平衡與力矩', 'lever block-stack slip-or-tip self-pull'],
+          ['平衡與力矩', 'lever block-stack slip-or-tip self-pull force-table'],
           ['靜水壓與浮力', 'hydrostatic-buoyancy']
         ]
       ],
@@ -59,14 +59,14 @@ const learningBranches = [
         '1.4',
         '能量',
         '能量與動量',
-        [['作功與能量守恆', 'work energy-track vertical-circle vertical-spring joule-experiment power-hoist']]
+        [['作功與能量守恆', 'work energy-track vertical-circle vertical-spring joule-experiment power-hoist energy-forms']]
       ],
       [
         '1.5',
         '熱力學',
         '熱學',
         [
-          ['氣體狀態與熱過程', 'ideal-gas pv-path adiabatic-pistons'],
+          ['氣體狀態與熱過程', 'ideal-gas pv-path adiabatic-pistons gas-laws'],
           ['微觀熱運動', 'thermal-lattice maxwell-distribution equipartition'],
           ['熱機循環與效率', 'carnot-engine']
         ]
@@ -82,9 +82,9 @@ const learningBranches = [
         '波動的性質',
         '波動 聲音',
         [
-          ['波形與傳播', 'basic-waves wave-function string-interface string-wave-energy wave-polarization'],
-          ['疊加與駐波', 'standing-waves longitudinal-tube two-source-interference resonance-column'],
-          ['聲音與頻譜', 'doppler echo sound-speed vacuum-bell sound-elements violin-fourier fourier-square']
+          ['波形與傳播', 'basic-waves wave-function string-interface string-wave-energy wave-polarization ripple-tank'],
+          ['疊加與駐波', 'standing-waves longitudinal-tube two-source-interference resonance-column beats melde-string'],
+          ['聲音與頻譜', 'doppler echo sound-speed vacuum-bell sound-elements violin-fourier fourier-square tuning-fork-resonance']
         ]
       ],
       [
@@ -126,8 +126,9 @@ const learningBranches = [
         '靜電學',
         '電磁學',
         [
-          ['電荷、電場與電位', 'two-charges'],
-          ['感應與接地', 'electroscope'],
+          ['電荷、電場與電位', 'two-charges charge-landscape equipotential-mapping'],
+          ['電位能與作功', 'uniform-field-work dipole-torque'],
+          ['感應、接地與導體', 'electroscope conductor-spheres'],
           ['通量與高斯定律', 'gauss-surface'],
           ['電容與介電質', 'parallel-capacitor'],
           ['電場中的帶電粒子', 'cathode-ray']
@@ -159,9 +160,9 @@ const learningBranches = [
         '電路學',
         '',
         [
-          ['串並聯與 RC 暫態', 'circuit-rc'],
+          ['串並聯與 RC 暫態', 'circuit-rc wheatstone-bridge kirchhoff-loops meter-conversion'],
           ['交流與 RLC 共振', 'rlc-resonance'],
-          ['電動勢與電功率', 'emf-power']
+          ['電動勢與電功率', 'emf-power joule-heating internal-resistance']
         ]
       ]
     ]
@@ -199,7 +200,7 @@ const learningBranches = [
         '',
         [
           ['核種與半衰期', 'radioactive-decay'],
-          ['結合能與反應能量', 'nuclear-binding']
+          ['結合能與反應能量', 'nuclear-binding fundamental-forces']
         ]
       ]
     ]
@@ -247,6 +248,26 @@ const learningFocus = {
   4.7: ['高中深化', '以多次放射性衰變取樣區分單次結果與統計期望。']
 };
 const aliases = {
+  'ripple-tank': '水波槽 漣波槽 ripple 反射 折射 繞射 單狹縫 惠更斯 次波 包絡 淺水 司乃耳 色散 波前',
+  beats: '拍頻 拍 beats 音叉 疊加 包絡 和差化積 示波器 調音 頻率差',
+  'melde-string': 'Melde 弦振動 駐波 張力 砝碼 滑輪 振動器 共振 波節 腹 線密度 弦波',
+  'tuning-fork-resonance': '共鳴 共鳴箱 音叉 耦合振子 能量交換 失諧 共振 resonance 弱耦合',
+  'wheatstone-bridge': '惠司同 惠斯登 Wheatstone 電橋 滑線電橋 米尺電橋 檢流計 零點法 未知電阻 戴維寧',
+  'kirchhoff-loops': '克希荷夫 Kirchhoff 節點定則 迴路定則 多迴路 網目分析 支路電流 電池充電 KCL KVL',
+  'joule-heating': '焦耳定律 電流熱效應 量熱器 熱功當量 比熱 牛頓冷卻 I²R 電熱',
+  'meter-conversion': '電表改裝 檢流計 分流電阻 倍增電阻 安培計 伏特計 量程 負載誤差 電表內阻 shunt multiplier',
+  'internal-resistance': '內電阻 電動勢 V-I圖 端電壓 最小平方法 線性擬合 電表接法 系統誤差 滑線變阻器',
+  'vernier-micrometer': '游標尺 游標卡尺 螺旋測微器 分厘卡 千分尺 讀數 精度 零點誤差 有效數字 估讀 主尺 套筒 量具 測量',
+  'ticker-tape': '打點計時器 紙帶 計數點 平均速度 瞬時速度 等加速度 v-t圖 x-t圖 逐差法 aT² 滑車 懸掛重物',
+  'force-table': '力桌 力的合成 平衡力 向量和 平行四邊形法 首尾相接 餘弦定理 正弦定理 拉密定理 共點力平衡 砝碼 滑輪',
+  'powers-of-ten': '尺度 數量級 10的次方 科學記號 原子 原子核 質子 光年 天文單位 可觀測宇宙 powers of ten',
+  'fundamental-forces': '四大基本力 基本交互作用 強力 弱力 核力 電磁力 重力 Yukawa 湯川 作用距離 庫侖力',
+  'energy-forms': '能量轉換 能量守恆 發電機 落錘 終端速度 反電動勢 電磁制動 燈泡 摩擦生熱 位能 動能 轉動動能',
+  'inertia-first-law': '伽利略 雙斜面 理想實驗 慣性 第一定律 慣性定律 斜面 滾動 等速直線 摩擦 力學能',
+  'force-acceleration': '牛頓第二定律 F=ma 滑車 力學車 光電閘 滑輪 砝碼 吊盤 加速度 平衡摩擦 線性關係',
+  'centripetal-stopper': '向心力 甩橡皮塞 橡皮塞 玻璃管 圓錐擺 等速圓周運動 週期 張力 角速度',
+  'impulse-ft': '衝量 動量 F-t圖 力感測器 碰撞 緩衝 安全氣囊 恢復係數 彈簧緩衝器 峰值力 接觸時間 impulse momentum',
+  'gas-laws': '波以耳定律 查理定律 給呂薩克 理想氣體 PV=nRT 針筒 壓力計 絕對零度 外插 死體積 等溫 定容 定壓 Boyle Charles',
   michelson: '麥克森 邁克耳孫 干涉儀 數條紋 LIGO',
   'newton-rings': '牛頓環 等厚干涉 空氣楔 劈尖 半波損失',
   elevator: '電梯變重 視重',
@@ -260,6 +281,11 @@ const aliases = {
   'magnetic-induction': '磁鐵穿過線圈 手搖發電',
   'circuit-rc': '燈泡 電容充放電',
   'cathode-ray': '陰極射線管 電子槍 湯姆森 荷質比 速度選擇器',
+  'charge-landscape': '電位地形 位能地形 多個點電荷 四極 試探電荷 能量守恆',
+  'equipotential-mapping': '導電紙 等電位線描繪 檢流計 探針 電極 Laplace',
+  'uniform-field-work': '平行板 均勻電場 作功與路徑無關 保守力 電位差 電位能',
+  'conductor-spheres': '導體 靜電平衡 尖端放電 表面電荷密度 等位體 靜電感應 導線連接',
+  'dipole-torque': '電偶極 偶極矩 力矩 電位能 水分子 微波爐',
   'current-balance': '電流天平 安培力 右手定則',
   'emf-power': '電池 內電阻 端電壓 燈泡亮度 最大功率',
   photoelectric: '光電管 光電子 光電流',
@@ -270,10 +296,35 @@ const aliases = {
 };
 
 const experimentPrerequisites = {
+  'ripple-tank': [['two-source-interference', '先熟悉水面波動的表示法，再看平面波的反射、折射與繞射。']],
+  beats: [['two-source-interference', '先理解波的疊加原理，再看頻率相近的兩個聲波如何形成拍。']],
+  'melde-string': [['standing-waves', '先認識駐波的節與腹，再用張力改變波速找出共振。']],
+  'tuning-fork-resonance': [['resonance-column', '先理解共鳴的概念，再看兩支音叉如何經空氣交換能量。']],
+  'wheatstone-bridge': [['emf-power', '先理解串並聯分壓與端電壓，再看電橋平衡時檢流計兩端等電位。']],
+  'kirchhoff-loops': [['emf-power', '先理解端電壓 V = ε − Ir 與電功率，再解多個電池的支路電流。']],
+  'joule-heating': [['emf-power', '先理解電功率 P = I²R，再用量熱器量出電能轉成的熱。']],
+  'meter-conversion': [['emf-power', '先理解串並聯電阻的分流與分壓，再改裝檢流計。']],
+  'internal-resistance': [['emf-power', '先理解端電壓 V = ε − Ir，再由多組量測擬合出 ε 與 r。']],
+  'vernier-micrometer': [['measurement-uncertainty', '先理解測量都有不確定度，再看儀器的最小刻度決定讀數精度。']],
+  'ticker-tape': [['acceleration', '先理解等加速度直線運動的 x、v、a 關係，再從紙帶點距反推。']],
+  'force-table': [['lever', '先理解靜力平衡的條件，再用力桌檢驗共點力的向量和為零。']],
+  'powers-of-ten': [['dimensional-analysis', '先熟悉單位與數量級，再用 10 的次方比較物體大小。']],
+  'fundamental-forces': [['gravitation-g', '先理解萬有引力，再和電磁力及短程的強、弱作用比較。']],
+  'energy-forms': [['energy-track', '先理解力學能守恆，再追蹤能量如何轉成電能、光與熱。']],
+  'inertia-first-law': [['energy-track', '先理解力學能守恆與位能、動能互換，再推論無摩擦時小球回到同高。']],
+  'force-acceleration': [['atwood', '先理解連體運動 a = Δm·g／總質量，再看滑車與吊盤系統。']],
+  'centripetal-stopper': [['circular', '先理解等速圓周運動的向心加速度，再看重物張力如何提供向心力。']],
+  'impulse-ft': [['collision', '先理解一維碰撞與動量守恆，再用 F–t 圖面積量衝量。']],
+  'gas-laws': [['ideal-gas', '先理解理想氣體分子模型與 PV = nRT，再用針筒與壓力計逐一驗證。']],
   michelson: [['newton-rings', '先看楔形空氣膜的等厚條紋，再把兩面鏡子想成可調厚度的空氣層。']],
   'newton-rings': [['thin-film', '先理解平行薄膜兩道反射光的光程差，再看膜厚隨位置變化時的等厚條紋。']],
   'current-balance': [['wire-magnetic-field', '先確認電流會產生磁場，再看外加磁場對電流的作用力。']],
   'cathode-ray': [['two-charges', '先區分電場、電位和電位能，再看電子經電位差獲得的動能。']],
+  'charge-landscape': [['two-charges', '先看兩個電荷的電力線與等位線，再擴充到多電荷與電位地形。']],
+  'equipotential-mapping': [['charge-landscape', '先知道等位線與電力線互相垂直，再到導電紙上實際描出等位線。']],
+  'uniform-field-work': [['work', '先理解作功 W = F·d，再看電力作功只和起終點電位差有關。']],
+  'conductor-spheres': [['electroscope', '先理解感應與接地，再看導體整體等電位、電荷分布在表面。']],
+  'dipole-torque': [['torque', '先理解力矩與轉動，再看等大反向的兩個電力如何產生力矩。']],
   'charged-particle': [['circular', '先讀向心加速度，再辨認磁力提供的向心分量。']],
   'eddy-current': [['magnetic-induction', '先辨認磁通變化率與感應電壓，再觀察閉合導體的電流。']],
   'generator-transformer': [['magnetic-induction', '先用磁鐵穿線圈理解法拉第定律，再看週期性磁通。']],
@@ -287,6 +338,126 @@ const experimentPrerequisites = {
 };
 
 const learningActivities = {
+  'ripple-tank': [
+    '障礙物轉 45° 時，反射波往哪個方向走？',
+    '模式 0 改角度並開射線標示，讀出反射角。',
+    '反射角等於入射角；模式 1 中 sinθ₁/sinθ₂ 等於 v₁/v₂。',
+    '模式 2 把縫寬由寬調窄，看第一暗紋角怎麼變（sinθ = λ/a）。'
+  ],
+  beats: [
+    'f₁ = 256 Hz、f₂ ≈ 253 Hz 時，每秒有幾拍？',
+    '調夾子質量，看示波器上標出的拍週期。',
+    '拍頻等於 |f₁ − f₂|；振幅比調成 0.5 時，包絡最小值等於 |A₁ − A₂|。',
+    '讓 f₁ = f₂，確認沒有拍。'
+  ],
+  'melde-string': [
+    '3 個腹需要的砝碼是 4 個腹的幾倍？',
+    '開掃描模式並展開圖表，找出各共振峰。',
+    'n√M 固定，波節間距等於 v/(2f)。',
+    '改頻率或弦長，再找一次共振。'
+  ],
+  'tuning-fork-resonance': [
+    '同頻時敲 A，多久後 B 振動最大？',
+    '把耦合強度加倍，看能量交換週期。',
+    '交換週期與耦合成反比；在 B 上加夾子後，B 的最大能量明顯下降。',
+    '把阻尼設為 0，確認總能（含耦合能）守恆。'
+  ],
+  'wheatstone-bridge': [
+    '四電阻電橋中，R₃ 要調到多少，檢流計才歸零？',
+    '拖動 R₃；或切換到滑線電橋並播放，看 I_G 在哪裡變號。',
+    '用零點 l 算 Rₓ = R·l/(L−l)，和真值比較；誤差受 1 mm 讀數限制。',
+    '改 ε 或 R_G：零點位置不變，但零點附近的靈敏度會改變。'
+  ],
+  'kirchhoff-loops': [
+    '哪一條支路的電流會是負的？',
+    '調整 ε₂ 讓右支路電流歸零；看巡行點走完一圈迴路。',
+    '節點流入等於流出；每個迴路 ΣΔV = 0；ε₁I₁ + ε₂I₂ = ΣI²R。',
+    '把左右參數互換，或讓某個電池被充電（εI < 0）。'
+  ],
+  'joule-heating': [
+    '電流加倍時，一開始的升溫率變成幾倍？',
+    '把散熱係數設 0 播放；再打開散熱，並提早關閉電流。',
+    '無散熱時推算比熱 = 4186 J/(kg·K)、J = 4.186 J/cal；有散熱時推算值偏大。',
+    '改水量與量熱器熱容量，觀察冷卻曲線的時間常數 τ = H/k。'
+  ],
+  'meter-conversion': [
+    '分流電阻要比 R_g 大還是小？',
+    '改量程、負載電阻與分壓電阻並播放，電源電壓 8 秒內由 0 升到 ε。',
+    '滿刻度時檢流計電流恰好是 I_g；看負載誤差—電阻圖。',
+    '用伏特計測高電阻分壓時讀數明顯偏低，所以伏特計內阻要大。'
+  ],
+  'internal-resistance': [
+    'V–I 圖的截距和斜率各代表什麼？',
+    '播放，變阻器逐步滑動、資料點逐一出現；再切換接法並調小 R_V。',
+    '理想電表、無雜訊時擬合精確還原 ε 與 r；兩種接法分別偏移成 ε′ = εR_V/(R_V+r)、r′ = r∥R_V 或 r′ = r + R_A。',
+    '加雜訊、換種子、增加資料點數，看擬合結果的穩定度。'
+  ],
+  'vernier-micrometer': [
+    '同一物體用 10、20、50 分度游標，最大誤差各是多少？',
+    '切換分度並調整長度，看哪一條刻線變紅（對齊）。',
+    '修正零點誤差後，誤差都不超過精度的一半。',
+    '切到螺旋測微器，調整長度讓套筒跨過 0 格，觀察半毫米刻線何時露出。'
+  ],
+  'ticker-tape': [
+    'a = 1.2 m/s²、50 Hz 時，相鄰計數點距離每次增加幾 cm？',
+    '播放，看攤開紙帶上標示的間距。',
+    'Δs = aT² = 1.20 cm，中點平均速度的點落在 v–t 直線上。',
+    '改成 25 Hz 或切到懸掛重物＋摩擦模式，看 T、Δs 與推得的 a 怎麼變。'
+  ],
+  'force-table': [
+    '200 g 在 0°、150 g 在 90°，平衡力是幾 g、什麼方向？',
+    '自動模式播放，2 秒時掛上平衡力。',
+    '平衡力為 250 g、方向 216.9°，三力首尾相接成封閉三角形。',
+    '自訂模式把第三力偏 10°，看小環往哪個方向靠向插銷，並和缺口方向比較。'
+  ],
+  'powers-of-ten': [
+    '從人放大到地球，要跨幾個 10 倍？',
+    '把起點設 0、終點設 7，然後播放。',
+    '對照事件標籤與「與上一級比值」讀值，數出跨過的數量級。',
+    '改成由 27 縮到 −15，看原子核與原子之間空白的尺度。'
+  ],
+  'fundamental-forces': [
+    '兩質子間電磁力與重力的比值，會隨距離改變嗎？',
+    '以模式 0 由 0.1 fm 掃描到 1 m。',
+    'log(電磁/重力) 恆為約 36.09；看事件標籤記下排序交換的距離。',
+    '切到固定模式，比較 1 fm 與 100 fm 時強作用的大小。'
+  ],
+  'energy-forms': [
+    '燈泡電阻變小時，重物落得較快還是較慢？',
+    '把 R 由 50 Ω 調到 2 Ω，各播放一次。',
+    '核對終端速度 v_t = mgr²/(k²/R + b)，以及達終端速度後燈泡功率約等於 mgv。',
+    '把 k 與摩擦設為 0，看位能全部變成平動與轉動動能。'
+  ],
+  'inertia-first-law': [
+    '無摩擦時把右斜面從 30° 降到 10°，小球到達的高度會變嗎？沿斜面走多遠？',
+    '設 μ = 0，逐步把 θ₂ 降到 0°，每次都播放。',
+    '每次都回到高度 h，斜面路程等於 h/sinθ₂；水平時速度一路不變。',
+    '加入摩擦，再切換滑動與滾動：滾動較慢（速度為 √(5/7) 倍）但爬到相同高度。'
+  ],
+  'force-acceleration': [
+    '固定總質量時，a–F 直線會通過原點嗎？斜率是多少？',
+    '在模式 0 開啟平衡摩擦，播放 6 組並看記錄板逐點出現。',
+    '點落在過原點的直線上，斜率倒數等於總質量；用 mg/M 估計 a 永遠偏大。',
+    '關閉平衡摩擦：直線出現 −μg 截距；切到模式 1，a 對 1/M 落在 mg/M 線下方，差距為 m/(M+m)。'
+  ],
+  'centripetal-stopper': [
+    'm、L 固定，M 變成 4 倍，週期變成幾倍？',
+    '一次只改 M、L 或 m，讀週期與圓錐角 φ。',
+    'P = 2π√(mL/(Mg))，M 變 4 倍週期減半；cosφ = m/M 與 L 無關；合力水平且等於 T sinφ。',
+    '把 M 調到只比 m 稍大，繩明顯下垂；M ≤ m 時無法轉動，頁面會提示。'
+  ],
+  'impulse-ft': [
+    '把軟緩衝器換成硬的，F–t 曲線的峰值、寬度、面積各怎麼變？',
+    '調 k 與比較用 k，打開「F–t 比較圖」。',
+    '兩條曲線面積（衝量）相同，硬的峰值高、時間短。',
+    '加大阻尼 ζ，反彈速率與衝量變小，衝量從 2mv₀ 往 mv₀ 接近。'
+  ],
+  'gas-laws': [
+    '連接管有死體積時，只用刻度讀數算 PV 會是定值嗎？',
+    '在波以耳模式把 V₀ 由 0 調到 10 mL，橫軸切換 V、1/V、1/(V+V₀)。',
+    '刻度 PV 會飄，P(V+V₀) 固定；P–1/(V+V₀) 是過原點的直線。',
+    '切到定容或定壓加熱，把直線外插到 −273 °C；定壓模式只用刻度 V 外插時零點會偏高。'
+  ],
   waveplate: [
     '45° 線偏振光穿過 λ/4 片後，會變成什麼偏振態？',
     '起偏 45°、快軸 0°、延遲 0.25 λ，觀察電場末端的軌跡，再轉動檢偏片看強度。',
@@ -496,6 +667,36 @@ const learningActivities = {
     '固定偏向電壓與板長，比較加速電壓 1000 V 與 2000 V 的光點偏移 Y。',
     '偏移與 1/v₀² 成正比，而 v₀² 與加速電壓成正比，所以加速電壓加倍時偏移減半。',
     '再加上磁場，把光束調回直線，用 E/B 求速度並推算電子的荷質比。'
+  ],
+  'charge-landscape': [
+    '把正、負試探電荷放在同一點由靜止釋放，它們會往同一個方向走嗎？',
+    '選偶極組合，分別用 +1 nC 與 −1 nC 試探電荷播放，再切到「位能 qV 地形」比較兩者路徑。',
+    '正電荷往低電位走、負電荷往高電位走；但在位能 qV 地形上兩者都是往下坡滾，K + qV 維持不變。',
+    '改成同號等量組合，把試探電荷放在兩電荷中央附近，說明零電場點是穩定還是不穩定。'
+  ],
+  'equipotential-mapping': [
+    '平行長條電極之間的等位線，間距會相等嗎？兩點電極呢？',
+    '分別選平行長條與兩點電極，把參考探針放在同一位置，播放並觀察記錄點的排列。',
+    '平行長條之間等位線是等距直線（均勻電場）；兩點電極附近等位線變密、彎曲，電場較強。',
+    '打開理論等位線與電力線，檢查每個交點是否互相垂直。'
+  ],
+  'uniform-field-work': [
+    '把電荷從 A 移到 B，走 L 形路徑和直線路徑，電力作功會不同嗎？',
+    '固定 A、B，依序切換四種路徑播放，記下抵達 B 時的 W電。',
+    '四種路徑作功都等於 q(V_A − V_B)；水平段垂直於電場，作功為零。',
+    '選閉合路徑回到 A，說明淨作功為零代表電力是保守力。'
+  ],
+  'conductor-spheres': [
+    '一大一小兩顆導體球用導線相連後，哪一顆的表面電荷密度較大？',
+    '設球 1 半徑 3 cm、球 2 半徑 1 cm，選「已連接」，比較兩球電荷與表面短棒長度。',
+    '兩球電位相同，大球電荷較多，但小球表面電荷密度與表面電場較大，這就是尖端放電的原因。',
+    '改成「斷開」：球 2 淨電荷為零，觀察近側與遠側的感應電荷，再播放看探針在導體內的電位。'
+  ],
+  'dipole-torque': [
+    '偶極兩端受力等大反向、淨力為零，它還會轉動嗎？',
+    '把 θ₀ 設為 90°，播放並觀察力矩方向與夾角變化。',
+    '兩個力不在同一直線上形成力偶，力矩 pE sinθ 使偶極轉向電場方向，在 θ = 0 附近來回擺動。',
+    '加入阻尼，說明偶極最後停在電位能最低的方向（p 與 E 同向）。'
   ],
   'charged-particle': [
     '電荷反向會讓速度變慢嗎？',

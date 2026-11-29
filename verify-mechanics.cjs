@@ -6,6 +6,7 @@ const near=(a,b,tol=1e-6,message='')=>assert.ok(Math.abs(a-b)<=tol,`${message}: 
 let configurations=0;let seed=12345;const random=()=>((seed=(1664525*seed+1013904223)>>>0)/2**32);
 // Every slider endpoint, simultaneous extrema, and reproducible mixed settings.
 for(const d of defs){
+ assert.ok(d.metrics.length>=1&&d.metrics.length<=3,d.id+' needs 1-3 metrics: mechanics.html has only m0-m2 readout slots');
  for(const p of d.params){near((p.value-p.min)/p.step,Math.round((p.value-p.min)/p.step),1e-7,d.id+' slider default must match step');assert.ok(p.value>=p.min&&p.value<=p.max)}
  const base=defaults(d),cases=[base,Object.fromEntries(d.params.map(p=>[p.id,p.min])),Object.fromEntries(d.params.map(p=>[p.id,p.max]))];
  for(const p of d.params)for(const v of [p.min,p.max])cases.push({...base,[p.id]:v});

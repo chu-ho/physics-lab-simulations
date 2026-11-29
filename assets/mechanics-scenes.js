@@ -421,6 +421,81 @@ function apparatus(s) {
     case 'cathode-ray':
       drawCathodeRay(s);
       break;
+    case 'charge-landscape':
+      drawChargeLandscape(s);
+      break;
+    case 'equipotential-mapping':
+      drawEquipotentialMapping(s);
+      break;
+    case 'uniform-field-work':
+      drawUniformFieldWork(s);
+      break;
+    case 'conductor-spheres':
+      drawConductorSpheres(s);
+      break;
+    case 'dipole-torque':
+      drawDipoleTorque(s);
+      break;
+    case 'powers-of-ten':
+      drawPowersOfTen(s);
+      break;
+    case 'fundamental-forces':
+      drawFundamentalForces(s);
+      break;
+    case 'energy-forms':
+      drawEnergyForms(s);
+      break;
+    case 'vernier-micrometer':
+      drawVernierMicrometer(s);
+      break;
+    case 'ticker-tape':
+      drawTickerTape(s);
+      break;
+    case 'force-table':
+      drawForceTable(s);
+      break;
+    case 'inertia-first-law':
+      drawInertiaFirstLaw(s);
+      break;
+    case 'force-acceleration':
+      drawForceAcceleration(s);
+      break;
+    case 'centripetal-stopper':
+      drawCentripetalStopper(s);
+      break;
+    case 'impulse-ft':
+      drawImpulseFt(s);
+      break;
+    case 'gas-laws':
+      drawGasLaws(s);
+      break;
+    case 'ripple-tank':
+      drawRippleTank(s);
+      break;
+    case 'beats':
+      drawBeats(s);
+      break;
+    case 'melde-string':
+      drawMeldeString(s);
+      break;
+    case 'tuning-fork-resonance':
+      drawTuningForkResonance(s);
+      break;
+    case 'wheatstone-bridge':
+      drawWheatstoneBridge(s);
+      break;
+    case 'kirchhoff-loops':
+      drawKirchhoffLoops(s);
+      break;
+    case 'joule-heating':
+      drawJouleHeating(s);
+      break;
+    case 'meter-conversion':
+      drawMeterConversion(s);
+      break;
+    case 'internal-resistance':
+      drawInternalResistance(s);
+      break;
     case 'current-balance':
       drawCurrentBalance(s);
       break;
