@@ -1729,5 +1729,25 @@
     require('./models/uniform-field-work.js');
     require('./models/conductor-spheres.js');
     require('./models/dipole-torque.js');
+    require('./models/inertia-first-law.js');
+    require('./models/force-acceleration.js');
+    require('./models/centripetal-stopper.js');
+    require('./models/impulse-ft.js');
+    require('./models/gas-laws.js');
+    require('./models/powers-of-ten.js');
+    require('./models/fundamental-forces.js');
+    require('./models/energy-forms.js');
+    require('./models/vernier-micrometer.js');
+    require('./models/ticker-tape.js');
+    require('./models/force-table.js');
+    require('./models/wheatstone-bridge.js');
+    require('./models/kirchhoff-loops.js');
+    require('./models/joule-heating.js');
+    require('./models/meter-conversion.js');
+    require('./models/internal-resistance.js');
+    require('./models/ripple-tank.js');
+    require('./models/beats.js');
+    require('./models/melde-string.js');
+    require('./models/tuning-fork-resonance.js');
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
