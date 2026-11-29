@@ -126,8 +126,9 @@ const learningBranches = [
         '靜電學',
         '電磁學',
         [
-          ['電荷、電場與電位', 'two-charges'],
-          ['感應與接地', 'electroscope'],
+          ['電荷、電場與電位', 'two-charges charge-landscape equipotential-mapping'],
+          ['電位能與作功', 'uniform-field-work dipole-torque'],
+          ['感應、接地與導體', 'electroscope conductor-spheres'],
           ['通量與高斯定律', 'gauss-surface'],
           ['電容與介電質', 'parallel-capacitor'],
           ['電場中的帶電粒子', 'cathode-ray']
@@ -260,6 +261,11 @@ const aliases = {
   'magnetic-induction': '磁鐵穿過線圈 手搖發電',
   'circuit-rc': '燈泡 電容充放電',
   'cathode-ray': '陰極射線管 電子槍 湯姆森 荷質比 速度選擇器',
+  'charge-landscape': '電位地形 位能地形 多個點電荷 四極 試探電荷 能量守恆',
+  'equipotential-mapping': '導電紙 等電位線描繪 檢流計 探針 電極 Laplace',
+  'uniform-field-work': '平行板 均勻電場 作功與路徑無關 保守力 電位差 電位能',
+  'conductor-spheres': '導體 靜電平衡 尖端放電 表面電荷密度 等位體 靜電感應 導線連接',
+  'dipole-torque': '電偶極 偶極矩 力矩 電位能 水分子 微波爐',
   'current-balance': '電流天平 安培力 右手定則',
   'emf-power': '電池 內電阻 端電壓 燈泡亮度 最大功率',
   photoelectric: '光電管 光電子 光電流',
@@ -274,6 +280,11 @@ const experimentPrerequisites = {
   'newton-rings': [['thin-film', '先理解平行薄膜兩道反射光的光程差，再看膜厚隨位置變化時的等厚條紋。']],
   'current-balance': [['wire-magnetic-field', '先確認電流會產生磁場，再看外加磁場對電流的作用力。']],
   'cathode-ray': [['two-charges', '先區分電場、電位和電位能，再看電子經電位差獲得的動能。']],
+  'charge-landscape': [['two-charges', '先看兩個電荷的電力線與等位線，再擴充到多電荷與電位地形。']],
+  'equipotential-mapping': [['charge-landscape', '先知道等位線與電力線互相垂直，再到導電紙上實際描出等位線。']],
+  'uniform-field-work': [['work', '先理解作功 W = F·d，再看電力作功只和起終點電位差有關。']],
+  'conductor-spheres': [['electroscope', '先理解感應與接地，再看導體整體等電位、電荷分布在表面。']],
+  'dipole-torque': [['torque', '先理解力矩與轉動，再看等大反向的兩個電力如何產生力矩。']],
   'charged-particle': [['circular', '先讀向心加速度，再辨認磁力提供的向心分量。']],
   'eddy-current': [['magnetic-induction', '先辨認磁通變化率與感應電壓，再觀察閉合導體的電流。']],
   'generator-transformer': [['magnetic-induction', '先用磁鐵穿線圈理解法拉第定律，再看週期性磁通。']],
@@ -496,6 +507,36 @@ const learningActivities = {
     '固定偏向電壓與板長，比較加速電壓 1000 V 與 2000 V 的光點偏移 Y。',
     '偏移與 1/v₀² 成正比，而 v₀² 與加速電壓成正比，所以加速電壓加倍時偏移減半。',
     '再加上磁場，把光束調回直線，用 E/B 求速度並推算電子的荷質比。'
+  ],
+  'charge-landscape': [
+    '把正、負試探電荷放在同一點由靜止釋放，它們會往同一個方向走嗎？',
+    '選偶極組合，分別用 +1 nC 與 −1 nC 試探電荷播放，再切到「位能 qV 地形」比較兩者路徑。',
+    '正電荷往低電位走、負電荷往高電位走；但在位能 qV 地形上兩者都是往下坡滾，K + qV 維持不變。',
+    '改成同號等量組合，把試探電荷放在兩電荷中央附近，說明零電場點是穩定還是不穩定。'
+  ],
+  'equipotential-mapping': [
+    '平行長條電極之間的等位線，間距會相等嗎？兩點電極呢？',
+    '分別選平行長條與兩點電極，把參考探針放在同一位置，播放並觀察記錄點的排列。',
+    '平行長條之間等位線是等距直線（均勻電場）；兩點電極附近等位線變密、彎曲，電場較強。',
+    '打開理論等位線與電力線，檢查每個交點是否互相垂直。'
+  ],
+  'uniform-field-work': [
+    '把電荷從 A 移到 B，走 L 形路徑和直線路徑，電力作功會不同嗎？',
+    '固定 A、B，依序切換四種路徑播放，記下抵達 B 時的 W電。',
+    '四種路徑作功都等於 q(V_A − V_B)；水平段垂直於電場，作功為零。',
+    '選閉合路徑回到 A，說明淨作功為零代表電力是保守力。'
+  ],
+  'conductor-spheres': [
+    '一大一小兩顆導體球用導線相連後，哪一顆的表面電荷密度較大？',
+    '設球 1 半徑 3 cm、球 2 半徑 1 cm，選「已連接」，比較兩球電荷與表面短棒長度。',
+    '兩球電位相同，大球電荷較多，但小球表面電荷密度與表面電場較大，這就是尖端放電的原因。',
+    '改成「斷開」：球 2 淨電荷為零，觀察近側與遠側的感應電荷，再播放看探針在導體內的電位。'
+  ],
+  'dipole-torque': [
+    '偶極兩端受力等大反向、淨力為零，它還會轉動嗎？',
+    '把 θ₀ 設為 90°，播放並觀察力矩方向與夾角變化。',
+    '兩個力不在同一直線上形成力偶，力矩 pE sinθ 使偶極轉向電場方向，在 θ = 0 附近來回擺動。',
+    '加入阻尼，說明偶極最後停在電位能最低的方向（p 與 E 同向）。'
   ],
   'charged-particle': [
     '電荷反向會讓速度變慢嗎？',

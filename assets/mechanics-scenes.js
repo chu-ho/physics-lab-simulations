@@ -374,6 +374,21 @@ function apparatus(s) {
     case 'cathode-ray':
       drawCathodeRay(s);
       break;
+    case 'charge-landscape':
+      drawChargeLandscape(s);
+      break;
+    case 'equipotential-mapping':
+      drawEquipotentialMapping(s);
+      break;
+    case 'uniform-field-work':
+      drawUniformFieldWork(s);
+      break;
+    case 'conductor-spheres':
+      drawConductorSpheres(s);
+      break;
+    case 'dipole-torque':
+      drawDipoleTorque(s);
+      break;
     case 'current-balance':
       drawCurrentBalance(s);
       break;

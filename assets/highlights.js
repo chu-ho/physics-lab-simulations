@@ -12,6 +12,11 @@ const LibraryHighlights = {
     { id: 'two-charges', note: '電場、電力線與等位線' }
   ],
   recent: [
+    { id: 'charge-landscape', date: '2026-11-29', note: '新增' },
+    { id: 'equipotential-mapping', date: '2026-11-29', note: '新增' },
+    { id: 'uniform-field-work', date: '2026-11-29', note: '新增' },
+    { id: 'conductor-spheres', date: '2026-11-29', note: '新增' },
+    { id: 'dipole-torque', date: '2026-11-29', note: '新增' },
     { id: 'waveplate', date: '2026-11-24', note: '新增' },
     { id: 'michelson', date: '2026-11-24', note: '新增' },
     { id: 'newton-rings', date: '2026-11-24', note: '新增' },

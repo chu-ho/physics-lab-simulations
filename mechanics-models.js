@@ -1723,5 +1723,11 @@
     require('./models/prism-dispersion.js');
     require('./models/optical-fiber.js');
     require('./models/waveplate.js');
+    require('./models/electrostatics-core.js');
+    require('./models/charge-landscape.js');
+    require('./models/equipotential-mapping.js');
+    require('./models/uniform-field-work.js');
+    require('./models/conductor-spheres.js');
+    require('./models/dipole-torque.js');
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

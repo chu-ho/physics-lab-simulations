@@ -440,10 +440,15 @@
     "celestial-sphere": "celestial-sphere.html",
     "moon-earth": "moon-earth.html",
     "sun-earth": "sun-earth.html",
-    "sun-earth-moon": "sun-earth-moon.html",
+    "sun-earth-moon": "sun-earth-moon.html",
     "emf-power": "emf-power.html",
     "current-balance": "current-balance.html",
-    "cathode-ray": "cathode-ray.html"
+    "cathode-ray": "cathode-ray.html",
+    "charge-landscape": "charge-landscape.html",
+    "equipotential-mapping": "equipotential-mapping.html",
+    "uniform-field-work": "uniform-field-work.html",
+    "conductor-spheres": "conductor-spheres.html",
+    "dipole-torque": "dipole-torque.html"
   },
   "excludeByDefault": [
     "artifacts/",
@@ -577,10 +582,15 @@
     "celestial-sphere": "assets/scenes-celestial-sphere.js",
     "moon-earth": "assets/scenes-moon-earth.js",
     "sun-earth": "assets/scenes-sun-earth.js",
-    "sun-earth-moon": "assets/scenes-sun-earth-moon.js",
+    "sun-earth-moon": "assets/scenes-sun-earth-moon.js",
     "emf-power": "assets/scenes-emf-power.js",
     "current-balance": "assets/scenes-current-balance.js",
-    "cathode-ray": "assets/scenes-cathode-ray.js"
+    "cathode-ray": "assets/scenes-cathode-ray.js",
+    "charge-landscape": "assets/scenes-charge-landscape.js",
+    "equipotential-mapping": "assets/scenes-equipotential-mapping.js",
+    "uniform-field-work": "assets/scenes-uniform-field-work.js",
+    "conductor-spheres": "assets/scenes-conductor-spheres.js",
+    "dipole-torque": "assets/scenes-dipole-torque.js"
   },
   "modelVerifiers": {
     "optical-polarizers": "verify-optical-polarizers.cjs",
@@ -712,10 +722,15 @@
     "celestial-sphere": "verify-celestial-sphere.cjs",
     "moon-earth": "verify-moon-earth.cjs",
     "sun-earth": "verify-sun-earth.cjs",
-    "sun-earth-moon": "verify-sun-earth-moon.cjs",
+    "sun-earth-moon": "verify-sun-earth-moon.cjs",
     "emf-power": "verify-emf-power.cjs",
     "current-balance": "verify-current-balance.cjs",
-    "cathode-ray": "verify-cathode-ray.cjs"
+    "cathode-ray": "verify-cathode-ray.cjs",
+    "charge-landscape": "verify-charge-landscape.cjs",
+    "equipotential-mapping": "verify-equipotential-mapping.cjs",
+    "uniform-field-work": "verify-uniform-field-work.cjs",
+    "conductor-spheres": "verify-conductor-spheres.cjs",
+    "dipole-torque": "verify-dipole-torque.cjs"
   },
   "modelDependencies": {
     "basic-waves": [
@@ -780,6 +795,21 @@
       "models/straw-cup.js",
       "models/sphere-lens.js",
       "models/fresnel-core.js"
+    ],
+    "charge-landscape": [
+      "models/electrostatics-core.js"
+    ],
+    "equipotential-mapping": [
+      "models/electrostatics-core.js"
+    ],
+    "uniform-field-work": [
+      "models/electrostatics-core.js"
+    ],
+    "conductor-spheres": [
+      "models/electrostatics-core.js"
+    ],
+    "dipole-torque": [
+      "models/electrostatics-core.js"
     ]
   }
 }

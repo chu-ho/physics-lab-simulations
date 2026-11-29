@@ -218,6 +218,7 @@
 24 題依[學習地圖計畫](docs/plans/2026-11-05-physics-learning-map.md)補齊十九分支，每題附預測、操作、核對觀察及換情境題。
 
 - 熱學：`pv-path`（兩路徑的功、熱與內能，可閉合循環）、`carnot-engine`（理想氣體可逆循環與效率上限）。
+- 靜電學補強（電位、電場概念）：`charge-landscape`（多電荷電力線、等位線、電位／qV 位能地形與試探電荷 K + qV 守恆）、`equipotential-mapping`（導電紙 Laplace 數值解、絕緣紙緣、檢流計零點描等位線）、`uniform-field-work`（平行板間四種路徑與閉合路徑，作功與路徑無關）、`conductor-spheres`（兩導體球鏡像電荷精確解、導體等電位與表面電荷密度、導線連接的電荷重分配）、`dipole-torque`（均勻電場中的電偶極：淨力零、力矩、位能、大角度週期與阻尼）。
 - 靜電與電路：`parallel-capacitor`（固定電壓／固定電荷）、`gauss-surface`（點電荷通量與數值積分）、`cathode-ray`（電子加速、平行板偏轉、交叉場速度選擇與湯姆森荷質比）、`circuit-rc`（串並聯與 RC 指數充放電）、`rlc-resonance`（串聯受迫穩態、相位與共振）、`emf-power`（電動勢與內電阻、端電壓、功率分配與最大功率傳輸）。
 - 磁與電磁感應：`wire-magnetic-field`（長直導線磁場與背景場合成）、`charged-particle`（均勻磁場圓周／螺旋）、`current-balance`（載流導線受力 F = IL × B 與電流天平）、`magnetic-induction`（磁通變化與感應電壓）、`eddy-current`（等效環電阻的磁阻尼與能量收支）、`generator-transformer`（交流發電與理想變壓器）、`em-wave`（真空單頻平面電磁波，E、B 與傳播方向及偏振）。
 - 光學：`thin-film`（單層膜雙光束干涉、s／p 偏振）、`optical-polarizers`（馬呂斯定律與三片偏振）、`waveplate`（雙折射波片的偏振態轉換：λ/4、λ/2 片與 Jones 計算）。
