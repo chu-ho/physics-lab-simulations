@@ -12,7 +12,9 @@
   ];
   const sources = ['Kα 特徵線', 'Kβ 特徵線', '連續譜中自選波長'];
   // 多晶面反射的相對強度：x = 2d sinθ/λ，整數時為 1（各階主極大）
+  // x < 0.5 屬於第 0 階（θ → 0 的未偏折直射光），不是布拉格反射，強度記為 0。
   const planeResponse = x => {
+    if (Math.abs(x) < 0.5) return 0;
     const s = Math.sin(Math.PI * x);
     return Math.abs(s) < 1e-9 ? 1 : (Math.sin(planes * Math.PI * x) / (planes * s)) ** 2;
   };
@@ -107,6 +109,12 @@
           schematic: true,
           minimumSceneScale: 5,
           bounds: { min: [-6.4, -3.3, -1.8], max: [5.6, 4.3, 1.8] },
+          // 矮寬視窗改用橫排版面（光譜與讀值移到晶體右側），取景範圍跟著換。
+          maxFitZoom: 2,
+          frameBounds: () =>
+            typeof xrayWideLayout === 'function' && xrayWideLayout()
+              ? { min: [-6.6, -2.2, -1], max: [11.4, 4.3, 1] }
+              : { min: [-6.4, -3.3, -1.8], max: [5.6, 4.3, 1.8] },
           scaleNote: '管、晶體與光路為示意比例；晶面間距放大顯示。以圖表與讀值比較物理量。',
           endLabel: p.sweep === 1 ? '角度掃描完成' : '觀察結束'
         }
@@ -126,4 +134,6 @@
     metric('nearestOrder', '最接近的階數 n', ''),
     metric('maxOrder', '可出現的最高階數', '')
   ];
+  // 圖示畫在 xy 平面，預設正對它看，標籤才不會被斜角透視擠在一起。
+  M.defs.find(d => d.id === 'xray-bragg').initialView = { yaw: 0, pitch: 0.12 };
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

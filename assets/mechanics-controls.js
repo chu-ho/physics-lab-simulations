@@ -32,9 +32,19 @@ function markCurrentExperiment(id) {
 }
 $('experiment').onchange = () => selectExperiment($('experiment').value);
 $('plotMode').onchange = updatePlotMode;
+// 切換參考系不重新取景：切換當下畫面維持不動（同一個世界位置留在原處），之後鏡頭跟著新的參考物移動。
+// 模型若沒有提供世界原點（worldOriginX/Y）則照舊重新取景。
 $('referenceFrame').onchange = () => {
+  const frame = $('referenceFrame').value,
+    before = simulation.inFrame ? simulation.inFrame(t, $('referenceFrame').previousFrame || 'ground') : null,
+    after = simulation.inFrame ? simulation.inFrame(t, frame) : null;
+  $('referenceFrame').previousFrame = frame;
   collectPlotSamples();
-  fitCamera();
+  if (before && after && Number.isFinite(before.worldOriginX) && Number.isFinite(after.worldOriginX) && !following) {
+    camera.target[0] += after.worldOriginX - before.worldOriginX;
+    camera.target[1] += (after.worldOriginY ?? 0) - (before.worldOriginY ?? 0);
+    camera.target[2] += (after.worldOriginZ ?? 0) - (before.worldOriginZ ?? 0);
+  } else fitCamera();
   updateUI();
 };
 $('play').onclick = () => {
@@ -106,6 +116,8 @@ function setPlotVisible(visible) {
   $('togglePlot').textContent = visible ? '隱藏圖表' : '顯示圖表';
   $('togglePlot').setAttribute('aria-expanded', String(visible));
   resize();
+  if (visible && typeof $('plotPanel').scrollIntoView === 'function')
+    $('plotPanel').scrollIntoView({ block: 'nearest' });
   dirty = true;
 }
 $('togglePlot').onclick = () => setPlotVisible($('plotPanel').hidden);
@@ -326,7 +338,11 @@ window.addEventListener('hashchange', () => {
   const next = routeFromURL();
   selectExperiment(next.id, false, next.overrides);
 });
-new ResizeObserver(resize).observe(canvas.parentElement);
+const sceneResizeObserver = new ResizeObserver(resize);
+sceneResizeObserver.observe(canvas.parentElement);
+// 讀數列換行或能量條出現時，取景範圍跟著更新。
+if (typeof document.querySelector === 'function' && document.querySelector('.viewport .bottom'))
+  sceneResizeObserver.observe(document.querySelector('.viewport .bottom'));
 requestAnimationFrame(frame);
 
 // 手機底部抽屜：三段高度（只剩把手／原本的預設高度／約 55% 畫面），點一下在預設與展開間切換，
