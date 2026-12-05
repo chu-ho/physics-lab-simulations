@@ -182,11 +182,12 @@ for (const shape of [0, 1]) {
 
 // 8. 磁針：最後停在 B 方向；|B| 越大擺得越快；事件時間合理。
 {
-  const p = { ...base, count: 1, shape1: 0, x1: 0, y1: 0, angle1: 0, compassX: 0, compassY: 5, needle0: 60 },
+  const p = { ...base, count: 1, shape1: 0, x1: 0, y1: 0, angle1: 0, compassX: 0, compassY: 5, needleOffset: 60 },
     sim = def.build(p),
     end = sim.sample(sim.duration);
   close(end.fieldAngle, 180, 0.01, 'equatorial field points −x');
   close(Math.abs(end.deviation), 0, 1, 'needle settles along B');
+  close(sim.sample(0).deviation, 60, 1e-9, 'initial offset is measured from B');
   assert.ok(sim.events.length === 1 && sim.events[0].t > 0 && sim.events[0].t < sim.duration, 'settle event');
   const near = def.build({ ...p, compassY: 2.5 }),
     zeroCross = s => {
@@ -202,6 +203,19 @@ for (const shape of [0, 1]) {
   for (let i = 1; i < small.states.length; i++)
     if (small.states[i - 1][0] > 0 && small.states[i][0] <= 0) crossings.push(i * F.DT);
   close(crossings[1] - crossings[0], (2 * Math.PI) / w, 0.01, 'small-angle period');
+  cases++;
+}
+
+// 8a. 預設偏離 0：t = 0（暫停）時磁針就對準所在處 B，移動磁鐵或磁針後仍對準，不產生靜止事件。
+{
+  for (const mod of [{}, { x2: 3, y2: 6, angle2: 135 }, { compassX: -7, compassY: 4 }, { count: 3, angle1: 250 }]) {
+    const sim = def.build({ ...base, ...mod }),
+      s0 = sim.sample(0);
+    assert.equal(base.needleOffset, 0, 'default needle offset is 0');
+    close(s0.deviation, 0, 1e-9, 'paused needle follows B ' + JSON.stringify(mod));
+    close(Math.abs(sim.sample(sim.duration).deviation), 0, 1e-6, 'stays aligned');
+    assert.equal(sim.events.length, 0, 'no settle event when already aligned');
+  }
   cases++;
 }
 
