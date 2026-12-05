@@ -296,6 +296,7 @@
     'centripetal-stopper': ['I4-5', 'I4-3'],
     'impulse-ft': ['II1-1', 'II4-5'],
     'gas-laws': ['II5-1'],
+    'magnet-field-lines': ['IV2-1', 'B4-2', 'X-jh'],
     'wire-magnetic-field': ['IV2-2', 'IV2-1', 'B4-2'],
     'charged-particle': ['IV2-4'],
     'cathode-ray': ['IV1-3', 'V2-1'],

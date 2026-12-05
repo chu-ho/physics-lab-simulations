@@ -139,6 +139,7 @@ const learningBranches = [
         '電流磁效應',
         '',
         [
+          ['磁鐵與磁力線', 'magnet-field-lines'],
           ['通電導線與磁場', 'wire-magnetic-field'],
           ['磁力與帶電粒子', 'charged-particle'],
           ['載流導線受磁力', 'current-balance']
@@ -286,6 +287,7 @@ const aliases = {
   'uniform-field-work': '平行板 均勻電場 作功與路徑無關 保守力 電位差 電位能',
   'conductor-spheres': '導體 靜電平衡 尖端放電 表面電荷密度 等位體 靜電感應 導線連接',
   'dipole-torque': '電偶極 偶極矩 力矩 電位能 水分子 微波爐',
+  'magnet-field-lines': '磁鐵 磁力線 磁場 棒磁鐵 圓餅磁鐵 釹鐵硼 鐵粉 指北針 磁針 N極 S極',
   'current-balance': '電流天平 安培力 右手定則',
   'emf-power': '電池 內電阻 端電壓 燈泡亮度 最大功率',
   photoelectric: '光電管 光電子 光電流',
@@ -324,6 +326,8 @@ const experimentPrerequisites = {
   'equipotential-mapping': [['charge-landscape', '先知道等位線與電力線互相垂直，再到導電紙上實際描出等位線。']],
   'uniform-field-work': [['work', '先理解作功 W = F·d，再看電力作功只和起終點電位差有關。']],
   'conductor-spheres': [['electroscope', '先理解感應與接地，再看導體整體等電位、電荷分布在表面。']],
+  'magnet-field-lines': [['two-charges', '先看電力線從正電荷出發、終止於負電荷，再比較磁力線為何沒有起點與終點。']],
+  'wire-magnetic-field': [['magnet-field-lines', '先用磁鐵與磁針認識磁場方向，再看電流產生的磁場。']],
   'dipole-torque': [['torque', '先理解力矩與轉動，再看等大反向的兩個電力如何產生力矩。']],
   'charged-particle': [['circular', '先讀向心加速度，再辨認磁力提供的向心分量。']],
   'eddy-current': [['magnetic-induction', '先辨認磁通變化率與感應電壓，再觀察閉合導體的電流。']],
@@ -691,6 +695,12 @@ const learningActivities = {
     '設球 1 半徑 3 cm、球 2 半徑 1 cm，選「已連接」，比較兩球電荷與表面短棒長度。',
     '兩球電位相同，大球電荷較多，但小球表面電荷密度與表面電場較大，這就是尖端放電的原因。',
     '改成「斷開」：球 2 淨電荷為零，觀察近側與遠側的感應電荷，再播放看探針在導體內的電位。'
+  ],
+  'magnet-field-lines': [
+    '兩根棒磁鐵由 N 對 S 改成 N 對 N，兩磁鐵之間的磁力線會怎麼變？',
+    '固定磁鐵1，拖曳磁鐵2 使 N 對 S、再旋轉成 N 對 N，各把磁針拖到兩磁鐵正中間觀察。',
+    'N 對 S 時磁力線直接連接兩極、中間磁場很強；N 對 N 時磁力線互相排開，中間出現 |B| ≈ 0 的點，磁針幾乎不受力。',
+    '把其中一個換成圓餅磁鐵並調弱剩磁，預測零磁場點會往哪一邊移動，再拖曳磁針驗證。'
   ],
   'dipole-torque': [
     '偶極兩端受力等大反向、淨力為零，它還會轉動嗎？',
