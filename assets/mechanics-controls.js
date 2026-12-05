@@ -153,8 +153,83 @@ function snapshot() {
       ? { type: 'orbit', x: a[0].x, y: a[0].y }
       : null;
 }
+// 場景拖曳把手：模型在 simulation.dragHandles 列出 { hit, extra?, plane, toParams(point) }。
+// hit／extra 是可點中的場景座標點；拖曳時游標射線與 plane 的交點經 toParams 換成參數值，
+// 依拉桿範圍與步長取整後寫回拉桿，保留目前時間與播放狀態（同 preservePlayback）。
+let sceneDrag = null;
+const SCENE_HANDLE = 26;
+function sceneDragHit(e) {
+  const handles = (simulation && simulation.dragHandles) || [];
+  if (!handles.length) return null;
+  const rect = canvas.getBoundingClientRect(),
+    x = ((e.clientX - (rect.left || 0)) * W) / (rect.width || W),
+    y = ((e.clientY - (rect.top || 0)) * H) / (rect.height || H);
+  updateCamera();
+  let best = null;
+  handles.forEach((h, index) => {
+    for (const point of [h.hit, ...(h.extra || [])]) {
+      const s = project(point);
+      if (!s) continue;
+      const d = Math.hypot(s.x - x, s.y - y);
+      if (d <= SCENE_HANDLE && (!best || d < best.d)) best = { index, d };
+    }
+  });
+  return best;
+}
+function sceneDragDown(e) {
+  const hit = sceneDragHit(e);
+  if (!hit) return false;
+  const h = simulation.dragHandles[hit.index],
+    start = measurePlanePoint(e.clientX, e.clientY, h.plane);
+  if (!start) return false;
+  e.preventDefault?.();
+  sceneDrag = { id: e.pointerId, index: hit.index, offset: vector(h.hit, start) };
+  canvas.setPointerCapture(e.pointerId);
+  canvas.classList.add('dragging');
+  canvas.focus({ preventScroll: true });
+  return true;
+}
+function sceneDragMove(e) {
+  if (!sceneDrag || e.pointerId !== sceneDrag.id) {
+    if (!pointers.size && simulation?.dragHandles) canvas.style.cursor = sceneDragHit(e) ? 'grab' : '';
+    return false;
+  }
+  const h = simulation.dragHandles?.[sceneDrag.index];
+  if (!h) return true;
+  const point = measurePlanePoint(e.clientX, e.clientY, h.plane);
+  if (!point) return true;
+  const target = point.map((v, j) => v + sceneDrag.offset[j]);
+  let changed = false;
+  for (const [key, raw] of Object.entries(h.toParams(target))) {
+    const p = def.params.find(q => q.id === key);
+    if (!p || !Number.isFinite(raw)) continue;
+    const decimals = (String(p.step).split('.')[1] || '').length,
+      value = +Math.min(p.max, Math.max(p.min, p.min + Math.round((raw - p.min) / p.step) * p.step)).toFixed(decimals);
+    if (value === params[key]) continue;
+    params[key] = value;
+    $('param-' + key).value = value;
+    changed = true;
+  }
+  if (changed) {
+    const previousTime = t,
+      wasRunning = running;
+    setup(false, true);
+    t = Math.min(previousTime, simulation.duration);
+    running = wasRunning && t < simulation.duration;
+    updateUI();
+    syncURL();
+  }
+  return true;
+}
+function sceneDragRelease(e) {
+  if (!sceneDrag || e.pointerId !== sceneDrag.id) return false;
+  sceneDrag = null;
+  canvas.classList.remove('dragging');
+  dirty = true;
+  return true;
+}
 canvas.addEventListener('pointerdown', e => {
-  if (annotationDown(e) || measureDown(e)) return;
+  if (annotationDown(e) || measureDown(e) || sceneDragDown(e)) return;
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   canvas.setPointerCapture(e.pointerId);
   gesture = snapshot();
@@ -162,7 +237,7 @@ canvas.addEventListener('pointerdown', e => {
   canvas.focus({ preventScroll: true });
 });
 canvas.addEventListener('pointermove', e => {
-  if (annotationMove(e) || measureMove(e)) return;
+  if (annotationMove(e) || measureMove(e) || sceneDragMove(e)) return;
   if (!pointers.has(e.pointerId)) return;
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   const next = snapshot();
@@ -178,7 +253,7 @@ canvas.addEventListener('pointermove', e => {
   gesture = next;
 });
 function release(e) {
-  if (annotationRelease(e) || measureRelease(e)) return;
+  if (annotationRelease(e) || measureRelease(e) || sceneDragRelease(e)) return;
   dirty = true;
   pointers.delete(e.pointerId);
   gesture = snapshot();

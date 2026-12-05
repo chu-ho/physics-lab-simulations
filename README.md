@@ -335,7 +335,7 @@ node tools/context.cjs --task chart
 - [平行板電容](parallel-capacitor.html)：比較接電源（固定電壓）與斷開（固定電荷）時改變板距或介電質。
 - [電場中的帶電粒子：陰極射線與荷質比](cathode-ray.html)：加速電壓、偏向板電壓與交叉磁場，觀察偏移、動能 eV、速度選擇 E = vB 與湯姆森 e/m。
 - [多電荷電位地形](charge-landscape.html)：五種點電荷組合的電力線、等位線與電位／位能地形，釋放正負試探電荷，看 K + qV 守恆。
-- [等電位線描繪：導電紙與檢流計](equipotential-mapping.html)：四種電極的 Laplace 數值解，探針掃描記錄檢流計零點，可疊上理論等位線與電力線。
+- [等電位線描繪：導電紙與檢流計](equipotential-mapping.html)：四種電極的 Laplace 數值解，在紙上拖曳參考與手動探針，中央零點檢流計歸零處自動描點，超出量程時指針頂在止擋，可疊上理論等位線與電力線。
 - [均勻電場作功](uniform-field-work.html)：平行板間沿四種路徑與閉合路徑緩慢移動電荷，比較電力作功與 q(V_A − V_B)。
 - [導體的靜電平衡](conductor-spheres.html)：兩導體球的鏡像電荷精確解，比較斷開、相連與接上導線瞬間的電荷、電位與表面電荷密度。
 - [電偶極在均勻電場](dipole-torque.html)：淨力為零、力矩 pE sinθ、位能 −pE cosθ，大角度擺動與阻尼。
