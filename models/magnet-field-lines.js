@@ -321,6 +321,29 @@
     }
     return { states, settled };
   }
+  // 場景拖曳把手（共用 simulation.dragHandles）：平面 (x, y) ↔ 場景 (x, 0, −y)。
+  // 磁針；每個磁鐵的旋轉圓環（N 極外 b + 1.1 cm）與本體（中心及沿軸 ±0.6b）。
+  function dragHandlesFor(p, magnets) {
+    const ground = { point: [0, 0, 0], normal: [0, 1, 0] },
+      handles = [{ hit: [p.compassX, 0.03, -p.compassY], plane: ground, toParams: q => ({ compassX: q[0], compassY: -q[2] }) }];
+    for (const m of magnets) {
+      const r = m.b + 1.1;
+      handles.push(
+        {
+          hit: [m.x + r * m.ux, 0.02, -(m.y + r * m.uy)],
+          plane: ground,
+          toParams: q => ({ ['angle' + m.index]: wrap360((Math.atan2(-q[2] - m.y, q[0] - m.x) * 180) / Math.PI) })
+        },
+        {
+          hit: [m.x, 0, -m.y],
+          extra: [-0.6, 0.6].map(f => [m.x + f * m.b * m.ux, 0, -(m.y + f * m.b * m.uy)]),
+          plane: ground,
+          toParams: q => ({ ['x' + m.index]: q[0], ['y' + m.index]: -q[2] })
+        }
+      );
+    }
+    return handles;
+  }
   const params = [P('count', '磁鐵數量', 1, MAX_MAGNETS, 1, 2)];
   for (let i = 1; i <= MAX_MAGNETS; i++) {
     const d = DEFAULTS[i - 1],
@@ -401,6 +424,7 @@
           grid: gridOf(field, 40),
           arrows: gridOf(field, 13),
           compass: { x: p.compassX, y: p.compassY, inside: here.inside, B: here.B },
+          dragHandles: dragHandlesFor(p, magnets),
           L,
           events,
           schematic: true,

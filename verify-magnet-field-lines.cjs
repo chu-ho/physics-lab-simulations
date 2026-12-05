@@ -205,6 +205,27 @@ for (const shape of [0, 1]) {
   cases++;
 }
 
+// 8b. 共用場景拖曳把手：位置、平面座標換算（場景 (x, 0, −y)）與旋轉角
+{
+  const p = { ...base, count: 2, x1: -4, y1: 2, angle1: 30, compassX: 1.5, compassY: -3 },
+    sim = def.build(p),
+    [compass, ring1, body1] = sim.dragHandles,
+    m = sim.magnets[0];
+  assert.equal(sim.dragHandles.length, 1 + 2 * sim.magnets.length, 'compass + ring/body per magnet');
+  assert.deepEqual(compass.hit, [1.5, 0.03, 3], 'compass handle at scene (x, h, −y)');
+  assert.deepEqual(compass.toParams([2, 0, -4]), { compassX: 2, compassY: 4 }, 'compass plane→params');
+  assert.deepEqual(body1.hit, [-4, 0, -2], 'body handle at magnet center');
+  assert.equal(body1.extra.length, 2, 'body grabbable along its axis');
+  assert.deepEqual(body1.toParams([3, 0, -1]), { x1: 3, y1: 1 }, 'body plane→params');
+  const r = m.b + 1.1;
+  close(ring1.hit[0], -4 + r * Math.cos(Math.PI / 6), 1e-12, 'ring handle beyond N end (x)');
+  close(-ring1.hit[2], 2 + r * Math.sin(Math.PI / 6), 1e-12, 'ring handle beyond N end (y)');
+  close(ring1.toParams(ring1.hit).angle1, 30, 1e-9, 'ring at its own spot keeps angle');
+  close(ring1.toParams([-4, 0, -(2 - 5)]).angle1, 270, 1e-9, 'ring dragged to −y gives 270°');
+  for (const h of sim.dragHandles) assert.deepEqual(h.plane.normal, [0, 1, 0], 'drag on horizontal plane');
+  cases++;
+}
+
 // 9. 參數與回傳讀值
 assert.ok(def.params.length >= 18 && def.metrics.length === 3, 'params/metrics');
 for (const p of def.params.filter(q => /^(shape|x|y|angle|Br)\d$/.test(q.id))) assert.ok(p.preservePlayback, p.id + ' keeps playback when dragged');

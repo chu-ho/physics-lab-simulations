@@ -153,68 +153,80 @@ function snapshot() {
       ? { type: 'orbit', x: a[0].x, y: a[0].y }
       : null;
 }
-// 場景拖曳把手：場景檔可設 globalThis.sceneDragHandles[def.kind] = () => [{ point, radius, move(planePoint) }]
-// （場景檔可能比本檔先載入，所以用全域物件），按在把手附近（螢幕距離 ≤ radius px）就改成拖曳，
-// 沿通過 point 的水平面移動；其餘情況照常轉視角。
-let sceneDrag = null,
-  scenePending = null;
-function sceneDragDown(e) {
-  const handles = def && globalThis.sceneDragHandles?.[def.kind]?.();
-  if (!handles?.length || e.button > 0) return false;
+// 場景拖曳把手：模型在 simulation.dragHandles 列出 { hit, extra?, plane, toParams(point) }。
+// hit／extra 是可點中的場景座標點；拖曳時游標射線與 plane 的交點經 toParams 換成參數值，
+// 依拉桿範圍與步長取整後寫回拉桿，保留目前時間與播放狀態（同 preservePlayback）。
+let sceneDrag = null;
+const SCENE_HANDLE = 26;
+function sceneDragHit(e) {
+  const handles = (simulation && simulation.dragHandles) || [];
+  if (!handles.length) return null;
   const rect = canvas.getBoundingClientRect(),
     x = ((e.clientX - (rect.left || 0)) * W) / (rect.width || W),
     y = ((e.clientY - (rect.top || 0)) * H) / (rect.height || H);
   updateCamera();
   let best = null;
-  for (const h of handles) {
-    const s = project(h.point);
-    if (!s) continue;
-    const d = Math.hypot(s.x - x, s.y - y);
-    if (d <= (h.radius || 18) && (!best || d < best.d)) best = { h, d };
-  }
-  if (!best) return false;
+  handles.forEach((h, index) => {
+    for (const point of [h.hit, ...(h.extra || [])]) {
+      const s = project(point);
+      if (!s) continue;
+      const d = Math.hypot(s.x - x, s.y - y);
+      if (d <= SCENE_HANDLE && (!best || d < best.d)) best = { index, d };
+    }
+  });
+  return best;
+}
+function sceneDragDown(e) {
+  const hit = sceneDragHit(e);
+  if (!hit) return false;
+  const h = simulation.dragHandles[hit.index],
+    start = measurePlanePoint(e.clientX, e.clientY, h.plane);
+  if (!start) return false;
   e.preventDefault?.();
-  sceneDrag = { id: e.pointerId, handle: best.h, plane: { point: best.h.point, normal: [0, 1, 0] } };
+  sceneDrag = { id: e.pointerId, index: hit.index, offset: vector(h.hit, start) };
   canvas.setPointerCapture(e.pointerId);
   canvas.classList.add('dragging');
   canvas.focus({ preventScroll: true });
   return true;
 }
 function sceneDragMove(e) {
-  if (!sceneDrag || e.pointerId !== sceneDrag.id) return false;
-  const point = measurePlanePoint(e.clientX, e.clientY, sceneDrag.plane);
-  if (point) sceneDrag.handle.move(point);
+  if (!sceneDrag || e.pointerId !== sceneDrag.id) {
+    if (!pointers.size && simulation?.dragHandles) canvas.style.cursor = sceneDragHit(e) ? 'grab' : '';
+    return false;
+  }
+  const h = simulation.dragHandles?.[sceneDrag.index];
+  if (!h) return true;
+  const point = measurePlanePoint(e.clientX, e.clientY, h.plane);
+  if (!point) return true;
+  const target = point.map((v, j) => v + sceneDrag.offset[j]);
+  let changed = false;
+  for (const [key, raw] of Object.entries(h.toParams(target))) {
+    const p = def.params.find(q => q.id === key);
+    if (!p || !Number.isFinite(raw)) continue;
+    const decimals = (String(p.step).split('.')[1] || '').length,
+      value = +Math.min(p.max, Math.max(p.min, p.min + Math.round((raw - p.min) / p.step) * p.step)).toFixed(decimals);
+    if (value === params[key]) continue;
+    params[key] = value;
+    $('param-' + key).value = value;
+    changed = true;
+  }
+  if (changed) {
+    const previousTime = t,
+      wasRunning = running;
+    setup(false, true);
+    t = Math.min(previousTime, simulation.duration);
+    running = wasRunning && t < simulation.duration;
+    updateUI();
+    syncURL();
+  }
   return true;
 }
 function sceneDragRelease(e) {
   if (!sceneDrag || e.pointerId !== sceneDrag.id) return false;
   sceneDrag = null;
   canvas.classList.remove('dragging');
+  dirty = true;
   return true;
-}
-// 由場景改參數：夾在範圍內、對齊步長，同一畫格內合併，最後觸發一次滑桿 input（重算、同步網址）。
-function setParamsFromScene(values) {
-  const first = !scenePending;
-  scenePending = Object.assign(scenePending || {}, values);
-  if (!first) return;
-  requestAnimationFrame(() => {
-    const pending = scenePending;
-    scenePending = null;
-    let lastInput = null;
-    for (const [id, value] of Object.entries(pending)) {
-      const p = def.params.find(q => q.id === id),
-        input = $('param-' + id);
-      if (!p || !input) continue;
-      const v = Math.min(p.max, Math.max(p.min, p.min + Math.round((value - p.min) / p.step) * p.step)),
-        rounded = +v.toFixed(6);
-      if (rounded === params[id]) continue;
-      params[id] = rounded;
-      input.value = rounded;
-      showParam(p);
-      lastInput = input;
-    }
-    if (lastInput) lastInput.dispatchEvent(new Event('input'));
-  });
 }
 canvas.addEventListener('pointerdown', e => {
   if (annotationDown(e) || measureDown(e) || sceneDragDown(e)) return;
