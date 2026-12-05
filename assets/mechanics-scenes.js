@@ -436,6 +436,9 @@ function apparatus(s) {
     case 'dipole-torque':
       drawDipoleTorque(s);
       break;
+    case 'magnet-field-lines':
+      drawMagnetFieldLines(s);
+      break;
     case 'powers-of-ten':
       drawPowersOfTen(s);
       break;

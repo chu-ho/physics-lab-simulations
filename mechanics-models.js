@@ -1825,6 +1825,7 @@
     require('./models/uniform-field-work.js');
     require('./models/conductor-spheres.js');
     require('./models/dipole-torque.js');
+    require('./models/magnet-field-lines.js');
     require('./models/inertia-first-law.js');
     require('./models/force-acceleration.js');
     require('./models/centripetal-stopper.js');
