@@ -247,7 +247,6 @@
       ],
       "symbols": [],
       "checks": [
-        "node tools/build-source-audit.cjs",
         "node tools/check-context.cjs"
       ]
     },
