@@ -3,7 +3,6 @@
 // 自訂模式偏離時小環朝合力方向移動並停在插銷邊（與獨立的靜力平衡搜尋比對）、端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/force-table.js');
 const def = M.defs.find(d => d.id === 'force-table');
 const FT = M.ForceTable;
 const base = M.defaults(def);

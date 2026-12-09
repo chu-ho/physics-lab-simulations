@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/shm-projection.js');
+const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
 const d=M.defs.find(x=>x.id==='shm-projection'),near=(a,b,e=1e-7)=>assert.ok(Math.abs(a-b)<=e,`${a} != ${b}`);
 for(const A of [.5,2,4])for(const period of [1,4,8])for(const phase of [-180,-45,0,90,180])for(const m of [.2,1,5]){
  const p={...M.defaults(d),A,period,phase,m},sim=d.build(p),w=2*Math.PI/period;

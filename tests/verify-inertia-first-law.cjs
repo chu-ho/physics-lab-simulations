@@ -3,7 +3,6 @@
 // 滾動速度因子 √(5/7)、摩擦損失 = μmg cosθ·路程、下滑時間解析解、靜摩擦不起動、端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/inertia-first-law.js');
 const def = M.defs.find(d => d.id === 'inertia-first-law');
 const { SLOW } = M.InertiaFirstLaw;
 const base = M.defaults(def);

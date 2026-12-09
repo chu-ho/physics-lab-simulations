@@ -5,7 +5,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const Mechanics = require('../mechanics-models.js');
-require('../models/prism-dispersion.js');
 
 const def = Mechanics.defs.find(d => d.id === 'prism-dispersion');
 const O = Mechanics.PrismOptics;

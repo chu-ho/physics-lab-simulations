@@ -3,7 +3,6 @@
 // 終端速度解析式；零摩擦、零負載（k = 0）與自由落體極限；落地時刻與事件；端點組合有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/energy-forms.js');
 const def = M.defs.find(d => d.id === 'energy-forms');
 assert.ok(def, 'energy-forms 未登錄');
 const base = M.defaults(def);

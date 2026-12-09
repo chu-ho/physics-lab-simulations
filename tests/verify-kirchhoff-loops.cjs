@@ -3,7 +3,6 @@
 // 節點電流和 = 0、每迴路電位升降和 = 0、巡行點在各節點的電位與網路表節點電壓一致、功率收支、端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/kirchhoff-loops.js');
 const def = M.defs.find(d => d.id === 'kirchhoff-loops');
 const base = M.defaults(def);
 const near = (a, b, tol = 1e-9, msg = '') =>

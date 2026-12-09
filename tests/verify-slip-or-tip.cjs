@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/slip-or-tip.js');
+const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
 const d=M.defs.find(x=>x.id==='slip-or-tip'),base=M.defaults(d),build=p=>d.build({...base,...p}),near=(a,b,t=1e-6)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
 for(const mus of [.2,.5,1.5])for(const ratio of [.3,.8,2]){
  const p={b:ratio*2,h:2,mus,muk:.1,slope:Math.atan(Math.min(mus,ratio))*180/Math.PI-1e-4};assert.equal(build(p).mode,'stable');p.slope+=.001;assert.equal(build(p).mode,mus<ratio-1e-10?'slide':'tip');

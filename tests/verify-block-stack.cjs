@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/block-stack.js');const d=M.defs.find(x=>x.id==='block-stack'),near=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);let count=0;
+const assert=require('node:assert/strict'),M=require('../mechanics-models.js');const d=M.defs.find(x=>x.id==='block-stack'),near=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);let count=0;
 for(const n of[2,4,7,10])for(const L of[1,2,4])for(const spread of[0,.65,1])for(const layer of[1,Math.ceil(n/2),n])for(const push of[-1,.5,1]){
  const p={...M.defaults(d),n,L,spread,layer,push},sim=d.build(p);for(const f of[0,.2,.7,1]){const s=sim.sample(sim.duration*f);near(s.maxOverhang,L/2*Array.from({length:n},(_,i)=>1/(i+1)).reduce((a,b)=>a+b,0));for(let j=1;j<=n;j++){const q=s.interfaces[j-1],com=s.centers.slice(0,j).reduce((a,b)=>a+b,0)/j;near(q.com,com);near(q.margin,Math.min(com-q.left,q.right-com));assert.ok(q.margin>=-1e-8)}near(s.travel,push*L*sim.duration*f/8)}
  if(sim.criticalLayer){near(sim.sample(sim.duration).margin,0);const delta=push*L*(sim.criticalFraction+1e-5),after=sim.initial.map((x,i)=>x+(i===layer-1?delta:0));assert.ok(sim.inspect(after).some(q=>q.margin<0))}count++;

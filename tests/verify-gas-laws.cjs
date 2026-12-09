@@ -4,7 +4,6 @@
 // V 對 1/P 的截距 = −V₀（死體積修正）；只用刻度 V 外插的零點偏移；極限情況與端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/gas-laws.js');
 const def = M.defs.find(d => d.id === 'gas-laws');
 const base = M.defaults(def);
 const run = o => def.build({ ...base, ...o });

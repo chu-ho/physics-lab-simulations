@@ -3,7 +3,6 @@
 // Yukawa 衰減長度（F·r² 每增加 r₀ 衰減 e 倍）、r ≫ r₀ 時強作用可忽略、排序交叉點以二分法獨立求得、端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/fundamental-forces.js');
 const def = M.defs.find(d => d.id === 'fundamental-forces');
 assert.ok(def, 'fundamental-forces 未登錄');
 const base = M.defaults(def);

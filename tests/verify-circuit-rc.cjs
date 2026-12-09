@@ -1,7 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
 const Mechanics = require('../mechanics-models.js');
-require('../models/circuit-rc.js');
 const def = Mechanics.defs.find(d => d.id === 'circuit-rc');
 const defaults = Mechanics.defaults(def);
 const sim = overrides => def.build({ ...defaults, ...overrides });

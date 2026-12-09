@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),M=require('../mechanics-models.js');require('../models/optimal-projectile.js');
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),M=require('../mechanics-models.js');
 const d=M.defs.find(d=>d.id==='optimal-projectile'),near=(a,b,e=1e-7)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);let configurations=0;
 for(const v of [4,12,24])for(const h of [0,.5,15])for(const g of [2,9.8,15])for(const slope of [-30,0,30])for(const angle of [-80,0,40,90,170]){
  const p={...M.defaults(d),v,h,g,slope,angle},s=d.build(p);configurations++;

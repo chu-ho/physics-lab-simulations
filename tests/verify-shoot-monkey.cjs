@@ -1,6 +1,5 @@
 'use strict';
 const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
-require('../models/shoot-monkey.js');
 const d=M.defs.find(d=>d.id==='shoot-monkey'),make=o=>{const p={...M.defaults(d),...o};return{p,sim:d.build(p)}},near=(a,b,e=1e-8)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);
 for(const v of [15,20,40]){const {p,sim}=make({v}),expected=Math.hypot(p.D,p.H-p.h)/v;near(sim.hitTime,expected);const s=sim.sample(sim.hitTime),a=sim.aimAngle*Math.PI/180;near(s.x,p.D);near(s.y,s.y2);assert.ok(s.y>0);assert.equal(s.collided,1);
  const before=sim.sample(expected-1e-8),ux=v*Math.cos(a),uy=v*Math.sin(a);near(s.vx+s.vx2,ux);near(s.vy+s.vy2,uy-2*p.g*expected);near(s.impactLoss,v*v/4);const Kbefore=.5*(ux*ux+(uy-p.g*expected)**2+(-p.g*expected)**2),Kafter=.5*(s.vx*s.vx+s.vy*s.vy+s.vx2*s.vx2+s.vy2*s.vy2);near(Kbefore-Kafter,s.impactLoss);near(before.x,s.x,1e-6);near(before.y,s.y,1e-6);

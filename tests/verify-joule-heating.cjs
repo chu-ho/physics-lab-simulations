@@ -3,7 +3,6 @@
 // 能量收支（電能 = 吸熱 + 以數值積分求得的散熱）；I 加倍初始升溫率 4 倍、R 加倍 2 倍；關閉電流後指數冷卻；端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/joule-heating.js');
 const def = M.defs.find(d => d.id === 'joule-heating');
 const base = M.defaults(def);
 const run = o => def.build({ ...base, ...o });

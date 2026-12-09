@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/vertical-spring.js');
+const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
 const d=M.defs.find(d=>d.id==='vertical-spring'),near=(a,b,e=1e-7)=>assert.ok(Math.abs(a-b)<=e,`${a} != ${b}`);
 for(const m of [.5,2,4])for(const k of [8,20,40])for(const A of [.2,1,2])for(const g of [1,9.81,15]){
  const p={...M.defaults(d),m,k,A,g},sim=d.build(p),T=2*Math.PI*Math.sqrt(m/k),a=sim.sample(0);

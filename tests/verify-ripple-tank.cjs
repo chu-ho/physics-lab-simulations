@@ -3,7 +3,6 @@
 // 折射波向量量測驗證司乃耳定律與 |k₂|、單狹縫遠場由次波和掃描第一暗紋 sinθ = λ/a、a ≫ λ 幾乎直進、惠更斯包絡、波前位置。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/ripple-tank.js');
 const def = M.defs.find(d => d.id === 'ripple-tank');
 const base = M.defaults(def);
 const R = M.RippleTank;

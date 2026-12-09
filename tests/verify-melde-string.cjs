@@ -3,7 +3,6 @@
 // n√M 固定（n ∝ 1/√M）、共振振幅遠大於非共振、波節位置 L − jλ/2、掃描模式事件與 M(t)、參數端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/melde-string.js');
 const def = M.defs.find(d => d.id === 'melde-string');
 const base = M.defaults(def);
 const run = o => def.build({ ...base, ...o });

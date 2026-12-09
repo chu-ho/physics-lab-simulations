@@ -1,6 +1,5 @@
 'use strict';
 const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
-if(!M.defs.some(d=>d.id==='airplane-drop'))require('../models/airplane-drop.js');
 const d=M.defs.find(d=>d.id==='airplane-drop'),defaults=Object.fromEntries(d.params.map(p=>[p.id,p.value]));
 const close=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<tol,`${a} ≠ ${b}`);
 let cases=0;

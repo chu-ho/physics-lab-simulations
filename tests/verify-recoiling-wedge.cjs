@@ -1,4 +1,4 @@
-'use strict';const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/recoiling-wedge.js');
+'use strict';const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
 const d=M.defs.find(d=>d.id==='recoiling-wedge'),near=(a,b,e=1e-7)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);let count=0;
 for(const massWedge of [1,6,30])for(const m of [.5,2,10])for(const angle of [10,30,70])for(const fixed of [0,1]){
  const p={...M.defaults(d),massWedge,m,angle,fixed},sim=d.build(p),first=sim.sample(0),theta=angle*Math.PI/180;count++;
