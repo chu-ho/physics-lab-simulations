@@ -199,25 +199,7 @@ function sceneDragMove(e) {
   const point = measurePlanePoint(e.clientX, e.clientY, h.plane);
   if (!point) return true;
   const target = point.map((v, j) => v + sceneDrag.offset[j]);
-  let changed = false;
-  for (const [key, raw] of Object.entries(h.toParams(target))) {
-    const p = def.params.find(q => q.id === key);
-    if (!p || !Number.isFinite(raw)) continue;
-    const value = snapParam(p, raw);
-    if (value === params[key]) continue;
-    params[key] = value;
-    $('param-' + key).value = value;
-    changed = true;
-  }
-  if (changed) {
-    const previousTime = t,
-      wasRunning = running;
-    setup(false, true);
-    t = Math.min(previousTime, simulation.duration);
-    running = wasRunning && t < simulation.duration;
-    updateUI();
-    syncURL();
-  }
+  applyDraggedParams(h.toParams(target));
   return true;
 }
 function sceneDragRelease(e) {

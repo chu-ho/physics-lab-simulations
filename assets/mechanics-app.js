@@ -197,6 +197,44 @@ function formatMetric(v, unit) {
   return countUnits.has(unit) && Number.isFinite(v) ? String(Math.round(v)) : format(v);
 }
 // 網址 #experiment=id&參數=值：可分享目前參數；只記錄與預設不同的參數。
+// 寫入一個參數並執行 setOnInput 連動（拉桿與場景拖曳共用）
+function assignParam(p, value) {
+  params[p.id] = value;
+  $('param-' + p.id).value = value;
+  for (const [key, linked] of Object.entries(
+    typeof p.setOnInput === 'function' ? p.setOnInput(value, params) : p.setOnInput || {}
+  )) {
+    params[key] = linked;
+    $('param-' + key).value = linked;
+  }
+}
+// 場景拖曳把手改參數：與拉桿同一條路徑（取整、setOnInput 連動）；全是 visual 參數只重畫，
+// 否則重建模型並保留目前時間與播放狀態。回傳是否有參數改變。
+function applyDraggedParams(raw) {
+  const changed = [];
+  for (const [key, v] of Object.entries(raw)) {
+    const p = def.params.find(q => q.id === key);
+    if (!p || !Number.isFinite(v)) continue;
+    const value = snapParam(p, v);
+    if (value === params[key]) continue;
+    assignParam(p, value);
+    changed.push(p);
+  }
+  if (!changed.length) return false;
+  if (changed.every(p => p.visual)) {
+    changed.forEach(showParam);
+    dirty = true;
+  } else {
+    const previousTime = t,
+      wasRunning = running;
+    setup(false, true);
+    t = Math.min(previousTime, simulation.duration);
+    running = wasRunning && t < simulation.duration;
+    updateUI();
+  }
+  syncURL();
+  return true;
+}
 function shareURL() {
   const query = new URLSearchParams({ experiment: def.id }),
     base = Mechanics.defaults(def);
@@ -411,13 +449,7 @@ function selectExperiment(id, updateURL = true, overrides = {}) {
       input.setAttribute('aria-label', p.label);
     }
     const onChange = () => {
-      params[p.id] = +input.value;
-      for (const [key, value] of Object.entries(
-        typeof p.setOnInput === 'function' ? p.setOnInput(params[p.id], params) : p.setOnInput || {}
-      )) {
-        params[key] = value;
-        $('param-' + key).value = value;
-      }
+      assignParam(p, +input.value);
       if (p.visual || (def.kind === 'safe-parabola' && ['envelope', 'circle', 'ellipse'].includes(p.id))) {
         showParam(p);
         dirty = true;
