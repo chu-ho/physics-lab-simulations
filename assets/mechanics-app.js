@@ -249,7 +249,8 @@ function syncURL() {
 // 切換不動時間與播放狀態。選擇的層次存在瀏覽器（僅為方便，讀寫失敗也照常運作）。
 let paramLevel = 2;
 try {
-  paramLevel = Math.min(3, Math.max(1, +localStorage.getItem('physicsLab.paramLevel') || 2));
+  const stored = localStorage.getItem('physicsLab.paramLevel');
+  if (['1', '2', '3'].includes(stored)) paramLevel = +stored;
 } catch {}
 function paramLevelAvailable() {
   return typeof ParamLevels !== 'undefined' && !!def && !!ParamLevels[def.id];
