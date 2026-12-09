@@ -70,6 +70,7 @@ const html=fs.readFileSync('mechanics.html','utf8'),{sandbox,ids,downloads}=domH
 for(const match of html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)){const name=match[1];vm.runInContext(fs.readFileSync(name,'utf8'),sandbox,{filename:name})}
 vm.runInContext(`
 for(const d of Mechanics.defs){selectExperiment(d.id,false);if(following)fitCamera();try{render()}catch(e){throw Error(d.id+": "+e.stack)}const bounds=sceneBounds();for(const s of plotSamples){const q=project(point(s));if(!q||q.x<bounds.left||q.x>bounds.right||q.y<bounds.top||q.y>bounds.bottom)throw Error('default fit clips '+d.id)}
+ if(simulation.plotAxis&&!plotSamples.every(s=>Number.isFinite(s[simulation.plotAxis.key])))throw Error('plotAxis.key must name a finite sample field: '+d.id);
  if(!$('plotPanel').hidden)throw Error('plot should start collapsed');
  $('play').onclick();if(!running)throw Error('play');advance(Math.min(.2,simulation.duration));$('play').onclick();
  $('timeline').value='500';$('timeline').oninput();if(Math.abs(t-simulation.duration*.5)>1e-9)throw Error('scrub');
