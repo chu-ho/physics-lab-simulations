@@ -3,7 +3,6 @@
 // 零點兩側變號與靈敏度（有限差分）、I_G ∝ ε、R_G 不影響零點、端點參數全部有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/wheatstone-bridge.js');
 const def = M.defs.find(d => d.id === 'wheatstone-bridge');
 const base = M.defaults(def);
 const run = o => def.build({ ...base, ...o });

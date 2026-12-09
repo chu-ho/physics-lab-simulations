@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),M=require('../mechanics-models.js');require('../models/projectile-explosion.js');
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),M=require('../mechanics-models.js');
 const d=M.defs.find(x=>x.id==='projectile-explosion'),near=(a,b,e=1e-7)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);let n=0;
 for(const angle of [15,45,75])for(const fraction of [.1,.5,.9])for(const progress of [.15,.5,.85])for(const direction of [-180,-90,0,90,180])for(const mode of [0,1]){
  const p={...M.defaults(d),angle,fraction,progress,direction,mode},s=d.build(p),te=s.explosionTime,o=s.origin,a=p.angle*Math.PI/180,ux=p.v*Math.cos(a),uy=p.v*Math.sin(a),f=s.fragments;

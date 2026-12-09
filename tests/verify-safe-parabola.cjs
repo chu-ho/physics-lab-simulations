@@ -1,6 +1,5 @@
 'use strict';
 const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
-require('../models/safe-parabola.js');
 const d=M.defs.find(d=>d.id==='safe-parabola'),near=(a,b,tol=1e-7)=>assert.ok(Math.abs(a-b)<tol,`${a} ≠ ${b}`);
 for(const v of [4,10,20])for(const h of [0,5,15])for(const g of [2,9.8,15]){
  const p={...M.defaults(d),v,h,g},sim=d.build(p);

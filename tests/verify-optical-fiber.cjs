@@ -4,7 +4,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const Mechanics = require('../mechanics-models.js');
-require('../models/optical-fiber.js');
 
 const def = Mechanics.defs.find(d => d.id === 'optical-fiber');
 const F = Mechanics.FiberOptics;

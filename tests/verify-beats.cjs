@@ -3,7 +3,6 @@
 // 包絡與逐週期最大 |y| 一致、f₁ = f₂ 無拍、夾子降頻方向、事件時刻為最弱點、參數端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/beats.js');
 const def = M.defs.find(d => d.id === 'beats');
 const base = M.defaults(def);
 const run = o => def.build({ ...base, ...o });

@@ -3,7 +3,6 @@
 // 對應物體的選取、事件時間、端點組合全部有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/powers-of-ten.js');
 const def = M.defs.find(d => d.id === 'powers-of-ten');
 assert.ok(def, 'powers-of-ten 未登錄');
 const base = M.defaults(def);

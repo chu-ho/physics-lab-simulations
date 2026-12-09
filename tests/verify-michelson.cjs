@@ -1,7 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
 const Mechanics = require('../mechanics-models.js');
-require('../models/michelson.js');
 
 const def = Mechanics.defs.find(d => d.id === 'michelson');
 const defaults = Mechanics.defaults(def);

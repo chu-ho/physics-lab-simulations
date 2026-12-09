@@ -3,7 +3,6 @@
 // 擬合以殘差正交條件（Σe = 0、ΣeI = 0）獨立檢查；固定種子可重現、不同種子不同；點出現時刻；端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/internal-resistance.js');
 const def = M.defs.find(d => d.id === 'internal-resistance');
 const base = M.defaults(def);
 const run = o => def.build({ ...base, ...o });

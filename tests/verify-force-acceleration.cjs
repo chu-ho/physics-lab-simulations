@@ -3,7 +3,6 @@
 // 總質量固定時 a ∝ m 精確線性（最小平方截距 0）、近似誤差 m/(M+m)、平衡摩擦與 μ 無關、未平衡時的截距 −μg。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/force-acceleration.js');
 const def = M.defs.find(d => d.id === 'force-acceleration');
 const base = M.defaults(def);
 const run = o => def.build({ ...base, ...o });

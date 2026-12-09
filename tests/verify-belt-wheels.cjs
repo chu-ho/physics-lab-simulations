@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/belt-wheels.js');
+const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
 const d=M.defs.find(x=>x.id==='belt-wheels'),near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
 let count=0;
 for(const rA of [.4,.9,1.8])for(const rB of [.4,1.5,1.8])for(const rC of [.4,.9,1.8])for(const rD of [.4,1,1.8])for(const omegaA of [.2,1,4]){

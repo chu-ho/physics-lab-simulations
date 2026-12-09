@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/bike-turn.js');
+const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
 const d=M.defs.find(x=>x.id==='bike-turn'),base=M.defaults(d),build=p=>d.build({...base,...p}),near=(a,b,t=1e-6)=>assert.ok(Math.abs(a-b)<=t,`${a} != ${b}`);
 for(const v of [1,5,10])for(const R of [3,8,15]){
  const sim=build({v,R,mu:1.5}),s=sim.sample(0);near(Math.tan(sim.equilibrium),v*v/(9.81*R));near(s.radius,R);near(s.speed,v);near(s.angularAcceleration,0);near(s.normal,base.m*9.81);near(s.friction,base.m*v*v/R);if(v*v/R<=1.5*9.81){near(sim.duration,8);near(sim.sample(8).lean,s.lean,2e-4)}else near(sim.duration,0);

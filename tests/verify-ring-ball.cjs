@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/ring-ball.js');
+const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
 const def=M.defs.find(d=>d.id==='ring-ball'),near=(a,b,tol=2e-7)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);let count=0;
 for(const ratio of [.1,.5,1,2,5])for(const offset of [-.75,-.35,0,.35,.75])for(const v of [1,3,5])for(const e of [.4,.7,1]){
  const p={...M.defaults(def),ratio,offset,v,e},sim=def.build(p),s0=sim.sample(0),mu=sim.mass*sim.ringMass/(sim.mass+sim.ringMass);

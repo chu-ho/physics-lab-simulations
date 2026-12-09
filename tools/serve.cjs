@@ -3,12 +3,15 @@
 // 不用 python -m http.server：Chrome 同時要求多個程式檔時，它在 Windows 上會偶發掉檔，
 // 實驗頁就會缺少 mechanics-scenes.js 等檔案而空白（2026-11-25 試玩：8 次冷啟動失敗 3 次，本伺服器 0 次）。
 // 用法：node tools/serve.cjs [port]，預設 8765。
+// 產生入口頁縮圖：node tools/serve.cjs [port] --thumbs，開啟印出的 tools/capture-thumbs.html；
+// 只有加 --thumbs 時才接受 POST /save-thumb?id=<實驗 id>，把 WebP 寫到 assets/thumbs/<id>.webp。
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..'),
   port = Number(process.argv[2]) || 8765,
+  thumbs = process.argv.includes('--thumbs'),
   types = {
     '.html': 'text/html; charset=utf-8',
     '.js': 'text/javascript; charset=utf-8',
@@ -26,6 +29,7 @@ const root = path.resolve(__dirname, '..'),
 
 http
   .createServer((req, res) => {
+    if (thumbs && req.method === 'POST' && req.url.startsWith('/save-thumb')) return saveThumb(req, res);
     let file;
     try {
       const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -50,4 +54,27 @@ http
       res.end(data);
     });
   })
-  .listen(port, '127.0.0.1', () => console.log('http://127.0.0.1:' + port + '/library.html'));
+  .listen(port, '127.0.0.1', () =>
+    console.log('http://127.0.0.1:' + port + (thumbs ? '/tools/capture-thumbs.html' : '/library.html'))
+  );
+
+// 只接受安全的實驗 id 與 200 KB 以內的 WebP
+function saveThumb(req, res) {
+  const id = new URL(req.url, 'http://localhost').searchParams.get('id') || '';
+  if (!/^[a-z0-9-]+$/.test(id)) {
+    res.writeHead(400).end('bad id');
+    return;
+  }
+  const chunks = [];
+  req.on('data', c => chunks.push(c));
+  req.on('end', () => {
+    const body = Buffer.concat(chunks);
+    if (body.length > 200_000 || body.subarray(8, 12).toString() !== 'WEBP') {
+      res.writeHead(400).end('not a small webp');
+      return;
+    }
+    fs.mkdirSync(path.join(root, 'assets', 'thumbs'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'assets', 'thumbs', id + '.webp'), body);
+    res.writeHead(200).end('ok ' + body.length);
+  });
+}

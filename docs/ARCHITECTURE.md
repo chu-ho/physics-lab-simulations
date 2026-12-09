@@ -74,7 +74,7 @@ simulation.events / markers → 事件文字 / 高度標線
 
 `models/acoustic-core.js`提供無DOM的複數運算及阻尼一維受迫聲管解，需先於`models/resonance-column.js`載入，modelDependencies會列出。`models/vacuum-bell.js`是等溫定容質量平衡與示意聲耦合，並非PV等溫壓縮實驗。
 
-入口頁縮圖：`assets/thumbs/<實驗id>.webp`由`node tools/thumb-server.cjs`啟動本機伺服器後，在瀏覽器開啟它印出的`tools/capture-thumbs.html`按「開始產生」重新擷取（真實場景、預設參數）；新增實驗後須補縮圖，verify-mechanics會檢查。入口頁小橫列資料在`assets/highlights.js`（手動維護，library.js的mountShelves渲染）。
+入口頁縮圖：`assets/thumbs/<實驗id>.webp`由`node tools/serve.cjs 8792 --thumbs`啟動本機伺服器後，在瀏覽器開啟它印出的`tools/capture-thumbs.html`按「開始產生」重新擷取（真實場景、預設參數）；新增實驗後須補縮圖，verify-mechanics會檢查。入口頁小橫列資料在`assets/highlights.js`（手動維護，library.js的mountShelves渲染）。
 
 `assets/derivations.js`在app前載入，無DOM：以實驗id取出的Derivations函式接收params與simulation，回傳steps（title／text／math，算式代入參數）與checks（derived／simulated／tolerance或approx）。app.renderDerivation在setup後且推導面板展開時才計算；verify-derivations.cjs以多組參數檢查推導＝模擬。新增題目只需在此檔加一個函式。
 
@@ -104,9 +104,9 @@ library.html 的 `#learning-map` 由 `assets/atlas.js` 的 `mountAtlas` 掛載�
 | `assets/atlas.js` | 共用篩選列（主線、搜尋、課本章節）、路線圖／星圖切換（localStorage 記憶）、`#map-章節/實驗` 深連結 |
 | `assets/course-route.js` | `createCourseRoute`：四欄路線、19 個站點與實驗列表 |
 | `assets/star-map.js` | `starLayout` 依資料計算星座版面（固定、無亂數）；`createStarMap` 處理 SVG 縮放平移、三層聚焦、標籤避讓與側欄 |
-| `assets/atlas.css` | 入口、路線圖、星圖與備援樣式；星圖文字以 `--u`（每像素對應的座標單位）換算成固定螢幕大小 |
+| `assets/atlas.css` | 入口、路線圖與星圖樣式；星圖文字以 `--u`（每像素對應的座標單位）換算成固定螢幕大小 |
 
-`#map-fallback` 是 `tools/build-map-fallback.cjs` 產生的無腳本章節清單，腳本載入後隱藏。修改章節資料後執行該工具，`tests/verify-learning-map.cjs` 會以 `--check` 確認一致。驗證：`tests/verify-learning-map.cjs`（資料）、`tests/verify-course-route.cjs`（入口與路線圖）、`tests/verify-star-map.cjs`（星圖）。
+沒有 JavaScript 時只顯示 `<noscript>` 提示（模擬本身也需要 JavaScript）。驗證：`tests/verify-learning-map.cjs`（資料）、`tests/verify-course-route.cjs`（入口與路線圖）、`tests/verify-star-map.cjs`（星圖）。
 
 ## 按需載入
 

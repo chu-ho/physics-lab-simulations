@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/incline-shadow.js');const d=M.defs.find(x=>x.id==='incline-shadow'),base=M.defaults(d),near=(a,b,tol=1e-7)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
+const assert=require('node:assert/strict'),M=require('../mechanics-models.js');const d=M.defs.find(x=>x.id==='incline-shadow'),base=M.defaults(d),near=(a,b,tol=1e-7)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
 let count=0;
 for(const slope of [0,30,45])for(const lightTilt of [-60,0,60])for(const azimuth of [-90,0,90])for(const v of [0,12]){
  const p={...base,slope,lightTilt,azimuth,v},sim=d.build(p),n=sim.normal,D=sim.lightDirection,dot=(u,w)=>u.reduce((a,x,i)=>a+x*w[i],0);assert.ok(Math.abs(dot(n,D))>=.5-1e-12);

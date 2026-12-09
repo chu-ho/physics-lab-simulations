@@ -10,8 +10,7 @@
     {
       "name": "thumb-server",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["tools/thumb-server.cjs"],
-      "env": { "PORT": "8792" },
+      "runtimeArgs": ["tools/serve.cjs", "8792", "--thumbs"],
       "port": 8792
     }
   ]

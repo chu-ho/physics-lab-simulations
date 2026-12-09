@@ -3,7 +3,6 @@
 // 指針偏轉與電源電壓成正比、滿刻度事件、誤差只與電阻比有關、端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/meter-conversion.js');
 const def = M.defs.find(d => d.id === 'meter-conversion');
 const base = M.defaults(def);
 const run = o => def.build({ ...base, ...o });

@@ -14,7 +14,7 @@ iframe{width:1000px;height:900px;border:1px solid #2c3d47;background:#fff}
 <body>
 <main>
 <h1>產生實驗縮圖</h1>
-<p>由 <code>node tools/thumb-server.cjs</code> 開啟本頁。每題以預設參數、播放到 35% 時間、放大場景後擷取場景區域，縮成 400×250 WebP，寫到 <code>assets/thumbs/</code>。</p>
+<p>由 <code>node tools/serve.cjs 8792 --thumbs</code> 開啟本頁。每題以預設參數、播放到 35% 時間、放大場景後擷取場景區域，縮成 400×250 WebP，寫到 <code>assets/thumbs/</code>。</p>
 <p><button id="run">開始產生</button> <span id="progress"></span></p>
 <iframe id="frame" src="../mechanics.html#experiment=incline" title="擷取用實驗頁"></iframe>
 <div id="log" role="log"></div>

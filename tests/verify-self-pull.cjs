@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/self-pull.js');const d=M.defs.find(x=>x.id==='self-pull'),near=(a,b,e=1e-7)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);
+const assert=require('node:assert/strict'),M=require('../mechanics-models.js');const d=M.defs.find(x=>x.id==='self-pull'),near=(a,b,e=1e-7)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);
 for(const mode of [0,1])for(const m of [20,60,100])for(const platformMass of [10,40,80])for(const pull of [0,100,600,1000,1600]){
  const p={...M.defaults(d),mode,m,platformMass,pull},sim=d.build(p),s0=sim.sample(0),mass=m+platformMass;
  near(sim.threshold,mass*9.81/(mode===0?1:2));

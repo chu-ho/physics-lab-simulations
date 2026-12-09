@@ -17,7 +17,6 @@ jobs:
       - name: Generated files are up to date
         run: |
           node tools/build-catalog.cjs --check
-          node tools/build-map-fallback.cjs --check
       - name: Documentation and context routes
         run: node tools/check-context.cjs
       - name: Full verification suite

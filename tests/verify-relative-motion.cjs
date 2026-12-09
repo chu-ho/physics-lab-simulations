@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/relative-motion.js');
+const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
 const d=M.defs.find(d=>d.id==='relative-motion'),p=M.defaults(d),s=d.build(p),near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 for(const t of [0,s.duration*.2,s.duration*.8,s.duration]){
  const w=s.sample(t),red=s.inFrame(t,'red'),blue=s.inFrame(t,'blue'),cart=s.inFrame(t,'cart');

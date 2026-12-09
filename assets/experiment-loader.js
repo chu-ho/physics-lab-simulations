@@ -18,9 +18,6 @@ const ExperimentLoader = (() => {
   function has(id) {
     return byId.has(id);
   }
-  function files(id) {
-    return byId.has(id) ? byId.get(id).files.slice() : [];
-  }
   function isReady(id) {
     if (!byId.has(id)) return true;
     if (assumeLoaded) return true;
@@ -54,7 +51,8 @@ const ExperimentLoader = (() => {
   }
   // 依序載入（後面的檔案可能依賴前面的核心或模型）
   function load(id) {
-    return files(id).reduce((chain, file) => chain.then(() => inject(file)), Promise.resolve());
+    const files = byId.has(id) ? byId.get(id).files : [];
+    return files.reduce((chain, file) => chain.then(() => inject(file)), Promise.resolve());
   }
   function writeInitial() {
     if (!canWrite) return;
@@ -64,33 +62,18 @@ const ExperimentLoader = (() => {
       loaded.add(file);
     }
   }
-  return {
-    has,
-    files,
-    isReady,
-    load,
-    writeInitial,
-    requestedId,
-    loaded,
-    get assumeLoaded() {
-      return assumeLoaded;
-    },
-    set assumeLoaded(value) {
-      assumeLoaded = Boolean(value);
-    }
-  };
-})();
-ExperimentLoader.writeInitial();
-// DOM 測試支架（tools/dom-harness.cjs）提供 __loadScript：預設依目錄順序載入全部實驗檔案，等同完整頁面；
-// 設定 __isolatedExperiment 時只載入該實驗的檔案，用來驗證按需載入的檔案清單完整。
-if (typeof __loadScript === 'function') {
-  const isolated = typeof __isolatedExperiment === 'string' ? __isolatedExperiment : '';
-  const all = [];
-  for (const entry of isolated ? MechanicsCatalog.filter(item => item.id === isolated) : MechanicsCatalog)
-    for (const file of entry.files) if (!all.includes(file)) all.push(file);
-  for (const file of all) {
-    __loadScript(file);
-    ExperimentLoader.loaded.add(file);
+  writeInitial();
+  // DOM 測試支架（tools/dom-harness.cjs）提供 __loadScript：預設依目錄順序載入全部實驗檔案，等同完整頁面；
+  // 設定 __isolatedExperiment 時只載入該實驗的檔案，用來驗證按需載入的檔案清單完整。
+  if (typeof __loadScript === 'function') {
+    const isolated = typeof __isolatedExperiment === 'string' ? __isolatedExperiment : '';
+    for (const entry of isolated ? MechanicsCatalog.filter(item => item.id === isolated) : MechanicsCatalog)
+      for (const file of entry.files)
+        if (!loaded.has(file)) {
+          __loadScript(file);
+          loaded.add(file);
+        }
+    if (isolated) assumeLoaded = false;
   }
-  if (isolated) ExperimentLoader.assumeLoaded = false;
-}
+  return { has, isReady, load };
+})();

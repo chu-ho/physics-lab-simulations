@@ -3,7 +3,6 @@
 // 圓錐角 cosφ = m/M、半徑 L sinφ、縮放律 P ∝ √(mL/M)、M ≫ m 的水平近似、M ≤ m 的安全處理、端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/centripetal-stopper.js');
 const def = M.defs.find(d => d.id === 'centripetal-stopper');
 const { K, TOP } = M.CentripetalStopper;
 const base = M.defaults(def);

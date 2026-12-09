@@ -4,7 +4,6 @@
 // 恢復係數隨阻尼單調下降、衝量與 k 無關；能量收支；縮放律；端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/impulse-ft.js');
 const def = M.defs.find(d => d.id === 'impulse-ft');
 const base = M.defaults(def);
 const run = o => def.build({ ...base, ...o });

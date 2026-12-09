@@ -3,7 +3,6 @@
 // 播放夾緊過程與參數端點全部有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/vernier-micrometer.js');
 const def = M.defs.find(d => d.id === 'vernier-micrometer');
 const VM = M.VernierMicrometer;
 const base = M.defaults(def);

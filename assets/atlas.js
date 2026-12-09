@@ -238,8 +238,6 @@ function mountAtlas(catalogue) {
     return true;
   }
 
-  const fallback = document.getElementById('map-fallback');
-  if (fallback) fallback.hidden = true;
   section.setAttribute('data-ready', 'true');
   let saved = 'route';
   try {

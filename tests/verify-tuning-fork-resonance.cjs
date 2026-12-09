@@ -4,7 +4,6 @@
 // 失諧時 B 最大能量隨失諧下降並符合 (K/ω)²/[(K/ω)²+Δω²]、有阻尼時總能遞減、參數端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/tuning-fork-resonance.js');
 const def = M.defs.find(d => d.id === 'tuning-fork-resonance');
 const base = M.defaults(def);
 const run = o => def.build({ ...base, ...o });

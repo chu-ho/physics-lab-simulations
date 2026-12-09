@@ -2,7 +2,6 @@
 // 雙折射波片的獨立驗證：用另寫的 2×2 複數 Jones 矩陣與實數時間取樣核對模型。
 const assert = require('node:assert/strict');
 const Mechanics = require('../mechanics-models.js');
-require('../models/waveplate.js');
 
 const def = Mechanics.defs.find(d => d.id === 'waveplate');
 const defaults = Mechanics.defaults(def);

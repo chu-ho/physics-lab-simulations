@@ -1,6 +1,6 @@
 'use strict';
 // 學習地圖的共用章節資料：四主線十九章、先備關係、學習層次、別名與探究活動。
-// 由 atlas.js（路線圖與星圖）與 tools/build-map-fallback.cjs 使用。
+// 由 atlas.js（路線圖與星圖）使用。
 
 const learningBranches = [
   [

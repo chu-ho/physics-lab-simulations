@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),M=require('../mechanics-models.js');require('../models/moving-atwood.js');
+const assert=require('node:assert/strict'),M=require('../mechanics-models.js');
 const d=M.defs.find(d=>d.id==='moving-atwood'),near=(a,b,e=1e-7)=>assert.ok(Math.abs(a-b)<=e,`${a} != ${b}`),names=['A','B','C','D'];
 let count=0;
 for(const masses of [[5,3,3,2],[1,1,1,1],[1,8,8,1],[8,1,1,1],[1,1,1,8],[8,8,8,8]])for(const supportA of [-9.81,-6,0,5]){

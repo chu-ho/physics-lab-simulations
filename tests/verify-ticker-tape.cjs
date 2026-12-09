@@ -3,7 +3,6 @@
 // 最小平方加速度 = 真值、頻率縮放、模式 1 牛頓第二定律（以功能原理獨立核對）、靜摩擦與減速停止、端點有限。
 const assert = require('node:assert/strict');
 const M = require('../mechanics-models.js');
-require('../models/ticker-tape.js');
 const def = M.defs.find(d => d.id === 'ticker-tape');
 const TT = M.TickerTape;
 const base = M.defaults(def);
