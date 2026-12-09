@@ -172,6 +172,13 @@ function formatParameter(value, step) {
     digits = Math.max(0, (coefficient.split('.')[1]?.length || 0) - Number(exponent));
   return Number(value).toFixed(Math.min(8, digits));
 }
+// 參數值夾在範圍內並對齊步長格點（分享網址、場景拖曳共用）；模式類參數常直接當陣列索引，不能帶小數。
+function snapParam(p, raw) {
+  const [coefficient, exponent = '0'] = String(p.step).toLowerCase().split('e'),
+    digits = Math.max(0, (coefficient.split('.')[1]?.length || 0) - Number(exponent)),
+    snapped = p.min + Math.round((raw - p.min) / p.step) * p.step;
+  return +Math.min(p.max, Math.max(p.min, snapped)).toFixed(Math.min(20, digits));
+}
 // 讀數格式：浮點殘差（|v| < 1e-9）顯示 0.00；小量保留三位有效數字而不是被捨成 0.00；
 // 一萬到一千萬之間用整數，不用科學記號。
 function format(v) {
@@ -323,7 +330,7 @@ function selectExperiment(id, updateURL = true, overrides = {}) {
   params = Mechanics.defaults(def);
   for (const p of def.params) {
     const value = overrides[p.id] === '' ? NaN : +overrides[p.id];
-    if (Number.isFinite(value)) params[p.id] = Math.min(p.max, Math.max(p.min, value));
+    if (Number.isFinite(value)) params[p.id] = snapParam(p, value);
   }
   if (def.initialView) Object.assign(camera, def.initialView);
   if (typeof annotationSelect === 'function') annotationSelect();
@@ -885,7 +892,8 @@ function drawPlot() {
     return;
   }
   const m = plotMetrics().find(m => m.key === $('plotMetric').value) || def.metrics[0],
-    values = plotSamples.map(s => s[m.key]),
+    // 只有部分時段存在的量會出現 NaN／undefined：用有限值定範圍，繪線時斷開
+    values = plotSamples.map(s => s[m.key]).filter(Number.isFinite),
     low = Math.min(0, ...values),
     high = Math.max(0, ...values),
     range = high - low || 1,
@@ -896,9 +904,16 @@ function drawPlot() {
     right = w - 8,
     top = 10,
     bottom = h - 18;
-  const px = time => left + (right - left) * (simulation.duration ? time / simulation.duration : 0),
-    py = v => bottom - ((v - min) / (max - min)) * (bottom - top);
-  const axis = simulation.plotAxis;
+  // 有 plotAxis 時橫軸依該量的首尾取樣值線性對應（該量不必與時間成正比）；否則依時間
+  const plotAxis = simulation.plotAxis,
+    axis =
+      plotAxis && [plotSamples[0], plotSamples.at(-1)].every(s => Number.isFinite(s?.[plotAxis.key])) ? plotAxis : null,
+    xOf = axis ? s => s[axis.key] : s => s.time,
+    x0 = axis ? plotSamples[0][axis.key] : 0,
+    x1 = axis ? plotSamples.at(-1)[axis.key] : simulation.duration,
+    px = s => left + (right - left) * (x1 !== x0 ? (xOf(s) - x0) / (x1 - x0) : 0),
+    py = v => bottom - ((v - min) / (max - min)) * (bottom - top),
+    now = Object.assign({}, stateAt(t), { time: t });
   $('plotLabel').textContent = m.unit ? m.label + ' / ' + m.unit : m.label;
   c.setAttribute(
     'aria-label',
@@ -925,25 +940,38 @@ function drawPlot() {
   g.fillText(format(high), left - 4, top + 5);
   g.fillText(format(low), left - 4, bottom - 2);
   g.textAlign = 'left';
-  g.fillText(axis ? format(plotSamples[0][axis.key]) : '0', left, bottom + 13);
+  g.fillText(axis ? format(x0) : '0', left, bottom + 13);
   g.textAlign = 'right';
   g.fillText(
-    axis ? format(plotSamples.at(-1)[axis.key]) + ' ' + axis.unit : format(simulation.duration) + ' s',
+    axis ? format(x1) + ' ' + axis.unit : format(simulation.duration) + ' s',
     right,
     bottom + 13
   );
   g.strokeStyle = '#8ee0c0';
   g.lineWidth = 1.5;
   g.beginPath();
-  plotSamples.forEach((s, i) => (i ? g.lineTo(px(s.time), py(s[m.key])) : g.moveTo(px(s.time), py(s[m.key]))));
+  let drawing = false;
+  for (const s of plotSamples) {
+    if (!Number.isFinite(s[m.key])) {
+      drawing = false;
+      continue;
+    }
+    if (drawing) g.lineTo(px(s), py(s[m.key]));
+    else g.moveTo(px(s), py(s[m.key]));
+    drawing = true;
+  }
   g.stroke();
+  const cursor = px(now);
+  if (!Number.isFinite(cursor)) return;
   g.strokeStyle = '#ffb36b88';
   g.beginPath();
-  g.moveTo(px(t), top);
-  g.lineTo(px(t), bottom);
+  g.moveTo(cursor, top);
+  g.lineTo(cursor, bottom);
   g.stroke();
+  const current = now[m.key];
+  if (!Number.isFinite(current)) return;
   g.fillStyle = '#ffb36b';
   g.beginPath();
-  g.arc(px(t), py(stateAt(t)[m.key]), 3, 0, TAU);
+  g.arc(cursor, py(current), 3, 0, TAU);
   g.fill();
 }

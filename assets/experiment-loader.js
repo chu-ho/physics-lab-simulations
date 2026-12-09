@@ -26,12 +26,17 @@ const ExperimentLoader = (() => {
     if (assumeLoaded) return true;
     return byId.get(id).files.every(file => loaded.has(file));
   }
+  // 網址加上 catalog 的內容雜湊版本參數，模型或場景更新後不會從快取拿到舊檔；loaded 仍以不帶參數的檔名記錄。
+  function url(file) {
+    const version = typeof MechanicsFileVersions === 'object' ? MechanicsFileVersions[file] : '';
+    return version ? file + '?v=' + version : file;
+  }
   function inject(file) {
     if (loaded.has(file)) return Promise.resolve();
     if (pending.has(file)) return pending.get(file);
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = file;
+      script.src = url(file);
       script.async = false;
       script.onload = () => {
         loaded.add(file);
@@ -55,7 +60,7 @@ const ExperimentLoader = (() => {
     if (!canWrite) return;
     const entry = byId.get(requestedId()) || MechanicsCatalog[0];
     for (const file of entry.files) {
-      document.write('<script src="' + file + '"></script>');
+      document.write('<script src="' + url(file) + '"></script>');
       loaded.add(file);
     }
   }

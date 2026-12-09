@@ -86,7 +86,7 @@
           orbit: rot,
           normal,
           center: [0, H, 0],
-          plotAxis: { label: '動畫時間（1秒代表1日）', unit: 's' },
+          plotAxis: { key: 'time', label: '動畫時間（1秒代表1日）', unit: 's' },
           endLabel: '觀察完成'
         }
       );

@@ -44,6 +44,8 @@
       states.push(state);
     }
     return trajectory(duration, t => {
+      // duration = 0 時只有初始狀態，沒有可內插的區間
+      if (states.length < 2) return map(states[0].slice(), t);
       const f = t / dt,
         i = Math.min(states.length - 2, Math.floor(f)),
         a = f - i;
