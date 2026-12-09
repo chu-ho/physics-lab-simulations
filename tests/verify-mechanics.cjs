@@ -147,7 +147,7 @@ assert.equal(library.ids['atlas-trunks'].children.length,5);
 {const {LibraryHighlights}=require('../assets/highlights.js'),catalogIds=new Set(defs.map(d=>d.id));
 for(const item of [...LibraryHighlights.start,...LibraryHighlights.recent])assert.ok(catalogIds.has(item.id),'highlight for missing experiment '+item.id);
 assert.ok(LibraryHighlights.recent.every((item,i,all)=>/^\d{4}-\d{2}-\d{2}$/.test(item.date)&&(!i||all[i-1].date>=item.date)),'recent highlights need dates, newest first');
-for(const d of defs){const file='assets/thumbs/'+d.id+'.webp';assert.ok(fs.existsSync(file),'missing thumbnail '+file+'（執行 node tools/thumb-server.cjs 產生）');const buf=fs.readFileSync(file);assert.ok(buf.subarray(8,12).toString()==='WEBP'&&buf.length<60000,'bad thumbnail '+file);}
+for(const d of defs){const file='assets/thumbs/'+d.id+'.webp';assert.ok(fs.existsSync(file),'missing thumbnail '+file+'（執行 node tools/serve.cjs 8792 --thumbs 產生）');const buf=fs.readFileSync(file);assert.ok(buf.subarray(8,12).toString()==='WEBP'&&buf.length<60000,'bad thumbnail '+file);}
 const shelf=library.ids['shelf-list'],tabs=library.ids.shelves.children[0];
 assert.equal(library.ids.shelves.hidden,false);
 assert.equal(shelf.children.length,LibraryHighlights.start.length);
