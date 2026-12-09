@@ -172,6 +172,13 @@ function formatParameter(value, step) {
     digits = Math.max(0, (coefficient.split('.')[1]?.length || 0) - Number(exponent));
   return Number(value).toFixed(Math.min(8, digits));
 }
+// 參數值夾在範圍內並對齊步長格點（分享網址、場景拖曳共用）；模式類參數常直接當陣列索引，不能帶小數。
+function snapParam(p, raw) {
+  const [coefficient, exponent = '0'] = String(p.step).toLowerCase().split('e'),
+    digits = Math.max(0, (coefficient.split('.')[1]?.length || 0) - Number(exponent)),
+    snapped = p.min + Math.round((raw - p.min) / p.step) * p.step;
+  return +Math.min(p.max, Math.max(p.min, snapped)).toFixed(Math.min(20, digits));
+}
 // 讀數格式：浮點殘差（|v| < 1e-9）顯示 0.00；小量保留三位有效數字而不是被捨成 0.00；
 // 一萬到一千萬之間用整數，不用科學記號。
 function format(v) {
@@ -323,7 +330,7 @@ function selectExperiment(id, updateURL = true, overrides = {}) {
   params = Mechanics.defaults(def);
   for (const p of def.params) {
     const value = overrides[p.id] === '' ? NaN : +overrides[p.id];
-    if (Number.isFinite(value)) params[p.id] = Math.min(p.max, Math.max(p.min, value));
+    if (Number.isFinite(value)) params[p.id] = snapParam(p, value);
   }
   if (def.initialView) Object.assign(camera, def.initialView);
   if (typeof annotationSelect === 'function') annotationSelect();

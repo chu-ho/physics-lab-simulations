@@ -203,8 +203,7 @@ function sceneDragMove(e) {
   for (const [key, raw] of Object.entries(h.toParams(target))) {
     const p = def.params.find(q => q.id === key);
     if (!p || !Number.isFinite(raw)) continue;
-    const decimals = (String(p.step).split('.')[1] || '').length,
-      value = +Math.min(p.max, Math.max(p.min, p.min + Math.round((raw - p.min) / p.step) * p.step)).toFixed(decimals);
+    const value = snapParam(p, raw);
     if (value === params[key]) continue;
     params[key] = value;
     $('param-' + key).value = value;
