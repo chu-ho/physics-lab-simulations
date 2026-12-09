@@ -296,3 +296,7 @@ verify-audio.cjs以mock檢查明確使用者啟用、物理Hz、平滑gain、暫
 `node tests/verify-all.cjs` 完整執行通過：149 個入口（146 共用模型＋3 獨立拋體頁）、3580 組共用參數配置、146 個場景與播放／控制流程、總覽篩選與本機連結，以及各題 `tests/verify-<id>.cjs` 獨立物理驗證，耗時約 1 分 56 秒。先前因 OneDrive 雲端檔案未下載而無法讀取的 89 個驗證檔，本次均可讀取並通過。`node tools/check-context.cjs` 通過：9 份文件、146 組模型／場景映射與 CLI 路由。
 
 仍待：真實瀏覽器版面與操作驗收、學生試用。DOM 替身與離線 Canvas 預覽不等同瀏覽器驗收。
+
+## 2026-12-10 全套回歸
+
+修正正確性審查（`docs/reviews/2026-12-10-correctness-review.md`）第 1–6 項後（PR #33），`node tests/verify-all.cjs` 完整執行通過：190 個入口（187 共用模型＋3 獨立拋體頁）、170 個驗證檔、4615 組共用參數配置、187 個場景與播放／控制流程。`npm run check` 通過：catalog 187 個實驗、314 個按需檔；靜態地圖 190 個連結；check-context 187 組模型／場景映射。以上數字只代表當天結果，之後以執行輸出為準。
