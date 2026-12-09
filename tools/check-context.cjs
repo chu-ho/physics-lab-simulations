@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{spawnSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),routes=require('../docs/routes.json'),{defs}=require('../mechanics-models.js');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8'),exists=file=>fs.existsSync(path.join(root,file));
-const docs=['AGENTS.md','README.md','CURRICULUM.md','QA.md','docs/ARCHITECTURE.md','docs/PHYSICS.md','docs/WORKFLOWS.md','docs/plans/INDEX.md','docs/plans/TEMPLATE.md'];
+const docs=['AGENTS.md','README.md','docs/CURRICULUM.md','docs/QA.md','docs/ARCHITECTURE.md','docs/PHYSICS.md','docs/WORKFLOWS.md','docs/plans/INDEX.md','docs/plans/TEMPLATE.md'];
 let references=0;
 for(const file of docs){assert.ok(exists(file),'missing '+file);for(const m of read(file).matchAll(/\[[^\]]*\]\(([^)]+)\)/g)){const target=m[1].replace(/^<|>$/g,'');if(/^(https?:|#)/.test(target))continue;const resolved=path.resolve(root,path.dirname(file),target.split(/[?#]/)[0]);assert.ok(fs.existsSync(resolved),`${file}: broken link ${target}`);references++}}
 for(const [key,t]of Object.entries(routes.tasks)){assert.ok(t.purpose&&Array.isArray(t.sources)&&Array.isArray(t.read)&&Array.isArray(t.checks),key+' malformed');for(const file of [...t.sources,...t.read])assert.ok(exists(file),key+' missing '+file);for(const symbol of t.symbols)assert.ok(t.sources.some(f=>read(f).replace(/\s+/g,'').includes(symbol.replace(/\s+/g,''))),key+' stale symbol '+symbol)}

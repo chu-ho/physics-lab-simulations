@@ -53,4 +53,4 @@ node tools/context.cjs --task legacy-stairs
 - 持續規則改 AGENTS；模型契約改 PHYSICS；任務路由改 routes.json；執行中狀態改對應計畫。
 - 不把同一份規格複製到每個文件，也不把臨時狀態寫成永久規則。
 - 檔名／符號／kind／入口或驗證依賴變動後，跑 `node tools/check-context.cjs`。
-- `QA.md` 的歷史通過數量可能過期；以本次程式和實際檢查輸出更新，不硬改數字湊齊。
+- `docs/QA.md` 的歷史通過數量可能過期；以本次程式和實際檢查輸出更新，不硬改數字湊齊。

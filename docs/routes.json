@@ -11,8 +11,8 @@
         "mechanics-models.js",
         "assets/mechanics-scenes.js",
         "assets/mechanics-app.js",
-        "verify-mechanics.cjs",
-        "CURRICULUM.md"
+        "tests/verify-mechanics.cjs",
+        "docs/CURRICULUM.md"
       ],
       "symbols": [
         "function add(",
@@ -20,7 +20,7 @@
         "function fitCamera("
       ],
       "checks": [
-        "node verify-mechanics.cjs",
+        "node tests/verify-mechanics.cjs",
         "node tools/check-context.cjs"
       ]
     },
@@ -31,14 +31,14 @@
       ],
       "sources": [
         "mechanics-models.js",
-        "verify-mechanics.cjs"
+        "tests/verify-mechanics.cjs"
       ],
       "symbols": [
         "function trajectory(",
         "function integrated("
       ],
       "checks": [
-        "node verify-mechanics.cjs"
+        "node tests/verify-mechanics.cjs"
       ]
     },
     "scene": {
@@ -58,8 +58,8 @@
         "function project("
       ],
       "checks": [
-        "node verify-all.cjs",
-        "node render-previews.cjs"
+        "node tests/verify-all.cjs",
+        "node tools/render-previews.cjs"
       ]
     },
     "ui": {
@@ -81,9 +81,9 @@
         ".fullscreen"
       ],
       "checks": [
-        "node verify-mechanics.cjs",
-        "node verify-annotations.cjs",
-        "node verify-derivations.cjs"
+        "node tests/verify-mechanics.cjs",
+        "node tests/verify-annotations.cjs",
+        "node tests/verify-derivations.cjs"
       ]
     },
     "chart": {
@@ -94,7 +94,7 @@
         "assets/mechanics.css",
         "assets/mechanics-controls.js",
         "assets/mechanics-app.js",
-        "verify-mechanics.cjs",
+        "tests/verify-mechanics.cjs",
         "assets/mechanics-plots.js"
       ],
       "symbols": [
@@ -106,7 +106,7 @@
         "show plot"
       ],
       "checks": [
-        "node verify-mechanics.cjs"
+        "node tests/verify-mechanics.cjs"
       ]
     },
     "catalog": {
@@ -124,7 +124,7 @@
         "function renderCards("
       ],
       "checks": [
-        "node verify-mechanics.cjs",
+        "node tests/verify-mechanics.cjs",
         "node tools/check-context.cjs"
       ]
     },
@@ -133,14 +133,14 @@
       "read": [],
       "sources": [
         "projectile.html",
-        "verify-projectile.cjs"
+        "tests/verify-projectile.cjs"
       ],
       "symbols": [
         "function model(",
         "function render("
       ],
       "checks": [
-        "node verify-projectile.cjs"
+        "node tests/verify-projectile.cjs"
       ]
     },
     "legacy-stairs": {
@@ -148,7 +148,7 @@
       "read": [],
       "sources": [
         "staircase-projectile.html",
-        "verify-stairs.cjs"
+        "tests/verify-stairs.cjs"
       ],
       "symbols": [
         "function model(",
@@ -156,7 +156,7 @@
         "function updateUI("
       ],
       "checks": [
-        "node verify-stairs.cjs"
+        "node tests/verify-stairs.cjs"
       ]
     },
     "legacy-incline": {
@@ -164,14 +164,14 @@
       "read": [],
       "sources": [
         "inclined-projectile.html",
-        "verify-incline.cjs"
+        "tests/verify-incline.cjs"
       ],
       "symbols": [
         "function model(",
         "function clearance("
       ],
       "checks": [
-        "node verify-incline.cjs"
+        "node tests/verify-incline.cjs"
       ]
     },
     "bungee": {
@@ -183,7 +183,7 @@
         "mechanics-models.js",
         "assets/mechanics-scenes.js",
         "assets/mechanics-app.js",
-        "verify-mechanics.cjs",
+        "tests/verify-mechanics.cjs",
         "bungee.html"
       ],
       "symbols": [
@@ -195,8 +195,8 @@
         "bungee lowest point"
       ],
       "checks": [
-        "node verify-mechanics.cjs",
-        "node render-previews.cjs"
+        "node tests/verify-mechanics.cjs",
+        "node tools/render-previews.cjs"
       ]
     },
     "verify": {
@@ -206,19 +206,19 @@
         "docs/ARCHITECTURE.md"
       ],
       "sources": [
-        "verify-all.cjs",
-        "verify-mechanics.cjs",
-        "verify-projectile.cjs",
-        "verify-stairs.cjs",
-        "verify-incline.cjs",
-        "render-previews.cjs",
+        "tests/verify-all.cjs",
+        "tests/verify-mechanics.cjs",
+        "tests/verify-projectile.cjs",
+        "tests/verify-stairs.cjs",
+        "tests/verify-incline.cjs",
+        "tools/render-previews.cjs",
         "tools/dom-harness.cjs"
       ],
       "symbols": [
         "function domHarness("
       ],
       "checks": [
-        "node verify-all.cjs"
+        "node tests/verify-all.cjs"
       ]
     },
     "long-plan": {
@@ -261,7 +261,7 @@
         "assets/mechanics-app.js",
         "assets/mechanics-controls.js",
         "mechanics.html",
-        "verify-audio.cjs"
+        "tests/verify-audio.cjs"
       ],
       "symbols": [
         "enableFromGesture",
@@ -269,8 +269,8 @@
         "toggleSound"
       ],
       "checks": [
-        "node verify-audio.cjs",
-        "node verify-mechanics.cjs"
+        "node tests/verify-audio.cjs",
+        "node tests/verify-mechanics.cjs"
       ]
     }
   },
@@ -635,165 +635,165 @@
     "tuning-fork-resonance": "assets/scenes-tuning-fork-resonance.js"
   },
   "modelVerifiers": {
-    "optical-polarizers": "verify-optical-polarizers.cjs",
-    "hydrostatic-buoyancy": "verify-hydrostatic-buoyancy.cjs",
-    "nuclear-binding": "verify-nuclear-binding.cjs",
-    "rutherford-scattering": "verify-rutherford-scattering.cjs",
-    "generator-transformer": "verify-generator-transformer.cjs",
-    "charged-particle": "verify-charged-particle.cjs",
-    "wire-magnetic-field": "verify-wire-magnetic-field.cjs",
-    "rlc-resonance": "verify-rlc-resonance.cjs",
-    "eddy-current": "verify-eddy-current.cjs",
-    "carnot-engine": "verify-carnot-engine.cjs",
-    "pn-junction": "verify-pn-junction.cjs",
-    "quantum-well": "verify-quantum-well.cjs",
-    "hydrogen-orbitals": "verify-hydrogen-orbitals.cjs",
-    "matter-wave": "verify-matter-wave.cjs",
-    "parallel-capacitor": "verify-parallel-capacitor.cjs",
-    "gauss-surface": "verify-gauss-surface.cjs",
-    "thin-film": "verify-thin-film.cjs",
-    "michelson": "verify-michelson.cjs",
-    "newton-rings": "verify-newton-rings.cjs",
-    "blackbody-radiation": "verify-blackbody-radiation.cjs",
-    "hydrogen-spectrum": "verify-hydrogen-spectrum.cjs",
-    "radioactive-decay": "verify-radioactive-decay.cjs",
-    "pv-path": "verify-pv-path.cjs",
-    "magnetic-induction": "verify-magnetic-induction.cjs",
-    "circuit-rc": "verify-circuit-rc.cjs",
-    "photoelectric": "verify-photoelectric.cjs",
-    "millikan-oil-drop": "verify-millikan-oil-drop.cjs",
-    "xray-bragg": "verify-xray-bragg.cjs",
-    "em-wave": "verify-em-wave.cjs",
-    "waveplate": "verify-waveplate.cjs",
-    "airplane-drop": "verify-airplane-drop.cjs",
-    "safe-parabola": "verify-safe-parabola.cjs",
-    "relative-motion": "verify-relative-motion.cjs",
-    "shoot-monkey": "verify-shoot-monkey.cjs",
-    "incline-shadow": "verify-incline-shadow.cjs",
-    "optimal-projectile": "verify-optimal-projectile.cjs",
-    "shm-projection": "verify-shm-projection.cjs",
-    "vertical-spring": "verify-vertical-spring.cjs",
-    "belt-wheels": "verify-belt-wheels.cjs",
-    "spring": "verify-spring-energy.cjs",
-    "slip-or-tip": "verify-slip-or-tip.cjs",
-    "block-stack": "verify-block-stack.cjs",
-    "self-pull": "verify-self-pull.cjs",
-    "moving-atwood": "verify-moving-atwood.cjs",
-    "conveyor-friction": "verify-conveyor-friction.cjs",
-    "power-hoist": "verify-power-hoist.cjs",
-    "gravitation-g": "verify-gravitation-g.cjs",
-    "measurement-uncertainty": "verify-measurement-uncertainty.cjs",
-    "dimensional-analysis": "verify-dimensional-analysis.cjs",
-    "bike-turn": "verify-bike-turn.cjs",
-    "projectile-explosion": "verify-projectile-explosion.cjs",
-    "recoiling-wedge": "verify-recoiling-wedge.cjs",
-    "person-boat": "verify-person-boat.cjs",
-    "ring-ball": "verify-ring-ball.cjs",
-    "half-circle": "verify-half-circle.cjs",
-    "pulled-spool": "verify-pulled-spool.cjs",
-    "conical": "verify-conical-angular.cjs",
-    "noninertial": "verify-noninertial.cjs",
-    "hole-table": "verify-hole-table.cjs",
-    "collision": "verify-contact-collision.cjs",
-    "collision-2d": "verify-collision-2d.cjs",
-    "orbit": "verify-orbit-power.cjs",
-    "binary-stars": "verify-binary-stars.cjs",
-    "intercontinental": "verify-intercontinental.cjs",
-    "projectile-cone": "verify-projectile-cone.cjs",
-    "wall-spring-pair": "verify-wall-spring-pair.cjs",
-    "spring-wire-cut": "verify-spring-wire-cut.cjs",
-    "falling-spring": "verify-falling-spring.cjs",
-    "vertical-spring-pair": "verify-vertical-spring-pair.cjs",
-    "damped": "verify-damped-vertical.cjs",
-    "resonance-bank": "verify-resonance-bank.cjs",
-    "coupled-oscillators": "verify-coupled-oscillators.cjs",
-    "spring-atwood": "verify-spring-atwood.cjs",
-    "ball-rod": "verify-ball-rod.cjs",
-    "rough-bounce": "verify-rough-bounce.cjs",
-    "joule-experiment": "verify-joule-experiment.cjs",
-    "thermal-lattice": "verify-thermal-lattice.cjs",
-    "ideal-gas": "verify-ideal-gas.cjs",
-    "maxwell-distribution": "verify-maxwell-distribution.cjs",
-    "equipartition": "verify-equipartition.cjs",
-    "adiabatic-pistons": "verify-adiabatic-pistons.cjs",
-    "basic-waves": "verify-basic-waves.cjs",
-    "standing-waves": "verify-standing-waves.cjs",
-    "longitudinal-tube": "verify-longitudinal-tube.cjs",
-    "string-interface": "verify-string-interface.cjs",
-    "wave-polarization": "verify-wave-polarization.cjs",
-    "wave-function": "verify-wave-function.cjs",
-    "string-wave-energy": "verify-string-wave-energy.cjs",
-    "two-source-interference": "verify-two-source-interference.cjs",
-    "resonance-column": "verify-resonance-column.cjs",
-    "vacuum-bell": "verify-vacuum-bell.cjs",
-    "sound-speed": "verify-sound-speed.cjs",
-    "echo": "verify-echo.cjs",
-    "doppler": "verify-doppler.cjs",
-    "sound-elements": "verify-sound-elements.cjs",
-    "fourier-square": "verify-fourier-square.cjs",
-    "plane-mirror": "verify-plane-mirror.cjs",
-    "shared-mirror": "verify-shared-mirror.cjs",
-    "double-mirror": "verify-double-mirror.cjs",
-    "conic-mirror": "verify-conic-mirror.cjs",
-    "image-drawing": "verify-image-drawing.cjs",
-    "refraction-cart": "verify-refraction-cart.cjs",
-    "layered-refraction": "verify-layered-refraction.cjs",
-    "straw-cup": "verify-straw-cup.cjs",
-    "apparent-depth": "verify-apparent-depth.cjs",
-    "sphere-lens": "verify-sphere-lens.cjs",
-    "fresnel": "verify-fresnel.cjs",
-    "eye-lens": "verify-eye-lens.cjs",
-    "dancing-image": "verify-dancing-image.cjs",
-    "half-lens": "verify-half-lens.cjs",
-    "optical-parallax": "verify-optical-parallax.cjs",
-    "optical-instruments": "verify-optical-instruments.cjs",
-    "rainbow": "verify-rainbow.cjs",
-    "prism-dispersion": "verify-prism-dispersion.cjs",
-    "optical-fiber": "verify-optical-fiber.cjs",
-    "dolly-zoom": "verify-dolly-zoom.cjs",
-    "double-slit": "verify-double-slit.cjs",
-    "diffraction-amplitudes": "verify-diffraction-amplitudes.cjs",
-    "aperture-pattern": "verify-aperture-pattern.cjs",
-    "rgb-lights": "verify-rgb-lights.cjs",
-    "optical-grating": "verify-optical-grating.cjs",
-    "electroscope": "verify-electroscope.cjs",
-    "two-charges": "verify-two-charges.cjs",
-    "floating-block-shm": "verify-floating-block-shm.cjs",
-    "pendulum-angle-comparison": "verify-pendulum-angle-comparison.cjs",
-    "violin-fourier": "verify-violin-fourier.cjs",
-    "celestial-sphere": "verify-celestial-sphere.cjs",
-    "moon-earth": "verify-moon-earth.cjs",
-    "sun-earth": "verify-sun-earth.cjs",
-    "sun-earth-moon": "verify-sun-earth-moon.cjs",
-    "emf-power": "verify-emf-power.cjs",
-    "current-balance": "verify-current-balance.cjs",
-    "cathode-ray": "verify-cathode-ray.cjs",
-    "charge-landscape": "verify-charge-landscape.cjs",
-    "equipotential-mapping": "verify-equipotential-mapping.cjs",
-    "uniform-field-work": "verify-uniform-field-work.cjs",
-    "conductor-spheres": "verify-conductor-spheres.cjs",
-    "dipole-torque": "verify-dipole-torque.cjs",
-    "magnet-field-lines": "verify-magnet-field-lines.cjs",
-    "inertia-first-law": "verify-inertia-first-law.cjs",
-    "force-acceleration": "verify-force-acceleration.cjs",
-    "centripetal-stopper": "verify-centripetal-stopper.cjs",
-    "impulse-ft": "verify-impulse-ft.cjs",
-    "gas-laws": "verify-gas-laws.cjs",
-    "powers-of-ten": "verify-powers-of-ten.cjs",
-    "fundamental-forces": "verify-fundamental-forces.cjs",
-    "energy-forms": "verify-energy-forms.cjs",
-    "vernier-micrometer": "verify-vernier-micrometer.cjs",
-    "ticker-tape": "verify-ticker-tape.cjs",
-    "force-table": "verify-force-table.cjs",
-    "wheatstone-bridge": "verify-wheatstone-bridge.cjs",
-    "kirchhoff-loops": "verify-kirchhoff-loops.cjs",
-    "joule-heating": "verify-joule-heating.cjs",
-    "meter-conversion": "verify-meter-conversion.cjs",
-    "internal-resistance": "verify-internal-resistance.cjs",
-    "ripple-tank": "verify-ripple-tank.cjs",
-    "beats": "verify-beats.cjs",
-    "melde-string": "verify-melde-string.cjs",
-    "tuning-fork-resonance": "verify-tuning-fork-resonance.cjs"
+    "optical-polarizers": "tests/verify-optical-polarizers.cjs",
+    "hydrostatic-buoyancy": "tests/verify-hydrostatic-buoyancy.cjs",
+    "nuclear-binding": "tests/verify-nuclear-binding.cjs",
+    "rutherford-scattering": "tests/verify-rutherford-scattering.cjs",
+    "generator-transformer": "tests/verify-generator-transformer.cjs",
+    "charged-particle": "tests/verify-charged-particle.cjs",
+    "wire-magnetic-field": "tests/verify-wire-magnetic-field.cjs",
+    "rlc-resonance": "tests/verify-rlc-resonance.cjs",
+    "eddy-current": "tests/verify-eddy-current.cjs",
+    "carnot-engine": "tests/verify-carnot-engine.cjs",
+    "pn-junction": "tests/verify-pn-junction.cjs",
+    "quantum-well": "tests/verify-quantum-well.cjs",
+    "hydrogen-orbitals": "tests/verify-hydrogen-orbitals.cjs",
+    "matter-wave": "tests/verify-matter-wave.cjs",
+    "parallel-capacitor": "tests/verify-parallel-capacitor.cjs",
+    "gauss-surface": "tests/verify-gauss-surface.cjs",
+    "thin-film": "tests/verify-thin-film.cjs",
+    "michelson": "tests/verify-michelson.cjs",
+    "newton-rings": "tests/verify-newton-rings.cjs",
+    "blackbody-radiation": "tests/verify-blackbody-radiation.cjs",
+    "hydrogen-spectrum": "tests/verify-hydrogen-spectrum.cjs",
+    "radioactive-decay": "tests/verify-radioactive-decay.cjs",
+    "pv-path": "tests/verify-pv-path.cjs",
+    "magnetic-induction": "tests/verify-magnetic-induction.cjs",
+    "circuit-rc": "tests/verify-circuit-rc.cjs",
+    "photoelectric": "tests/verify-photoelectric.cjs",
+    "millikan-oil-drop": "tests/verify-millikan-oil-drop.cjs",
+    "xray-bragg": "tests/verify-xray-bragg.cjs",
+    "em-wave": "tests/verify-em-wave.cjs",
+    "waveplate": "tests/verify-waveplate.cjs",
+    "airplane-drop": "tests/verify-airplane-drop.cjs",
+    "safe-parabola": "tests/verify-safe-parabola.cjs",
+    "relative-motion": "tests/verify-relative-motion.cjs",
+    "shoot-monkey": "tests/verify-shoot-monkey.cjs",
+    "incline-shadow": "tests/verify-incline-shadow.cjs",
+    "optimal-projectile": "tests/verify-optimal-projectile.cjs",
+    "shm-projection": "tests/verify-shm-projection.cjs",
+    "vertical-spring": "tests/verify-vertical-spring.cjs",
+    "belt-wheels": "tests/verify-belt-wheels.cjs",
+    "spring": "tests/verify-spring-energy.cjs",
+    "slip-or-tip": "tests/verify-slip-or-tip.cjs",
+    "block-stack": "tests/verify-block-stack.cjs",
+    "self-pull": "tests/verify-self-pull.cjs",
+    "moving-atwood": "tests/verify-moving-atwood.cjs",
+    "conveyor-friction": "tests/verify-conveyor-friction.cjs",
+    "power-hoist": "tests/verify-power-hoist.cjs",
+    "gravitation-g": "tests/verify-gravitation-g.cjs",
+    "measurement-uncertainty": "tests/verify-measurement-uncertainty.cjs",
+    "dimensional-analysis": "tests/verify-dimensional-analysis.cjs",
+    "bike-turn": "tests/verify-bike-turn.cjs",
+    "projectile-explosion": "tests/verify-projectile-explosion.cjs",
+    "recoiling-wedge": "tests/verify-recoiling-wedge.cjs",
+    "person-boat": "tests/verify-person-boat.cjs",
+    "ring-ball": "tests/verify-ring-ball.cjs",
+    "half-circle": "tests/verify-half-circle.cjs",
+    "pulled-spool": "tests/verify-pulled-spool.cjs",
+    "conical": "tests/verify-conical-angular.cjs",
+    "noninertial": "tests/verify-noninertial.cjs",
+    "hole-table": "tests/verify-hole-table.cjs",
+    "collision": "tests/verify-contact-collision.cjs",
+    "collision-2d": "tests/verify-collision-2d.cjs",
+    "orbit": "tests/verify-orbit-power.cjs",
+    "binary-stars": "tests/verify-binary-stars.cjs",
+    "intercontinental": "tests/verify-intercontinental.cjs",
+    "projectile-cone": "tests/verify-projectile-cone.cjs",
+    "wall-spring-pair": "tests/verify-wall-spring-pair.cjs",
+    "spring-wire-cut": "tests/verify-spring-wire-cut.cjs",
+    "falling-spring": "tests/verify-falling-spring.cjs",
+    "vertical-spring-pair": "tests/verify-vertical-spring-pair.cjs",
+    "damped": "tests/verify-damped-vertical.cjs",
+    "resonance-bank": "tests/verify-resonance-bank.cjs",
+    "coupled-oscillators": "tests/verify-coupled-oscillators.cjs",
+    "spring-atwood": "tests/verify-spring-atwood.cjs",
+    "ball-rod": "tests/verify-ball-rod.cjs",
+    "rough-bounce": "tests/verify-rough-bounce.cjs",
+    "joule-experiment": "tests/verify-joule-experiment.cjs",
+    "thermal-lattice": "tests/verify-thermal-lattice.cjs",
+    "ideal-gas": "tests/verify-ideal-gas.cjs",
+    "maxwell-distribution": "tests/verify-maxwell-distribution.cjs",
+    "equipartition": "tests/verify-equipartition.cjs",
+    "adiabatic-pistons": "tests/verify-adiabatic-pistons.cjs",
+    "basic-waves": "tests/verify-basic-waves.cjs",
+    "standing-waves": "tests/verify-standing-waves.cjs",
+    "longitudinal-tube": "tests/verify-longitudinal-tube.cjs",
+    "string-interface": "tests/verify-string-interface.cjs",
+    "wave-polarization": "tests/verify-wave-polarization.cjs",
+    "wave-function": "tests/verify-wave-function.cjs",
+    "string-wave-energy": "tests/verify-string-wave-energy.cjs",
+    "two-source-interference": "tests/verify-two-source-interference.cjs",
+    "resonance-column": "tests/verify-resonance-column.cjs",
+    "vacuum-bell": "tests/verify-vacuum-bell.cjs",
+    "sound-speed": "tests/verify-sound-speed.cjs",
+    "echo": "tests/verify-echo.cjs",
+    "doppler": "tests/verify-doppler.cjs",
+    "sound-elements": "tests/verify-sound-elements.cjs",
+    "fourier-square": "tests/verify-fourier-square.cjs",
+    "plane-mirror": "tests/verify-plane-mirror.cjs",
+    "shared-mirror": "tests/verify-shared-mirror.cjs",
+    "double-mirror": "tests/verify-double-mirror.cjs",
+    "conic-mirror": "tests/verify-conic-mirror.cjs",
+    "image-drawing": "tests/verify-image-drawing.cjs",
+    "refraction-cart": "tests/verify-refraction-cart.cjs",
+    "layered-refraction": "tests/verify-layered-refraction.cjs",
+    "straw-cup": "tests/verify-straw-cup.cjs",
+    "apparent-depth": "tests/verify-apparent-depth.cjs",
+    "sphere-lens": "tests/verify-sphere-lens.cjs",
+    "fresnel": "tests/verify-fresnel.cjs",
+    "eye-lens": "tests/verify-eye-lens.cjs",
+    "dancing-image": "tests/verify-dancing-image.cjs",
+    "half-lens": "tests/verify-half-lens.cjs",
+    "optical-parallax": "tests/verify-optical-parallax.cjs",
+    "optical-instruments": "tests/verify-optical-instruments.cjs",
+    "rainbow": "tests/verify-rainbow.cjs",
+    "prism-dispersion": "tests/verify-prism-dispersion.cjs",
+    "optical-fiber": "tests/verify-optical-fiber.cjs",
+    "dolly-zoom": "tests/verify-dolly-zoom.cjs",
+    "double-slit": "tests/verify-double-slit.cjs",
+    "diffraction-amplitudes": "tests/verify-diffraction-amplitudes.cjs",
+    "aperture-pattern": "tests/verify-aperture-pattern.cjs",
+    "rgb-lights": "tests/verify-rgb-lights.cjs",
+    "optical-grating": "tests/verify-optical-grating.cjs",
+    "electroscope": "tests/verify-electroscope.cjs",
+    "two-charges": "tests/verify-two-charges.cjs",
+    "floating-block-shm": "tests/verify-floating-block-shm.cjs",
+    "pendulum-angle-comparison": "tests/verify-pendulum-angle-comparison.cjs",
+    "violin-fourier": "tests/verify-violin-fourier.cjs",
+    "celestial-sphere": "tests/verify-celestial-sphere.cjs",
+    "moon-earth": "tests/verify-moon-earth.cjs",
+    "sun-earth": "tests/verify-sun-earth.cjs",
+    "sun-earth-moon": "tests/verify-sun-earth-moon.cjs",
+    "emf-power": "tests/verify-emf-power.cjs",
+    "current-balance": "tests/verify-current-balance.cjs",
+    "cathode-ray": "tests/verify-cathode-ray.cjs",
+    "charge-landscape": "tests/verify-charge-landscape.cjs",
+    "equipotential-mapping": "tests/verify-equipotential-mapping.cjs",
+    "uniform-field-work": "tests/verify-uniform-field-work.cjs",
+    "conductor-spheres": "tests/verify-conductor-spheres.cjs",
+    "dipole-torque": "tests/verify-dipole-torque.cjs",
+    "magnet-field-lines": "tests/verify-magnet-field-lines.cjs",
+    "inertia-first-law": "tests/verify-inertia-first-law.cjs",
+    "force-acceleration": "tests/verify-force-acceleration.cjs",
+    "centripetal-stopper": "tests/verify-centripetal-stopper.cjs",
+    "impulse-ft": "tests/verify-impulse-ft.cjs",
+    "gas-laws": "tests/verify-gas-laws.cjs",
+    "powers-of-ten": "tests/verify-powers-of-ten.cjs",
+    "fundamental-forces": "tests/verify-fundamental-forces.cjs",
+    "energy-forms": "tests/verify-energy-forms.cjs",
+    "vernier-micrometer": "tests/verify-vernier-micrometer.cjs",
+    "ticker-tape": "tests/verify-ticker-tape.cjs",
+    "force-table": "tests/verify-force-table.cjs",
+    "wheatstone-bridge": "tests/verify-wheatstone-bridge.cjs",
+    "kirchhoff-loops": "tests/verify-kirchhoff-loops.cjs",
+    "joule-heating": "tests/verify-joule-heating.cjs",
+    "meter-conversion": "tests/verify-meter-conversion.cjs",
+    "internal-resistance": "tests/verify-internal-resistance.cjs",
+    "ripple-tank": "tests/verify-ripple-tank.cjs",
+    "beats": "tests/verify-beats.cjs",
+    "melde-string": "tests/verify-melde-string.cjs",
+    "tuning-fork-resonance": "tests/verify-tuning-fork-resonance.cjs"
   },
   "modelDependencies": {
     "basic-waves": [

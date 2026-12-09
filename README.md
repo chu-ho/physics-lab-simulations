@@ -91,15 +91,15 @@
 
 ## 驗證
 
-執行 `node verify-all.cjs`，不需安裝第三方套件，全套約 2 分鐘（2026-12-01：全部通過）：
+執行 `node tests/verify-all.cjs`，不需安裝第三方套件，全套約 2 分鐘（2026-12-01：全部通過）：
 
 - 187 個共用模型共 4609 組參數組合，包括每個拉桿端點、同時極值與固定種子的混合設定。
-- 每個模型另有 `verify-<id>.cjs` 獨立物理驗證，由 verify-all 一併執行。
+- 每個模型另有 `tests/verify-<id>.cjs` 獨立物理驗證，由 verify-all 一併執行。
 - 解析參考值、動量與能量守恆、摩擦臨界條件、F = ma、軌道能量與角動量、阻尼耗散、受迫振動功率及 RK4 收斂。
 - 新實驗的繪圖與播放、暫停、回放、參數更新、視角、追蹤、重設、說明與 CSV 操作流程；總覽搜尋、分類與本機連結。
 - 原有平面斜拋 360 組、階梯 48 組、斜面斜拋 240 組參數檢查。
 
-`node render-previews.cjs` 可用 @napi-rs/canvas 產生共用場景的離線點陣預覽至 artifacts/（此目錄不納入版控）。這是繪圖程式輸出，不是瀏覽器截圖，也不能代替真實版面檢查。
+`node tools/render-previews.cjs` 可用 @napi-rs/canvas 產生共用場景的離線點陣預覽至 artifacts/（此目錄不納入版控）。這是繪圖程式輸出，不是瀏覽器截圖，也不能代替真實版面檢查。
 
 ## 檔案結構
 
@@ -107,13 +107,14 @@
 - mechanics.html：187 個共用實驗的共用操作頁面，以 experiment 查詢參數切換。
 - 根目錄的 `<id>.html`：轉址到 `mechanics.html?experiment=<id>` 的短入口，方便本機直接開啟。
 - mechanics-models.js：核心力學模型與 `Mechanics.register` 登錄機制；其餘模型在 `models/<id>.js`，共用核心為 `models/*-core.js`。
-- assets/scenes-<id>.js：各題的 3D 裝置繪圖；`verify-<id>.cjs`：各題獨立物理驗證。
-- tools/：上下文路由、文件檢查、地圖備援產生器與 DOM 測試支架。
+- assets/scenes-<id>.js：各題的 3D 裝置繪圖；`tests/verify-<id>.cjs`：各題獨立物理驗證。
+- tests/：全部 `verify-*.cjs` 驗證腳本；`tests/verify-all.cjs` 自動掃描本資料夾執行（從 repo 根目錄 cwd 執行）。
+- tools/：上下文路由、文件檢查、地圖備援產生器、離線預覽與 DOM 測試支架。
 - assets/lab.css、assets/mechanics.css：共用設計與響應式介面。
 - assets/renderer.js：3D 座標、透視投影與繪圖原件。
 - assets/mechanics-app.js、assets/mechanics-scenes.js、assets/mechanics-controls.js：讀值圖表、場景與操作。
-- CURRICULUM.md：完整課程清單與共通驗收條件。
-- QA.md：驗證範圍、證據與限制。
+- docs/CURRICULUM.md：完整課程清單與共通驗收條件。
+- docs/QA.md：驗證範圍、證據與限制。
 
 ## 後續開發與上下文入口
 
