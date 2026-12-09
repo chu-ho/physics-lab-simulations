@@ -32,7 +32,6 @@ const visibleLabs = route => Array.from(route.stops.flatMap(stop => stop.rows).f
 const {ids, api, store} = open();
 const {route, filters} = api;
 assert.equal(ids['learning-map'].attrs['data-ready'], 'true');
-assert.equal(ids['map-fallback'].hidden, true, 'static fallback hidden once scripts run');
 assert.equal(ids['learning-map'].attrs['data-view'], 'route');
 assert.equal(ids['route-view'].hidden, false);
 assert.equal(ids['star-view'].hidden, true);

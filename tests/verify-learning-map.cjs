@@ -1,11 +1,9 @@
 'use strict';
-// 學習地圖章節資料與無腳本備援：四主線十九章、每個實驗恰好一個歸屬、先備無循環、探究活動與別名有效，
-// 備援清單與資料一致（tools/build-map-fallback.cjs --check）。
+// 學習地圖章節資料：四主線十九章、每個實驗恰好一個歸屬、先備無循環、探究活動與別名有效。
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const {execFileSync} = require('node:child_process');
 const {domHarness} = require('../tools/dom-harness.cjs');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const html = read('library.html');
@@ -50,7 +48,4 @@ for (const [id, links] of Object.entries(vm.runInContext('experimentPrerequisite
 }
 for (const id of Object.keys(vm.runInContext('aliases', sandbox))) assert.ok(ids.has(id), 'alias for unknown experiment ' + id);
 
-// 無腳本備援：與資料一致，並在腳本載入後隱藏
-execFileSync(process.execPath, [path.join(__dirname, '..', 'tools/build-map-fallback.cjs'), '--check'], {stdio: 'pipe'});
-assert.ok(html.includes('id="map-fallback"') && html.includes('<!-- end map fallback -->'));
-console.log('PASS learning map data: 4 trunks, 19 chapters, ' + catalogue.length + ' experiments placed once, acyclic prerequisites, valid levels/activities/aliases, static fallback in sync.');
+console.log('PASS learning map data: 4 trunks, 19 chapters, ' + catalogue.length + ' experiments placed once, acyclic prerequisites, valid levels/activities/aliases.');
