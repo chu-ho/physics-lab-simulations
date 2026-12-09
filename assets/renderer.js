@@ -41,16 +41,41 @@ function labelBox(text, x, y, font, size, align) {
 }
 const overlaps = (box, list) =>
   list.some(o => box.l < o.r + 2 && box.r > o.l - 2 && box.t < o.b + 1 && box.b > o.t - 1);
+// 取景中心高度只隨畫布尺寸與量測到的版面改變：快取起來，project() 熱路徑不必每個頂點重算 sceneBounds()。
+let centerCache = { W: -1, H: -1, insets: undefined, y: 0 };
+function sceneCenterY() {
+  if (centerCache.W !== W || centerCache.H !== H || centerCache.insets !== sceneInsets) {
+    const bounds = sceneBounds();
+    centerCache = { W, H, insets: sceneInsets, y: (bounds.top + bounds.bottom) / 2 };
+  }
+  return centerCache.y;
+}
 function project(a) {
   const d = vector(a, eye),
     depth = dot(d, forward);
   if (depth < scale * 0.015) return null;
-  const bounds = sceneBounds();
   return {
     x: W / 2 + (dot(d, right) * focal) / depth,
-    y: (bounds.top + bounds.bottom) / 2 - (dot(d, up) * focal) / depth,
+    y: sceneCenterY() - (dot(d, up) * focal) / depth,
     d: depth
   };
+}
+// 多邊形對鏡頭近平面裁切（Sutherland–Hodgman）：貼近地板放大時，跨過鏡頭的面只切掉後方部分，不整片消失。
+function clipNear(points) {
+  const near = scale * 0.0151,
+    ds = points.map(a => dot(vector(a, eye), forward) - near);
+  if (ds.every(d => d >= 0)) return points;
+  const out = [];
+  points.forEach((a, i) => {
+    const j = (i + 1) % points.length,
+      b = points[j];
+    if (ds[i] >= 0) out.push(a);
+    if (ds[i] >= 0 !== ds[j] >= 0) {
+      const k = ds[i] / (ds[i] - ds[j]);
+      out.push(a.map((v, n) => v + (b[n] - v) * k));
+    }
+  });
+  return out;
 }
 function nice(n) {
   const power = 10 ** Math.floor(Math.log10(Math.max(n, 1e-8))),
@@ -60,7 +85,9 @@ function nice(n) {
 
 let primitives = [];
 function polygon(points, fill, stroke) {
-  const pts = points.map(project);
+  const clipped = clipNear(points);
+  if (clipped.length < 3) return;
+  const pts = clipped.map(project);
   if (pts.some(a => !a)) return;
   primitives.push({
     depth: pts.reduce((s, a) => s + a.d, 0) / pts.length,
