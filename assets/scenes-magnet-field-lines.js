@@ -57,7 +57,7 @@ function drawMagnet(m) {
   segment(magnetAt3(...tip, 0.02), magnetAt3(hx, hy, 0.02), '#8a6f9e', 1, true);
   ring(magnetAt3(hx, hy, 0.02), 0.35, 'xz', '#8a6f9e', 2);
 }
-function needle(cx, cy, theta, len, h, width = 0.11) {
+function magnetNeedle(cx, cy, theta, len, h, width = 0.11) {
   const ux = Math.cos(theta),
     uy = Math.sin(theta),
     nx = -uy * width,
@@ -73,7 +73,7 @@ function needle(cx, cy, theta, len, h, width = 0.11) {
     '#5c6d75'
   );
 }
-function strengthColor(B, alpha) {
+function magnetStrengthColor(B, alpha) {
   // 0.1 mT → 淡黃，約 300 mT → 深紅（對數）
   const t = Math.max(0, Math.min(1, (Math.log10(Math.max(B * 1e3, 1e-6)) + 1) / 3.5)),
     stops = [
@@ -107,7 +107,7 @@ function drawMagnetFieldLines(s) {
           [c.x + h, c.y + h],
           [c.x - h, c.y + h]
         ].map(q => magnetAt3(q[0], q[1], -0.01)),
-        strengthColor(c.B, 0.55)
+        magnetStrengthColor(c.B, 0.55)
       );
     }
   if (p.style === 0)
@@ -146,7 +146,7 @@ function drawMagnetFieldLines(s) {
     for (const c of sim.arrows) {
       if (c.inside >= 0 || !(c.B > 0)) continue;
       ring(magnetAt3(c.x, c.y, 0), 0.42, 'xz', '#b8c6cb', 1);
-      needle(c.x, c.y, Math.atan2(c.uy, c.ux), 0.4, 0.02, 0.08);
+      magnetNeedle(c.x, c.y, Math.atan2(c.uy, c.ux), 0.4, 0.02, 0.08);
     }
   for (const m of sim.magnets) drawMagnet(m);
   // 磁針（可拖曳）
@@ -157,7 +157,7 @@ function drawMagnetFieldLines(s) {
     '#f6f8f5e6',
     '#4f6670'
   );
-  needle(cx, cy, s.theta, 0.75, 0.06, 0.13);
+  magnetNeedle(cx, cy, s.theta, 0.75, 0.06, 0.13);
   sphere(magnetAt3(cx, cy, 0.08), 0.07, '#4f6670');
   const phi = (s.fieldAngle * Math.PI) / 180;
   if (s.Bmag > 0)
@@ -169,7 +169,7 @@ function drawMagnetFieldLines(s) {
     );
   label(
     magnetAt3(cx, cy - 1.3, 0.1),
-    (sim.compass.inside >= 0 ? '磁針在磁鐵內（僅示意）· ' : '磁針 · ') + '|B| = ' + formatField(s.Bmag),
+    (sim.compass.inside >= 0 ? '磁針在磁鐵內（僅示意）· ' : '磁針 · ') + '|B| = ' + magnetFormatField(s.Bmag),
     '#2f4752',
     11
   );
@@ -185,6 +185,6 @@ function drawMagnetFieldLines(s) {
   );
   label(magnetAt3(0, -L - 1, 0), '拖曳磁鐵移動 · 拖曳 N 極外的圓環旋轉 · 拖曳磁針換位置', '#627982', 11, true);
 }
-function formatField(mT) {
+function magnetFormatField(mT) {
   return mT >= 100 ? mT.toFixed(0) + ' mT' : mT >= 1 ? mT.toFixed(2) + ' mT' : (mT * 1000).toFixed(1) + ' μT';
 }

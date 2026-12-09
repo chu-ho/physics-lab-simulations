@@ -52,6 +52,18 @@ for (const file of new Set(MechanicsCatalog.flatMap(entry => entry.files))) {
   });
 }
 
+// 場景檔都是全域腳本：同名的函式宣告會依載入順序互相覆蓋，也會讓 build-catalog 誤判場景相依。
+{
+  const owners = new Map();
+  for (const name of fs.readdirSync(path.join(__dirname, '..', 'assets')).filter(name => /^scenes-.*\.js$/.test(name)))
+    for (const match of read('assets/' + name).matchAll(/^function\s+([A-Za-z_$][\w$]*)\s*\(/gm))
+      owners.set(match[1], [...(owners.get(match[1]) || []), name]);
+  const duplicated = [...owners].filter(([, files]) => files.length > 1).map(([fn, files]) => fn + ' (' + files.join(', ') + ')');
+  assert.deepEqual(duplicated, [], 'scene files declare the same global function');
+  const equipotential = MechanicsCatalog.find(entry => entry.id === 'equipotential-mapping');
+  assert.ok(!equipotential.files.includes('assets/scenes-magnet-field-lines.js'), 'equipotential-mapping must not load the magnet scene');
+}
+
 const scriptsOf = html => [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(match => match[1]);
 const page = read('mechanics.html');
 assert.deepEqual(scriptsOf(page), MechanicsStaticScripts, 'mechanics.html loads only the shared core');
