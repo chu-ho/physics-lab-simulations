@@ -892,7 +892,8 @@ function drawPlot() {
     return;
   }
   const m = plotMetrics().find(m => m.key === $('plotMetric').value) || def.metrics[0],
-    values = plotSamples.map(s => s[m.key]),
+    // 只有部分時段存在的量會出現 NaN／undefined：用有限值定範圍，繪線時斷開
+    values = plotSamples.map(s => s[m.key]).filter(Number.isFinite),
     low = Math.min(0, ...values),
     high = Math.max(0, ...values),
     range = high - low || 1,
@@ -942,15 +943,26 @@ function drawPlot() {
   g.strokeStyle = '#8ee0c0';
   g.lineWidth = 1.5;
   g.beginPath();
-  plotSamples.forEach((s, i) => (i ? g.lineTo(px(s.time), py(s[m.key])) : g.moveTo(px(s.time), py(s[m.key]))));
+  let drawing = false;
+  for (const s of plotSamples) {
+    if (!Number.isFinite(s[m.key])) {
+      drawing = false;
+      continue;
+    }
+    if (drawing) g.lineTo(px(s.time), py(s[m.key]));
+    else g.moveTo(px(s.time), py(s[m.key]));
+    drawing = true;
+  }
   g.stroke();
   g.strokeStyle = '#ffb36b88';
   g.beginPath();
   g.moveTo(px(t), top);
   g.lineTo(px(t), bottom);
   g.stroke();
+  const current = stateAt(t)[m.key];
+  if (!Number.isFinite(current)) return;
   g.fillStyle = '#ffb36b';
   g.beginPath();
-  g.arc(px(t), py(stateAt(t)[m.key]), 3, 0, TAU);
+  g.arc(px(t), py(current), 3, 0, TAU);
   g.fill();
 }
