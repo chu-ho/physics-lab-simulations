@@ -21,4 +21,4 @@ jobs:
       - name: Documentation and context routes
         run: node tools/check-context.cjs
       - name: Full verification suite
-        run: node verify-all.cjs
+        run: node tests/verify-all.cjs

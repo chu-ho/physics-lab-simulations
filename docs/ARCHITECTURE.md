@@ -18,7 +18,7 @@ library.html + assets/library.js
 
 ## 共用頁的載入順序
 
-原站運動學新題拆成 `models/airplane-drop.js`、`models/safe-parabola.js`、`models/relative-motion.js`、`models/shoot-monkey.js`。對應繪圖位於 `assets/scenes-<id>.js`，在通用場景之後、controls 初始化之前載入，通用場景的 case 負責轉呼叫。各題獨立物理驗證為 `verify-<id>.cjs`，也由 verify-all 執行。`docs/routes.json` 的 sceneExtensions、modelVerifiers 讓上下文路由直接帶到小檔案。
+原站運動學新題拆成 `models/airplane-drop.js`、`models/safe-parabola.js`、`models/relative-motion.js`、`models/shoot-monkey.js`。對應繪圖位於 `assets/scenes-<id>.js`，在通用場景之後、controls 初始化之前載入，通用場景的 case 負責轉呼叫。各題獨立物理驗證為 `tests/verify-<id>.cjs`，也由 verify-all 執行。`docs/routes.json` 的 sceneExtensions、modelVerifiers 讓上下文路由直接帶到小檔案。
 
 核心模型之後、應用程式之前載入 `models/extended-mechanics.js`（分布質量彈簧、腳踏車）及 `models/wave-optics.js`（雙狹縫）。擴充檔透過 `Mechanics.register` 註冊，最後一個參數記錄來源檔；Node 核心入口會載入相同擴充，避免瀏覽器與驗證器清單不同。新增領域優先放在對應擴充檔，路由工具依定義的 `source` 定位。
 
@@ -59,11 +59,11 @@ simulation.events / markers → 事件文字 / 高度標線
 
 ## 驗證依賴與產物
 
-- `verify-mechanics.cjs`：新模型、守恆量、操作替身、圖表切換、投影邊界、總覽及 CSV；匯出 `domHarness`。
-- `verify-projectile.cjs`：會先載入上項，再測原始平面斜拋。
-- `verify-stairs.cjs`、`verify-incline.cjs`：獨立拋體的專用檢查。
-- `verify-all.cjs`：組合上述入口，避免手動重複跑同一組檢查。
-- `render-previews.cjs`：也會載入共用驗證器，使用 `@napi-rs/canvas` 產生離線 PNG。
+- `tests/verify-mechanics.cjs`：新模型、守恆量、操作替身、圖表切換、投影邊界、總覽及 CSV；匯出 `domHarness`。
+- `tests/verify-projectile.cjs`：會先載入上項，再測原始平面斜拋。
+- `tests/verify-stairs.cjs`、`tests/verify-incline.cjs`：獨立拋體的專用檢查。
+- `tests/verify-all.cjs`：組合上述入口，避免手動重複跑同一組檢查。
+- `tools/render-previews.cjs`：也會載入共用驗證器，使用 `@napi-rs/canvas` 產生離線 PNG。
 - `artifacts/`：忽略版控、可重建。不是文件或模型來源。
 
 ## 共用波動核心
@@ -92,7 +92,7 @@ simulation.events / markers → 事件文字 / 高度標線
 
 ## 課本章節標籤
 
-`assets/textbook-hanlin.js` 保存翰林版 108 課綱必修與選修Ⅰ–Ⅴ的章節，以及每個實驗 ID 對應的 1–3 個節次（第一個為主要章節）。library.html 與 mechanics.html 在 library.js／mechanics-app.js 之前載入；新增實驗時同步補上標籤，否則 `verify-textbook-tags.cjs` 會失敗。
+`assets/textbook-hanlin.js` 保存翰林版 108 課綱必修與選修Ⅰ–Ⅴ的章節，以及每個實驗 ID 對應的 1–3 個節次（第一個為主要章節）。library.html 與 mechanics.html 在 library.js／mechanics-app.js 之前載入；新增實驗時同步補上標籤，否則 `tests/verify-textbook-tags.cjs` 會失敗。
 
 ## 學習地圖（入口）
 
@@ -106,7 +106,7 @@ library.html 的 `#learning-map` 由 `assets/atlas.js` 的 `mountAtlas` 掛載�
 | `assets/star-map.js` | `starLayout` 依資料計算星座版面（固定、無亂數）；`createStarMap` 處理 SVG 縮放平移、三層聚焦、標籤避讓與側欄 |
 | `assets/atlas.css` | 入口、路線圖、星圖與備援樣式；星圖文字以 `--u`（每像素對應的座標單位）換算成固定螢幕大小 |
 
-`#map-fallback` 是 `tools/build-map-fallback.cjs` 產生的無腳本章節清單，腳本載入後隱藏。修改章節資料後執行該工具，`verify-learning-map.cjs` 會以 `--check` 確認一致。驗證：`verify-learning-map.cjs`（資料）、`verify-course-route.cjs`（入口與路線圖）、`verify-star-map.cjs`（星圖）。
+`#map-fallback` 是 `tools/build-map-fallback.cjs` 產生的無腳本章節清單，腳本載入後隱藏。修改章節資料後執行該工具，`tests/verify-learning-map.cjs` 會以 `--check` 確認一致。驗證：`tests/verify-learning-map.cjs`（資料）、`tests/verify-course-route.cjs`（入口與路線圖）、`tests/verify-star-map.cjs`（星圖）。
 
 ## 按需載入
 
@@ -114,4 +114,4 @@ library.html 的 `#learning-map` 由 `assets/atlas.js` 的 `mountAtlas` 掛載�
 
 - `tools/build-catalog.cjs` 由模型定義、`docs/routes.json` 的 modelDependencies／sceneExtensions、`mechanics-scenes.js` 的 kind 分支與場景函式引用產生 catalog；新增或修改實驗後執行，`--check` 驗證一致。共用程式呼叫場景函式時必須以 `def.kind`／`def.id`／`typeof` 保護，否則產生器會報錯。
 - 實驗編號（PHYSICS LAB / NN、卡片序號）依 `mechanics-models.js` 的 require 順序，與原本 HTML 的載入順序一致。
-- DOM 測試支架提供 `__loadScript`，載入器在測試中預設載入全部實驗檔案；`verify-loading.cjs` 以 `__isolatedExperiment` 讓每個實驗只載入自己的檔案，確認清單完整。
+- DOM 測試支架提供 `__loadScript`，載入器在測試中預設載入全部實驗檔案；`tests/verify-loading.cjs` 以 `__isolatedExperiment` 讓每個實驗只載入自己的檔案，確認清單完整。

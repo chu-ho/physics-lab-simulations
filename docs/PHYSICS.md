@@ -49,9 +49,9 @@
 
 | 變更 | 最小合理檢查 |
 |---|---|
-| 單一新模型／新場景 | 加入獨立解析或物理不變量檢查，跑 `node verify-mechanics.cjs` |
-| 共用數值、控制或投影 | `node verify-all.cjs` |
-| 單一獨立拋體頁面 | 對應的 `verify-*.cjs`；注意平面斜拋 verifier 會載入共用檢查 |
+| 單一新模型／新場景 | 加入獨立解析或物理不變量檢查，跑 `node tests/verify-mechanics.cjs` |
+| 共用數值、控制或投影 | `node tests/verify-all.cjs` |
+| 單一獨立拋體頁面 | 對應的 `tests/verify-*.cjs`；注意平面斜拋 verifier 會載入共用檢查 |
 | 圖表展開／收起 | 檢查預設隱藏、展開可繪製、收起隱藏、時間與播放狀態不變，再查 CSS 結構 |
 | 視覺／取景 | 必要的離線預覽加實際瀏覽器代表性操作；若工具不可用，明確區分已驗證與未驗證 |
 | 只有文件／路由 | `node tools/check-context.cjs`，不重跑物理模型 |
