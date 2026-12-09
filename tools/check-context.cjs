@@ -16,5 +16,7 @@ for(const [id,file]of Object.entries(routes.entryOverrides)){assert.ok(defs.some
 // Exercise real CLI output, including a shared kind, legacy, Chinese alias,
 // task route, and invocation from a directory outside the repo.
 for(const args of [['--list'],['bungee'],['damped'],['basic-waves'],['階梯'],['--task','chart'],['--task','long-plan']]){const result=spawnSync(process.execPath,[path.join(__dirname,'context.cjs'),...args],{cwd:path.dirname(root),encoding:'utf8'});assert.equal(result.status,0,result.stderr);assert.ok(result.stdout.length>30)}
+// README 的驗證說明只寫會被檢查的模型數；參數組合數與日期以執行輸出和 docs/QA.md 的紀錄為準，避免每次新增實驗都過時。
+{const readme=fs.readFileSync(path.join(root,'README.md'),'utf8');assert.ok(readme.includes('目前 '+defs.length+' 個'),'README.md 驗證段落的模型數過時：應為「目前 '+defs.length+' 個」');assert.ok(!/全部通過）|\d+ 組參數組合/.test(readme),'README.md 不要寫死通過日期或參數組合數');}
 const unknown=spawnSync(process.execPath,[path.join(__dirname,'context.cjs'),'not-a-real-task'],{encoding:'utf8'});assert.equal(unknown.status,1);
 console.log(`PASS: ${docs.length} documents, ${references} local links, ${Object.keys(routes.tasks).length} task routes, ${defs.length} model/scene mappings, entry redirects and CLI routing.`);
