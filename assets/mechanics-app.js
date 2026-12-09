@@ -904,9 +904,16 @@ function drawPlot() {
     right = w - 8,
     top = 10,
     bottom = h - 18;
-  const px = time => left + (right - left) * (simulation.duration ? time / simulation.duration : 0),
-    py = v => bottom - ((v - min) / (max - min)) * (bottom - top);
-  const axis = simulation.plotAxis;
+  // 有 plotAxis 時橫軸依該量的首尾取樣值線性對應（該量不必與時間成正比）；否則依時間
+  const plotAxis = simulation.plotAxis,
+    axis =
+      plotAxis && [plotSamples[0], plotSamples.at(-1)].every(s => Number.isFinite(s?.[plotAxis.key])) ? plotAxis : null,
+    xOf = axis ? s => s[axis.key] : s => s.time,
+    x0 = axis ? plotSamples[0][axis.key] : 0,
+    x1 = axis ? plotSamples.at(-1)[axis.key] : simulation.duration,
+    px = s => left + (right - left) * (x1 !== x0 ? (xOf(s) - x0) / (x1 - x0) : 0),
+    py = v => bottom - ((v - min) / (max - min)) * (bottom - top),
+    now = Object.assign({}, stateAt(t), { time: t });
   $('plotLabel').textContent = m.unit ? m.label + ' / ' + m.unit : m.label;
   c.setAttribute(
     'aria-label',
@@ -933,10 +940,10 @@ function drawPlot() {
   g.fillText(format(high), left - 4, top + 5);
   g.fillText(format(low), left - 4, bottom - 2);
   g.textAlign = 'left';
-  g.fillText(axis ? format(plotSamples[0][axis.key]) : '0', left, bottom + 13);
+  g.fillText(axis ? format(x0) : '0', left, bottom + 13);
   g.textAlign = 'right';
   g.fillText(
-    axis ? format(plotSamples.at(-1)[axis.key]) + ' ' + axis.unit : format(simulation.duration) + ' s',
+    axis ? format(x1) + ' ' + axis.unit : format(simulation.duration) + ' s',
     right,
     bottom + 13
   );
@@ -949,20 +956,22 @@ function drawPlot() {
       drawing = false;
       continue;
     }
-    if (drawing) g.lineTo(px(s.time), py(s[m.key]));
-    else g.moveTo(px(s.time), py(s[m.key]));
+    if (drawing) g.lineTo(px(s), py(s[m.key]));
+    else g.moveTo(px(s), py(s[m.key]));
     drawing = true;
   }
   g.stroke();
+  const cursor = px(now);
+  if (!Number.isFinite(cursor)) return;
   g.strokeStyle = '#ffb36b88';
   g.beginPath();
-  g.moveTo(px(t), top);
-  g.lineTo(px(t), bottom);
+  g.moveTo(cursor, top);
+  g.lineTo(cursor, bottom);
   g.stroke();
-  const current = stateAt(t)[m.key];
+  const current = now[m.key];
   if (!Number.isFinite(current)) return;
   g.fillStyle = '#ffb36b';
   g.beginPath();
-  g.arc(px(t), py(current), 3, 0, TAU);
+  g.arc(cursor, py(current), 3, 0, TAU);
   g.fill();
 }
