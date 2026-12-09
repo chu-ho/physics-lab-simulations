@@ -118,6 +118,11 @@ const used = new Set(catalog.flatMap(entry => entry.files));
 const orphans = sceneFiles.filter(file => !used.has(file));
 assert.deepEqual(orphans, [], 'scene files not reachable from any experiment: ' + orphans.join(', '));
 
+// 按需檔的版本參數：內容雜湊前 8 碼（換行統一為 LF，Windows 與 Linux 結果相同）；檔案一改，catalog 就要重建。
+const crypto = require('node:crypto');
+const versions = Object.fromEntries([...used].sort().map(file =>
+  [file, crypto.createHash('sha256').update(read(file).replace(/\r\n/g, '\n')).digest('hex').slice(0, 8)]));
+
 if (process.argv.includes('--report')) {
   for (const entry of catalog) console.log(entry.id.padEnd(28), entry.kind.padEnd(26), entry.files.join(' '));
   process.exit(0);
@@ -125,7 +130,8 @@ if (process.argv.includes('--report')) {
 const body = '\'use strict\';\n// 由 tools/build-catalog.cjs 產生，請勿手動修改。\n' +
   'const MechanicsCatalog = ' + JSON.stringify(catalog, null, 1).replace(/\n\s*/g, ' ').replace(/\}, \{/g, '},\n{').replace(/^\[ /, '[\n').replace(/ \]$/, '\n]') + ';\n' +
   'const MechanicsStaticScripts = ' + JSON.stringify(STATIC) + ';\n' +
-  'if (typeof module === \'object\' && module.exports) module.exports = {MechanicsCatalog, MechanicsStaticScripts};\n';
+  'const MechanicsFileVersions = ' + JSON.stringify(versions, null, 1).replace(/\n\s*/g, ' ') + ';\n' +
+  'if (typeof module === \'object\' && module.exports) module.exports = {MechanicsCatalog, MechanicsStaticScripts, MechanicsFileVersions};\n';
 const target = path.join(root, 'assets/catalog.js');
 if (process.argv.includes('--check')) {
   assert.equal(fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '', body, 'Run node tools/build-catalog.cjs');

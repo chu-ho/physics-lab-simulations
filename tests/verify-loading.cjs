@@ -20,6 +20,38 @@ for (const entry of MechanicsCatalog) {
   for (const file of entry.files) assert.ok(fs.existsSync(path.join(__dirname, '..', file)), entry.id + ' missing ' + file);
 }
 
+// 按需載入的檔案帶內容雜湊版本參數（換行統一為 LF，Windows 與 Linux 結果相同），更新後瀏覽器不會混用新舊檔。
+const {MechanicsFileVersions} = require('../assets/catalog.js');
+const crypto = require('node:crypto');
+assert.ok(MechanicsFileVersions, 'catalog.js exports MechanicsFileVersions');
+for (const file of new Set(MechanicsCatalog.flatMap(entry => entry.files))) {
+  const hash = crypto.createHash('sha256').update(read(file).replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
+  assert.equal(MechanicsFileVersions[file], hash, 'version of ' + file);
+}
+{
+  const written = [], appended = [];
+  const box = vm.createContext({
+    MechanicsCatalog, MechanicsFileVersions, URLSearchParams,
+    location: {hash: '#experiment=' + MechanicsCatalog[1].id, search: ''},
+    document: {
+      readyState: 'loading',
+      write: html => written.push(html),
+      createElement: () => ({}),
+      head: {append: script => { appended.push(script.src); script.onload(); }}
+    }
+  });
+  vm.runInContext(read('assets/experiment-loader.js'), box);
+  const first = MechanicsCatalog[1].files;
+  assert.deepEqual(written, first.map(file => '<script src="' + file + '?v=' + MechanicsFileVersions[file] + '"></script>'), 'initial write is versioned');
+  assert.ok(vm.runInContext(`ExperimentLoader.isReady(${JSON.stringify(MechanicsCatalog[1].id)})`, box), 'loaded set keeps bare file names');
+  const other = MechanicsCatalog.find(entry => entry.files.some(file => !first.includes(file)));
+  // 失敗時 then 內的斷言成為未處理的 rejection，node 以非零碼結束。
+  vm.runInContext(`ExperimentLoader.load(${JSON.stringify(other.id)})`, box).then(() => {
+    const fresh = other.files.filter(file => !first.includes(file));
+    assert.deepEqual(appended, fresh.map(file => file + '?v=' + MechanicsFileVersions[file]), 'dynamic load is versioned');
+  });
+}
+
 const scriptsOf = html => [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(match => match[1]);
 const page = read('mechanics.html');
 assert.deepEqual(scriptsOf(page), MechanicsStaticScripts, 'mechanics.html loads only the shared core');
