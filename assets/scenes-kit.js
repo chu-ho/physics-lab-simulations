@@ -1,0 +1,495 @@
+'use strict';
+// 共用的實驗器材零件：滑車、汽車、人、桌子、直尺、滑輪、槽碼、支架，以及畫在場景裡的記錄板。
+// 每個零件先收進 kitGroup，內部自行排序後當成一件物體，相鄰零件的面才不會互相穿插。
+const kitPalette = {
+  wood: '#d8b27c',
+  darkWood: '#a77f4e',
+  steel: '#a9b6bc',
+  dark: '#46565e',
+  brass: '#c79a46',
+  red: '#c8543f',
+  blue: '#3f7fb5',
+  green: '#3f9270',
+  board: '#fbfcf8'
+};
+function kitShade(hex, k) {
+  const n = parseInt(hex.slice(1, 7), 16);
+  return (
+    'rgb(' +
+    [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(k <= 1 ? v * k : v + (255 - v) * (k - 1))).join() +
+    ')'
+  );
+}
+// 先把目前累積的底面畫完，之後的物體一律疊在上面。
+function kitFlush() {
+  primitives.sort((a, b) => b.depth - a.depth);
+  for (const item of primitives) item.paint();
+  primitives = [];
+}
+// fn 內畫的面自成一組，以 center 的遠近和其他物體排序；文字與箭頭符號仍留在最上層。
+// ordered：同一平面沒有遠近可排（記錄板），依呼叫順序疊放。
+function kitGroup(center, fn, ordered = false) {
+  const outer = primitives;
+  primitives = [];
+  fn();
+  const own = primitives,
+    text = own.filter(q => q.depth < scale * 1e-4),
+    parts = own.filter(q => q.depth >= scale * 1e-4);
+  primitives = outer;
+  primitives.push(...text);
+  const c = project(center);
+  if (!c || !parts.length) return;
+  if (!ordered) parts.sort((a, b) => b.depth - a.depth);
+  primitives.push({
+    depth: c.d,
+    paint: () => {
+      for (const q of parts) q.paint();
+    }
+  });
+}
+// 區域座標：origin 為原點，tilt 繞 z 軸、yaw 繞 y 軸、bank 繞物體前進軸；回傳 (x,y,z) → 場景座標。
+function kitFrame(origin, { tilt = 0, yaw = 0, bank = 0, size = 1 } = {}) {
+  const ct = Math.cos(tilt),
+    st = Math.sin(tilt),
+    cy = Math.cos(yaw),
+    sy = Math.sin(yaw),
+    cb = Math.cos(bank),
+    sb = Math.sin(bank);
+  return (x, y, z = 0) => {
+    x *= size;
+    const Y = (y * cb - z * sb) * size,
+      Z = (y * sb + z * cb) * size,
+      X = x * ct - Y * st;
+    return [origin[0] + X * cy + Z * sy, origin[1] + x * st + Y * ct, origin[2] - X * sy + Z * cy];
+  };
+}
+const kitLight = norm([-0.35, 0.85, 0.55]);
+// 依面的方向上明暗；背向鏡頭的面不畫。
+function kitFace(points, color, edge = true, twoSided = false) {
+  let n = [0, 0, 0];
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i],
+      b = points[(i + 1) % points.length];
+    n[0] += (a[1] - b[1]) * (a[2] + b[2]);
+    n[1] += (a[2] - b[2]) * (a[0] + b[0]);
+    n[2] += (a[0] - b[0]) * (a[1] + b[1]);
+  }
+  n = norm(n);
+  if (dot(n, vector(eye, points[0])) < 0) {
+    if (!twoSided) return;
+    n = n.map(v => -v);
+  }
+  const k = 0.62 + 0.5 * Math.max(0, dot(n, kitLight)),
+    fill = kitShade(color, k);
+  polygon(points, fill, edge ? kitShade(color, k * 0.62) : fill);
+}
+// 把 x–y 輪廓（逆時針）沿 z 由 z0 拉到 z1。
+function kitExtrude(at, outline, z0, z1, color, edge = true) {
+  kitFace(
+    outline.map(([x, y]) => at(x, y, z1)),
+    color,
+    edge
+  );
+  kitFace(outline.map(([x, y]) => at(x, y, z0)).reverse(), color, edge);
+  outline.forEach(([x, y], i) => {
+    const [X, Y] = outline[(i + 1) % outline.length];
+    kitFace([at(x, y, z0), at(X, Y, z0), at(X, Y, z1), at(x, y, z1)], color, edge);
+  });
+}
+function kitBlock(at, [x0, x1], [y0, y1], [z0, z1], color, edge = true) {
+  kitExtrude(
+    at,
+    [
+      [x0, y0],
+      [x1, y0],
+      [x1, y1],
+      [x0, y1]
+    ],
+    z0,
+    z1,
+    color,
+    edge
+  );
+}
+// 軸線由 a 到 b 的圓柱；b 端半徑可不同（錐、槽碼、噴嘴）。
+function kitCylinder(a, b, r, color, { r2 = r, sides = 18, caps = true, capColor = color } = {}) {
+  const axis = norm(vector(b, a)),
+    u = norm(cross(axis, Math.abs(axis[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])),
+    v = cross(axis, u),
+    rim = (c, R) =>
+      Array.from({ length: sides }, (_, i) => {
+        const q = (i * TAU) / sides;
+        return c.map((x, j) => x + R * (u[j] * Math.cos(q) + v[j] * Math.sin(q)));
+      }),
+    A = rim(a, r),
+    B = rim(b, r2);
+  for (let i = 0; i < sides; i++) {
+    const j = (i + 1) % sides;
+    kitFace(r2 > 1e-6 ? [A[i], A[j], B[j], B[i]] : [A[i], A[j], b], color, false);
+  }
+  if (!caps) return;
+  if (r2 > 1e-6) kitFace(B, capColor);
+  if (r > 1e-6) kitFace(A.slice().reverse(), capColor);
+}
+// 折線或曲線一次畫完。
+function kitLine(points, color, width = 2, dashed = false) {
+  const pts = points.map(project).filter(Boolean);
+  if (pts.length < 2) return;
+  primitives.push({
+    depth: pts.reduce((s, q) => s + q.d, 0) / pts.length - 0.0002 * scale,
+    paint: () => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineJoin = 'round';
+      ctx.setLineDash(dashed ? [6, 5] : []);
+      ctx.beginPath();
+      pts.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  });
+}
+function kitArc(center, r, from, to, color, width = 1.5, dashed = false, n = 28) {
+  kitLine(
+    Array.from({ length: n + 1 }, (_, i) => {
+      const a = from + ((to - from) * i) / n;
+      return [center[0] + r * Math.cos(a), center[1] + r * Math.sin(a), center[2]];
+    }),
+    color,
+    width,
+    dashed
+  );
+}
+// 沿 axis（'x' 水平或 'y' 鉛直）的直尺：from 到 to，每 step 一格。
+function kitRuler(
+  origin,
+  axis,
+  from,
+  to,
+  step,
+  { width = 0.5, unit = 'm', color = '#f1e3b4', every = 1, size = 10, show = v => v } = {}
+) {
+  const at = (s, w) =>
+    axis === 'y' ? [origin[0] + w, origin[1] + s, origin[2]] : [origin[0] + s, origin[1], origin[2] + w];
+  kitGroup(at((from + to) / 2, width / 2), () => {
+    polygon([at(from, 0), at(to, 0), at(to, width), at(from, width)], color, '#9b8650');
+    const first = Math.ceil(from / step - 1e-9),
+      last = Math.floor(to / step + 1e-9);
+    for (let i = first; i <= last; i++) {
+      const major = i % every === 0;
+      segment(at(i * step, 0), at(i * step, width * (major ? 0.6 : 0.32)), '#5b4a22', major ? 1.6 : 1);
+      if (major)
+        label(
+          at(i * step, width * 1.05),
+          +show(i * step).toFixed(3) + (i === last || i === first ? ' ' + unit : ''),
+          '#5b4a22',
+          size,
+          true
+        );
+    }
+  });
+}
+// 兩端有短線的尺寸標示。
+function kitDimension(a, b, tick, text, color = '#2f6f5f') {
+  for (const q of [a, b])
+    segment(
+      q.map((v, i) => v - tick[i]),
+      q.map((v, i) => v + tick[i]),
+      color,
+      1.4
+    );
+  segment(a, b, color, 1.4);
+  if (text)
+    label(
+      a.map((v, i) => (v + b[i]) / 2),
+      text,
+      color,
+      11
+    );
+}
+function kitTable([x0, x1], [z0, z1], top, floor, u = 1, color = kitPalette.wood) {
+  const at = kitFrame([0, 0, 0]);
+  for (const x of [x0 + 0.3 * u, x1 - 0.3 * u])
+    for (const z of [z0 + 0.3 * u, z1 - 0.3 * u])
+      kitBlock(
+        at,
+        [x - 0.12 * u, x + 0.12 * u],
+        [floor, top - 0.3 * u],
+        [z - 0.12 * u, z + 0.12 * u],
+        kitPalette.darkWood
+      );
+  kitBlock(at, [x0, x1], [top - 0.3 * u, top], [z0, z1], color);
+  kitFlush();
+}
+function kitWheel(at, x, y, z, r, angle, width, color = '#2f3a40') {
+  kitCylinder(at(x, y, z - width / 2), at(x, y, z + width / 2), r * 1, color, { sides: 18 });
+  const face = z + (width / 2) * 1.05;
+  polygon(
+    Array.from({ length: 14 }, (_, i) =>
+      at(x + r * 0.62 * Math.cos((i * TAU) / 14), y + r * 0.62 * Math.sin((i * TAU) / 14), face)
+    ),
+    '#c9d2d6',
+    '#6b7a81'
+  );
+  for (let i = 0; i < 3; i++) {
+    const a = angle + (i * Math.PI) / 3,
+      c = 0.58 * r * Math.cos(a),
+      s = 0.58 * r * Math.sin(a);
+    segment(at(x - c, y - s, face), at(x + c, y + s, face), '#5b6a71', 1.4);
+  }
+}
+// 實驗滑車：接觸面在區域座標 y = 0，長 2、寬 1.1（乘上 size）。
+function kitCart(origin, { size = 1, tilt = 0, roll = 0, color = kitPalette.blue, load = 0 } = {}) {
+  const at = kitFrame(origin, { tilt, size });
+  kitGroup(at(0, 0.5, 0), () => {
+    for (const z of [-0.5, 0.5]) for (const x of [-0.62, 0.62]) kitWheel(at, x, 0.2, z, 0.2, -roll / 0.2, 0.12);
+    kitExtrude(
+      at,
+      [
+        [-1, 0.28],
+        [1, 0.28],
+        [1, 0.55],
+        [0.88, 0.66],
+        [-0.88, 0.66],
+        [-1, 0.55]
+      ],
+      -0.42,
+      0.42,
+      color
+    );
+    for (let i = 0; i < load; i++)
+      kitBlock(at, [-0.5, 0.5], [0.67 + 0.13 * i, 0.78 + 0.13 * i], [-0.28, 0.28], kitPalette.brass);
+  });
+}
+// 汽車：長 4.2、寬 1.7、高 1.4（公尺），車頭朝區域座標 +x；size 放大。
+function kitCar(origin, { size = 1, yaw = 0, bank = 0, tilt = 0, roll = 0, color = kitPalette.red } = {}) {
+  const at = kitFrame(origin, { size, yaw, bank, tilt });
+  kitGroup(at(0, 0.6, 0), () => {
+    for (const z of [-0.72, 0.72]) for (const x of [-1.3, 1.3]) kitWheel(at, x, 0.33, z, 0.33, -roll / 0.33, 0.24);
+    kitExtrude(
+      at,
+      [
+        [-2.1, 0.3],
+        [2.1, 0.3],
+        [2.1, 0.62],
+        [1.85, 0.78],
+        [1.05, 0.88],
+        [-1.95, 0.9],
+        [-2.1, 0.75]
+      ],
+      -0.82,
+      0.82,
+      color
+    );
+    kitExtrude(
+      at,
+      [
+        [-1.55, 0.89],
+        [1.0, 0.88],
+        [0.35, 1.36],
+        [-1.1, 1.38]
+      ],
+      -0.68,
+      0.68,
+      '#5f8196'
+    );
+    kitExtrude(
+      at,
+      [
+        [-1.12, 1.37],
+        [0.36, 1.35],
+        [0.3, 1.43],
+        [-1.05, 1.45]
+      ],
+      -0.7,
+      0.7,
+      color
+    );
+    for (const z of [-0.55, 0.55]) {
+      kitBlock(at, [2.05, 2.13], [0.5, 0.65], [z - 0.18, z + 0.18], '#ffe9a8');
+      kitBlock(at, [-2.13, -2.05], [0.55, 0.7], [z - 0.18, z + 0.18], '#8f1f1a');
+    }
+  });
+}
+// 站立的人，腳底在 origin，身高 1.7 × size。armsUp 為手臂抬起的比例。
+function kitPerson(origin, { size = 1, yaw = 0, color = kitPalette.blue, arms = 0, tilt = 0 } = {}) {
+  const at = kitFrame(origin, { size, yaw, tilt }),
+    skin = '#e0ac84';
+  kitGroup(at(0, 0.9, 0), () => {
+    for (const z of [-0.11, 0.11]) kitCylinder(at(0, 0, z), at(0, 0.78, z), 0.07 * size, '#3e4d63', { sides: 9 });
+    for (const z of [-0.11, 0.11]) kitBlock(at, [-0.08, 0.16], [0, 0.07], [z - 0.06, z + 0.06], '#2a3238');
+    kitCylinder(at(0, 0.76, 0), at(0, 1.38, 0), 0.16 * size, color, { r2: 0.2 * size, sides: 12 });
+    for (const z of [-0.25, 0.25])
+      kitCylinder(at(0, 1.32, z), at(0.5 * arms, 0.78 + 0.55 * arms, z * (1 - 0.3 * arms)), 0.05 * size, skin, {
+        sides: 8
+      });
+    kitCylinder(at(0, 1.38, 0), at(0, 1.47, 0), 0.06 * size, skin, { sides: 8 });
+    sphere(at(0, 1.58, 0), 0.13 * size, skin);
+  });
+}
+// 槽碼：吊鉤頂端在 top，質量越大疊得越高；回傳底部高度。
+function kitWeight(top, mass, { size = 1, color = kitPalette.brass, max = 10 } = {}) {
+  const r = 0.55 * size,
+    n = Math.max(1, Math.min(6, Math.ceil((6 * mass) / max))),
+    h = ((0.35 + (1.15 * mass) / max) * size) / n,
+    y0 = top[1] - 0.45 * size,
+    bottom = y0 - n * h;
+  kitGroup([top[0], (y0 + bottom) / 2, top[2]], () => {
+    segment(top, [top[0], y0, top[2]], '#59666c', 2.5);
+    kitCylinder([top[0], bottom - 0.08 * size, top[2]], [top[0], bottom, top[2]], r * 1.12, kitPalette.steel);
+    for (let i = 0; i < n; i++)
+      kitCylinder(
+        [top[0], bottom + i * h, top[2]],
+        [top[0], bottom + (i + 0.94) * h, top[2]],
+        r * (i % 2 ? 0.97 : 1),
+        color
+      );
+  });
+  return bottom - 0.08 * size;
+}
+// 有溝槽與輪輻的滑輪，輪面在 x–y 平面。
+function kitPulley(center, r, angle, { width = 0.35, color = kitPalette.steel, solid = false } = {}) {
+  const [x, y, z] = center;
+  kitGroup(center, () => {
+    for (const dz of [-width / 2, width / 2])
+      kitCylinder([x, y, z + dz - width * 0.16], [x, y, z + dz + width * 0.16], r * 1.08, color, { sides: 32 });
+    kitCylinder([x, y, z - width / 2], [x, y, z + width / 2], r * 0.98, kitPalette.dark, { sides: 32, caps: false });
+    const face = z + width * 0.68;
+    const spot = (R, a) => [x + R * Math.cos(a), y + R * Math.sin(a), face];
+    if (!solid)
+      for (let i = 0; i < 5; i++) {
+        const a = angle + (i * TAU) / 5,
+          pts = Array.from({ length: 9 }, (_, j) => spot(r * 0.86, a + 0.14 + (j / 8) * (TAU / 5 - 0.28)));
+        polygon([...pts, spot(r * 0.3, a + TAU / 5 - 0.4), spot(r * 0.3, a + 0.4)], '#dfe9e6', '#7d8c92');
+      }
+    segment(spot(0, 0), spot(r * 0.98, angle + Math.PI / 2), kitPalette.red, 2.5);
+    kitCylinder([x, y, z - width], [x, y, z + width], r * 0.13, kitPalette.dark, { sides: 12 });
+  });
+}
+// 實驗室支架：底座在 floor，直桿到 top，橫桿伸到 toX。
+function kitStand(x, z, floor, top, toX, u = 1) {
+  kitGroup([x, (floor + top) / 2, z], () => {
+    const at = kitFrame([x, floor, z]);
+    kitBlock(at, [-0.9 * u, 0.9 * u], [0, 0.16 * u], [-0.6 * u, 0.6 * u], kitPalette.dark);
+    kitCylinder([x, floor + 0.16 * u, z], [x, top + 0.3 * u, z], 0.09 * u, kitPalette.steel, { sides: 10 });
+  });
+  kitGroup([(x + toX) / 2, top, z], () =>
+    kitCylinder([x, top, z], [toX, top, z], 0.08 * u, kitPalette.steel, { sides: 10 })
+  );
+}
+// 場景裡的白板；corner 是左下角，板面朝 +z。回傳 (0–1, 0–1) → 場景座標。
+function kitBoard(corner, w, h, title, draw) {
+  const [x, y, z] = corner,
+    at = (u, v) => [x + u * w, y + v * h, z];
+  kitGroup(
+    at(0.5, 0.5),
+    () => {
+      const b = Math.min(w, h) * 0.025;
+      polygon(
+        [
+          [x - b, y - b, z - b],
+          [x + w + b, y - b, z - b],
+          [x + w + b, y + h + b, z - b],
+          [x - b, y + h + b, z - b]
+        ],
+        '#75868c',
+        '#5a6a70'
+      );
+      polygon([at(0, 0), at(1, 0), at(1, 1), at(0, 1)], kitPalette.board, '#9aa9ad');
+      draw(at);
+    },
+    true
+  );
+  if (title) label(at(0.5, 1.0), title, '#24424d', 12);
+}
+// 函數圖。curves：{ points 或 f, color, width, dashed, to, fill }；dot：[x, y]。
+function kitGraph(corner, w, h, o) {
+  const [x0, x1] = o.x,
+    [y0, y1] = o.y,
+    U = x => 0.13 + 0.8 * ((x - x0) / (x1 - x0 || 1)),
+    V = y => 0.2 + 0.63 * ((Math.max(y0, Math.min(y1, y)) - y0) / (y1 - y0 || 1));
+  kitBoard(corner, w, h, o.title, at => {
+    const P = (x, y) => at(U(x), V(y)),
+      zero = Math.max(y0, Math.min(y1, 0)),
+      left = Math.max(x0, Math.min(x1, 0));
+    for (const c of o.curves) {
+      const a = c.from ?? x0,
+        b = Math.min(c.to ?? x1, x1),
+        n = c.steps || 60;
+      const pts =
+        c.points ||
+        (b > a ? Array.from({ length: n + 1 }, (_, i) => [a + ((b - a) * i) / n, c.f(a + ((b - a) * i) / n)]) : []);
+      if (pts.length < 2) continue;
+      if (c.fill)
+        for (let i = 1; i < pts.length; i++)
+          polygon([P(pts[i - 1][0], zero), P(pts[i][0], zero), P(...pts[i]), P(...pts[i - 1])], c.fill, c.fill);
+      if (c.color)
+        kitLine(
+          pts.map(q => P(...q)),
+          c.color,
+          c.width || 2.4,
+          c.dashed
+        );
+    }
+    kitLine([P(x0, zero), P(x1, zero)], '#33464f', 1.4);
+    kitLine([P(left, y0), P(left, y1)], '#33464f', 1.4);
+    for (const m of o.marks || []) {
+      kitLine(m.x !== undefined ? [P(m.x, y0), P(m.x, y1)] : [P(x0, m.y), P(x1, m.y)], m.color, 1.4, true);
+      if (m.text)
+        label(m.x !== undefined ? P(m.x, y0) : P(x0 + (x1 - x0) * (m.at ?? 0.8), m.y), m.text, m.color, 10, true);
+    }
+    for (const d of o.dots || []) {
+      const c = P(d.x, d.y),
+        r = Math.min(w, h) * (d.r || 0.028);
+      polygon(
+        Array.from({ length: 14 }, (_, i) => [
+          c[0] + r * Math.cos((i * TAU) / 14),
+          c[1] + r * Math.sin((i * TAU) / 14),
+          c[2]
+        ]),
+        d.color || '#c6463a',
+        '#7c2a22'
+      );
+    }
+    label(at(0.95, V(zero) + 0.02), o.xLabel, '#33464f', 10, true);
+    label([P(left, y1)[0], at(0, 0.88)[1], corner[2]], o.yLabel, '#33464f', 10, true);
+    if (o.caption) label(at(0.5, 0.0), o.caption, '#24424d', 11);
+  });
+}
+// 橫向長條比較。rows：{ name, value, color, text }；max 為滿刻度，負值往左畫。
+function kitBars(corner, w, h, o) {
+  const n = o.rows.length,
+    signed = o.rows.some(r => r.value < -1e-9),
+    zero = signed ? 0.5 : 0.35,
+    span = signed ? 0.3 : 0.44;
+  kitBoard(corner, w, h, o.title, at => {
+    o.rows.forEach((r, i) => {
+      const top = 0.91 - ((i + 0.12) * 0.73) / n,
+        low = 0.91 - ((i + 0.78) * 0.73) / n,
+        end = zero + span * Math.max(-1, Math.min(1, r.value / (o.max || 1)));
+      polygon([at(zero, low), at(zero + span, low), at(zero + span, top), at(zero, top)], '#e6ece9', '#d0dad6');
+      if (Math.abs(end - zero) > 1e-4)
+        polygon([at(zero, low), at(end, low), at(end, top), at(zero, top)], r.color, kitShade(r.color, 0.7));
+      label(at(signed ? 0.12 : 0.17, (top + low) / 2 - 0.02), r.name, r.color, 11);
+      label(at(0.92, (top + low) / 2 - 0.02), r.text, r.color, 11);
+    });
+    kitLine([at(zero, 0.1), at(zero, 0.9)], '#33464f', 1.4);
+    for (const m of o.marks || [])
+      kitLine([at(zero + (span * m.value) / o.max, 0.1), at(zero + (span * m.value) / o.max, 0.9)], m.color, 1.6, true);
+    if (o.caption) label(at(0.5, 0.0), o.caption, '#24424d', 11);
+  });
+}
+// 目前時間以前、每隔 dt 的取樣（含 t = 0），最多 n 個。
+function kitStrobe(dt, n = 40) {
+  const out = [];
+  for (let i = 0; i * dt <= t + 1e-9 && i < n; i++) out.push(plotState(i * dt));
+  return out;
+}
+// 全程所有取樣中某個量的最小與最大值（記錄板座標軸用，播放時不跳動）。
+function kitRange(key, pad = 0.08) {
+  const v = plotSamples.map(s => s[key]),
+    lo = Math.min(0, ...v),
+    hi = Math.max(0, ...v),
+    d = (hi - lo || 1) * pad;
+  return [lo < 0 ? lo - d : 0, hi > 0 ? hi + d : d];
+}

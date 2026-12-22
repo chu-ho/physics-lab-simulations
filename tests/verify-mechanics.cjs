@@ -28,6 +28,8 @@ if(main){
  const {p,sim:drag}=build('drag');const tau=p.m/p.b;near(drag.sample(tau).down,p.m*p.g/p.b*(1-Math.exp(-1)));assert.ok(drag.sample(10).down<drag.sample(10).terminal);
  const {sim:stuck}=build('friction',{m:2,g:10,F:5,mu:.2,mus:.4});near(stuck.sample(6).x,0);near(stuck.sample(6).friction,-5);
  const {sim:slide}=build('friction',{m:2,g:10,F:10,mu:.2,mus:.4});near(slide.sample(1).ax,3);
+ // 拖曳把手：抓在原位時換回的參數值不變。
+ for(const [id,key,value] of [['incline','angle',37],['energy-track','h',6.5]]){const h=build(id,{[key]:value}).sim.dragHandles[0];near(h.toParams(h.hit)[key],value)}
  const {sim:flat}=build('incline',{angle:0,mu:0,mus:0});near(flat.sample(3).s,0);
  const {sim:incline}=build('incline',{angle:30,mu:0,mus:0,g:10});near(incline.sample(1).ax,5);near(incline.sample(incline.duration).s,12);
  const {sim:pulley}=build('atwood',{m1:2,m2:3,g:10});near(pulley.sample(1).a,2);near(pulley.sample(1).tension,24);near(pulley.sample(1).y+pulley.sample(1).y2,8);

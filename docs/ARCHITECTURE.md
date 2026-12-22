@@ -18,6 +18,8 @@ library.html + assets/library.js
 
 ## 共用頁的載入順序
 
+共用器材零件在 `assets/scenes-kit.js`（`kit` 開頭的函式：滑車、汽車、人、桌子、直尺、滑輪、槽碼、支架，以及場景內的函數圖 `kitGraph` 與長條 `kitBars`），由目錄產生器自動判斷哪些實驗要載入。20 題基礎力學的場景在 `assets/scenes-basic-{motion,force,energy,circular}.js`；器材大小、把手與預設視角由 `mechanics-models.js` 末段的 `near(id, view, extras)` 設定，不影響運動計算。新場景優先使用這些零件。
+
 原站運動學新題拆成 `models/airplane-drop.js`、`models/safe-parabola.js`、`models/relative-motion.js`、`models/shoot-monkey.js`。對應繪圖位於 `assets/scenes-<id>.js`，在通用場景之後、controls 初始化之前載入，通用場景的 case 負責轉呼叫。各題獨立物理驗證為 `tests/verify-<id>.cjs`，也由 verify-all 執行。`docs/routes.json` 的 sceneExtensions、modelVerifiers 讓上下文路由直接帶到小檔案。
 
 核心模型之後、應用程式之前載入 `models/extended-mechanics.js`（分布質量彈簧、腳踏車）及 `models/wave-optics.js`（雙狹縫）。擴充檔透過 `Mechanics.register` 註冊，最後一個參數記錄來源檔；Node 核心入口會載入相同擴充，避免瀏覽器與驗證器清單不同。新增領域優先放在對應擴充檔，路由工具依定義的 `source` 定位。

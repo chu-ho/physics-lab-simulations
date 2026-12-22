@@ -89,14 +89,15 @@
     'acceleration',
     '等加速度直線運動',
     '運動學',
-    'cart',
+    'accel-road',
     [speed, P('a', '加速度', -5, 5, 0.2, 1.2, 'm/s²'), P('T', '觀察時間', 2, 15, 1, 8, 's')],
     linearMetrics,
     'x = v₀t + ½at²；v = v₀ + at',
     '沿 x 軸運動，位置可以為負；加速度為固定值。無碰撞邊界；合力箭頭以 1 kg 質點計算。',
     [
       '先預測：初速 4 m/s、加速度改成 −1 m/s²，第幾秒會掉頭？播放並找出速度歸零的時刻，再和 x–t 圖的最高點比較。',
-      '位移—時間圖的斜率與速度有何關係？'
+      '位移—時間圖的斜率與速度有何關係？',
+      '初速改成 −6 m/s、加速度 +2 m/s²：每秒標記的間距怎麼變？v–t 圖在橫軸下方的面積代表什麼？'
     ],
     p =>
       trajectory(p.T, t => ({
@@ -119,7 +120,8 @@
     'y 軸向上；到達 y = 0 時停止，顯示碰撞前速度。質量取 1 kg，無空氣阻力。',
     [
       '先預測：由 8 m 高以 8 m/s 上拋和下拋（初速 −8），哪一個落地較快？哪一個落地速率較大？各播放到落地比較。',
-      '最高點的加速度是否為零？'
+      '最高點的加速度是否為零？',
+      '對照左排（上升）與右排（下降）的殘影：同一高度的兩顆球，速度有什麼相同、什麼不同？'
     ],
     p => {
       const T = (p.v + Math.sqrt(p.v * p.v + 2 * p.g * p.h)) / p.g;
@@ -148,7 +150,8 @@
     '河流沿 +x，對岸沿 +z；正偏角朝上游。水流均勻，抵達對岸即停止。',
     [
       '先預測：船速 3 m/s、水流 1.5 m/s，偏角要多大才會正對岸靠岸？調整偏角讓預計漂流為 0，再把水流調到比船速大，看還做不做得到。',
-      '最短時間與最短路徑需要相同的航向嗎？'
+      '最短時間與最短路徑需要相同的航向嗎？',
+      '只改水流速率，渡河時間會變嗎？用漂流距離與時間讀數說明原因。'
     ],
     p => {
       const vx = p.u - p.v * Math.sin(rad(p.angle)),
@@ -174,7 +177,8 @@
     '兩車在平行車道運動；相遇表示同一 x 座標，不進行碰撞。觀察時間 12 秒，合力箭頭以後車質量 1 kg 計算。',
     [
       '先預測：後車加速度設成 0，後車 5 m/s、前車 3 m/s、相距 15 m，幾秒追上？播放比較，再把前車改成 5 m/s。',
-      '前車迎面而來時，相對速度如何改變？'
+      '前車迎面而來時，相對速度如何改變？',
+      '兩車速度相等的那一刻，間距是最大、最小還是零？對照 x–t 圖兩條線的斜率。'
     ],
     p =>
       trajectory(12, t => ({
@@ -199,7 +203,8 @@
     '由靜止下落，採線性阻力 F = −bv。場景跟隨下落距離以縮尺顯示；不設地板碰撞。',
     [
       '先預測：質量由 2 kg 加到 4 kg，終端速率變成幾倍？分別播放比較，並看哪一個要更久才接近終端速率。',
-      '為什麼終端速度時物體仍在運動？'
+      '為什麼終端速度時物體仍在運動？',
+      '看每 1 秒落下的距離：從第幾秒開始幾乎不變？這時阻力與重力箭頭有什麼關係？'
     ],
     p => {
       const terminal = (p.m * p.g) / p.b,
@@ -216,14 +221,15 @@
     'friction',
     '水平受力與靜、動摩擦',
     '牛頓定律',
-    'cart',
+    'friction-bench',
     [mass, P('F', '水平外力', -30, 30, 0.5, 8, 'N'), mu, P('mus', '靜摩擦係數', 0, 1, 0.02, 0.4), gravity],
     [M('x', '位置', 'm'), M('friction', '摩擦力', 'N'), M('ax', '加速度', 'm/s²')],
     '靜止：|F| ≤ μₛN；滑動：fₖ = μₖN；a = (F − fₖ)/m',
     '由靜止開始。有效靜摩擦係數取 max(μₛ, μₖ)，避免靜摩擦小於動摩擦；拉桿下方會顯示實際採用值。',
     [
       '先預測：質量 2 kg、靜摩擦係數 0.4，外力 4 N 與 7 N 時摩擦力各是多少？分別讀摩擦力，再加大外力找出開始滑動的值。',
-      '剛開始滑動時，加速度會連續改變嗎？'
+      '剛開始滑動時，加速度會連續改變嗎？',
+      '外力由 0 慢慢加到 12 N：圖上的紅點沿著哪條線走？在哪裡突然往下掉？'
     ],
     p => {
       const ms = Math.max(p.mus, p.mu),
@@ -253,7 +259,8 @@
     '從坡頂靜止釋放，沿坡可移動 12 m，到坡底即停止並保留碰撞前速度。有效 μₛ = max(μₛ, μₖ)。',
     [
       '先預測：質量由 2 kg 改成 10 kg，開始滑動的傾角會變大、變小還是不變？由 0° 慢慢加大傾角，比較兩次的臨界角。',
-      '為什麼增加質量不改變加速度？'
+      '為什麼增加質量不改變加速度？',
+      '拖曳斜板上端的黃色把手慢慢抬高，兩條長條一樣長時的角度是多少？和 arctan μₛ 比較。'
     ],
     p => {
       const a = rad(p.angle),
@@ -292,7 +299,8 @@
     '繩無質量、不可伸長，滑輪無摩擦、無轉動慣量。重物由靜止釋放，任一側移動 3 m 後停止。',
     [
       '先預測：兩側都是 3 kg 時張力多大？左側改成 2 kg 後，張力變大還是變小？分別設定，比較繩張力。',
-      '為什麼張力不等於較重物體的重量？'
+      '為什麼張力不等於較重物體的重量？',
+      '讓一側遠重於另一側（10 kg 與 0.5 kg）：加速度接近多少？張力接近較輕那側重量的幾倍？'
     ],
     p => {
       const a = ((p.m2 - p.m1) * p.g) / (p.m1 + p.m2),
@@ -317,12 +325,13 @@
     '牛頓定律',
     'table-pulley',
     [mass, P('m2', '懸掛質量', 0.5, 8, 0.5, 1, 'kg'), mu, gravity],
-    [M('x', '桌面位移', 'm'), M('tension', '繩張力', 'N'), M('ax', '加速度', 'm/s²')],
+    [M('s', '桌面位移', 'm'), M('tension', '繩張力', 'N'), M('ax', '加速度', 'm/s²')],
     'a = (m₂g − μmg)/(m + m₂)；T = m₂(g − a)',
     '初始已向滑輪方向緩慢滑動（0.2 m/s）；使用動摩擦。若減速至零則停止並視為靜摩擦可維持，不模擬反向。到桌邊或下落 5 m 結束。',
     [
       '先預測：懸掛質量不變，桌上物塊由 2 kg 加到 4 kg，加速度會剛好減半嗎？分別播放，比較加速度與繩張力。',
-      '張力對兩個物體的作功會互相抵消嗎？'
+      '張力對兩個物體的作功會互相抵消嗎？',
+      '調整動摩擦係數讓加速度剛好為零，這時三條長條有什麼關係？'
     ],
     p => {
       const a = (p.m2 * p.g - p.mu * p.m * p.g) / (p.m + p.m2),
@@ -366,7 +375,8 @@
     '電梯由靜止開始加速 3 秒。a < −g 時乘客脫離地板並自由落下；不模擬與天花板碰撞。秤顯示力（N）。',
     [
       '先預測：電梯向上移動但正在減速，秤的讀數比體重大還是小？把加速度設成 +2、0、−2 m/s²，比較秤的讀數。',
-      '電梯自由落體時秤會顯示多少？'
+      '電梯自由落體時秤會顯示多少？',
+      '讀數為零時，乘客受到的重力也是零嗎？勾選「合力箭頭」檢查。'
     ],
     p =>
       trajectory(3, t => {
@@ -390,14 +400,15 @@
     'work',
     '變力作功與動能定理',
     '能量與動量',
-    'cart',
+    'work-track',
     [mass, P('F', '初始外力', 1, 15, 0.5, 5, 'N'), P('k', '外力隨位置增加率', 0, 3, 0.1, 0.5, 'N/m')],
     [M('W', '外力作功', 'J'), M('K', '動能', 'J'), M('error', 'K − W', 'J')],
     'F(x) = F₀ + kx；W = F₀x + ½kx² = ΔK',
     '光滑水平面，由靜止開始。k 為外力梯度，不是回復彈簧。到 x = 15 m 時結束。',
     [
       '先預測：質量由 2 kg 加到 4 kg，走相同距離時動能與速率各變成幾倍？分別播放，比較外力作功與動能。',
-      '相同的力—位移圖面積是否產生相同動能？'
+      '相同的力—位移圖面積是否產生相同動能？',
+      '走到一半（7.5 m）時，作功是全程的一半嗎？對照面積說明。'
     ],
     p => {
       const w = Math.sqrt(p.k / p.m),
@@ -423,7 +434,8 @@
     '質點在雙面光滑拋物線導軌上由左側 x = −6 m 靜止釋放；以完整切向運動方程積分。位能零點 y = 0。',
     [
       '先預測：質量加倍與起點高度加倍，哪一個會改變最低點的速率？哪一個會改變最低點的動能？一次只改一項，比較動能讀數。',
-      '軌道形狀會改變到達最低點的時間嗎？'
+      '軌道形狀會改變到達最低點的時間嗎？',
+      '暫停在任一位置：位能段加動能段的總高度有沒有改變？小球能不能超過虛線？'
     ],
     p =>
       integrated(
@@ -599,7 +611,8 @@
     '彈丸嵌入擺塊。碰撞後以非線性擺方程積分，使用剛性無質量擺桿，極端設定可整圈轉動。碰撞前後動量守恆，動能不守恆。',
     [
       '先預測：彈丸初速由 20 m/s 降到 10 m/s，上升高度變成幾分之幾？分別播放比較，再由上升高度反推初速。',
-      '為什麼不能直接將碰撞前動能等於擺到最高點的位能？'
+      '為什麼不能直接將碰撞前動能等於擺到最高點的位能？',
+      '把擺塊質量由 1 kg 加到 5 kg：變成熱與形變的比例變大還是變小？'
     ],
     p => {
       const V = (p.m * p.v) / (p.m + p.M),
@@ -649,7 +662,8 @@
     '深空一維火箭，無重力與阻力。固定質量流率，燃燒結束後等速飛行 3 秒；排氣方向與火箭運動相反。',
     [
       '先預測：燃料比例不變，初始質量加倍會改變最終速率嗎？燃燒時間加倍呢？一次只改一項，比較燒完時的火箭速率與推力。',
-      '增加燃燒時間會改變速度增量，還是只改變推力？'
+      '增加燃燒時間會改變速度增量，還是只改變推力？',
+      'v–t 曲線和灰色虛線（質量不變）從什麼時候開始分開？為什麼差距越來越大？'
     ],
     p => {
       const flow = (p.m0 * p.fuel) / p.burn;
@@ -674,7 +688,8 @@
     '在水平 x–z 平面以固定速率運動，約束裝置提供向心合力。箭頭顯示瞬時速度與合力。',
     [
       '先預測：速率由 3 m/s 加到 6 m/s，向心力變成幾倍？改成半徑由 4 m 加到 8 m 呢？一次只改一項，比較向心合力。',
-      '速率不變為什麼仍有加速度？'
+      '速率不變為什麼仍有加速度？',
+      '看右側的速度圖：箭頭尖端移動的方向，和小球指向圓心的方向有什麼關係？'
     ],
     p =>
       trajectory(Math.min(30, (4 * Math.PI * p.R) / p.v), t => {
@@ -708,7 +723,8 @@
     '無摩擦傾斜彎道，車輛以恰好不需摩擦力的速率行駛。只調半徑與傾角，速率由受力平衡決定。',
     [
       '先預測：質量由 2 kg 加到 10 kg，無摩擦安全速率會變嗎？傾角由 25° 加到 45° 呢？一次只改一項，比較安全速率與正向力。',
-      '同樣半徑下，較大的傾角容許更快還是更慢？'
+      '同樣半徑下，較大的傾角容許更快還是更慢？',
+      '截面圖中 N 比 mg 長還是短？傾角越大差多少？'
     ],
     p => {
       const v = Math.sqrt(p.R * p.g * Math.tan(rad(p.angle)));
@@ -831,7 +847,8 @@
     '雙面導軌拘束質點沿鉛直圓環運動，因此 N 可以為負（外向）。這不是可能鬆弛的繩圈；低速時會往返擺動。',
     [
       '先預測：半徑 3 m 時，最低點初速至少多少才能通過最高點？由 8 m/s 逐步加大並播放，比較最高點的速率與約束力。',
-      '如果改用繩子，哪一段會不再符合本模型？'
+      '如果改用繩子，哪一段會不再符合本模型？',
+      '環上的紅色短線代表約束力向外：初速調到多少，紅線會完全消失？'
     ],
     p =>
       integrated(
@@ -870,7 +887,8 @@
     '均勻圓盤固定軸旋轉，切向外力持續作用在邊緣。不計軸摩擦，初始靜止；觀察 6 秒。',
     [
       '先預測：質量與切向力不變，半徑由 2 m 加到 4 m，力矩和角加速度各變成幾倍？分別設定，比較兩個讀數。',
-      '角速度增加時，角加速度是否也增加？'
+      '角速度增加時，角加速度是否也增加？',
+      '每 1 秒的轉角標記，間隔的比是多少？和等加速度直線運動每秒走的距離比較。'
     ],
     p => {
       const I = 0.5 * p.m * p.R * p.R,
@@ -1712,14 +1730,16 @@
         fn(s, p).map(f => (f.at.length === 2 ? { ...f, at: [...f.at, z] } : f))),
     net = (at, v, label = 'ΣF') => ({ at, v, label, net: true });
   setParts('friction', (s, p) => {
-    const parts = [
-      { at: [s.x, 1], v: [0, s.N, 0], label: 'N', color: forceColor.N },
-      { at: [s.x, 0], v: [0, -p.m * p.g, 0], label: 'mg', color: forceColor.W },
-      net([s.x, 1.9], [s.fx, 0, 0])
-    ];
-    if (p.F) parts.push({ at: [s.x + 0.9, 0.5], v: [p.F, 0, 0], label: 'F', color: forceColor.F });
+    const u = s.unit,
+      side = Math.sign(p.F) || 1,
+      parts = [
+        { at: [s.x, u], v: [0, s.N, 0], label: 'N', color: forceColor.N },
+        { at: [s.x, 0], v: [0, -p.m * p.g, 0], label: 'mg', color: forceColor.W },
+        net([s.x, 1.9 * u], [s.fx, 0, 0])
+      ];
+    if (p.F) parts.push({ at: [s.x + side * 0.9 * u, 0.5 * u], v: [p.F, 0, 0], label: 'F', color: forceColor.F });
     if (Math.abs(s.friction) > 1e-9)
-      parts.push({ at: [s.x - 0.9, 0.08], v: [s.friction, 0, 0], label: 'f', color: forceColor.f });
+      parts.push({ at: [s.x - side * 0.8 * u, 0.08 * u], v: [s.friction, 0, 0], label: 'f', color: forceColor.f });
     return parts;
   });
   setParts('incline', (s, p) => {
@@ -1775,6 +1795,142 @@
   );
   // 光滑面上 F(x) 就是合力（N 與 mg 互相抵消，不畫以免蓋過 F）。
   setParts('work', s => [{ at: [s.x + 0.9, 0.5], v: [s.fx, 0, 0], label: 'F(x) = ΣF', color: forceColor.F }]);
+
+  // 場景設定：各題的器材大小（unit）、把手、事件與預設視角。只影響畫面，不改變運動計算。
+  const near = (id, view, extras) => {
+    const d = defs.find(q => q.id === id),
+      build = d.build;
+    d.initialView = view;
+    d.build = p => {
+      const sim = build(p),
+        extra = extras ? extras(p, sim) : {};
+      return Object.assign(sim, { hideFloor: true, hideGrid: () => true }, extra);
+    };
+  };
+  // 全程某個量的範圍，用來決定器材該畫多大。
+  const span = (sim, ...keys) => {
+    let lo = 0,
+      hi = 0;
+    for (let i = 0; i <= 60; i++) {
+      const s = sim.sample((sim.duration * i) / 60);
+      for (const k of keys) {
+        lo = Math.min(lo, s[k]);
+        hi = Math.max(hi, s[k]);
+      }
+    }
+    return hi - lo;
+  };
+  const withUnit = (sim, unit) => {
+    const sample = sim.sample;
+    return { sample: t => Object.assign(sample(t), { unit }) };
+  };
+  near('acceleration', { yaw: -0.22, pitch: 0.3 }, (p, sim) => {
+    const unit = Math.max(1, span(sim, 'x') / 26),
+      turn = -p.v / p.a;
+    return {
+      ...withUnit(sim, unit),
+      displayPoint: s => [s.x, 0.7 * unit, 0],
+      events: p.a && turn > 0 && turn < p.T ? [{ t: turn, label: '速度為零，開始掉頭' }] : []
+    };
+  });
+  setParts('acceleration', s => [net([s.x, 1.9 * s.unit], [s.fx, 0, 0])], 0);
+  near('vertical', { yaw: -0.2, pitch: 0.14 }, (p, sim) => {
+    const peak = Math.max(4, p.h + Math.max(0, p.v) ** 2 / (2 * p.g)),
+      steps = [0.05, 0.1, 0.2, 0.25, 0.5, 1];
+    return {
+      peak,
+      strobe: steps.find(q => sim.duration / q <= 14) || 1,
+      events: p.v > 0 ? [{ t: p.v / p.g, label: '最高點：v = 0，a = −g' }] : []
+    };
+  });
+  near('river', { yaw: -0.42, pitch: 0.7 }, p => {
+    // 河道長度取偏角全範圍內的最大漂流，拖動偏角時河岸盡量不跟著伸縮。
+    let most = 0;
+    const land = a => ((p.u - p.v * Math.sin(rad(a))) * p.width) / (p.v * Math.cos(rad(a)));
+    for (let a = -60; a <= 60; a++) most = Math.max(most, Math.abs(land(a)));
+    const u = Math.max(1, p.width / 9),
+      reach = Math.min(Math.max(8, Math.ceil(most + 4)), Math.max(Math.abs(land(p.angle)) + 5 * u, p.width * 0.9));
+    return { reach, bounds: { min: [-reach, 0, -2.6 * u], max: [reach, 2 * u, p.width + 2.6 * u] } };
+  });
+  near('pursuit', { yaw: -0.22, pitch: 0.32 }, (p, sim) => {
+    const unit = Math.max(1, span(sim, 'x', 'x2') / 28),
+      dv = p.v - p.v2,
+      root = p.a > 0 ? (-dv + Math.sqrt(dv * dv + 2 * p.a * p.gap)) / p.a : dv > 0 ? p.gap / dv : Infinity,
+      meet = root <= 12 ? root : null;
+    return {
+      ...withUnit(sim, unit),
+      meet,
+      displayPoint: s => [s.x, 0.7 * unit, 0],
+      events: meet === null ? [] : [{ t: meet, label: '兩車在同一位置' }]
+    };
+  });
+  setParts('pursuit', s => [net([s.x, 1.9 * s.unit], [s.fx, 0, 0])], 0);
+  near('drag', { yaw: -0.16, pitch: 0.12 }, (p, sim) => ({
+    drop: sim.sample(10).fall,
+    events: (3 * p.m) / p.b < 10 ? [{ t: (3 * p.m) / p.b, label: '達終端速率的 95%' }] : []
+  }));
+  const upright = { point: [0, 0, 0], normal: [0, 0, 1] };
+  near('friction', { yaw: -0.2, pitch: 0.3 }, (p, sim) => {
+    const unit = Math.max(1, span(sim, 'x') / 13),
+      end = sim.sample(sim.duration).x;
+    return {
+      ...withUnit(sim, unit),
+      bounds: {
+        min: [Math.min(0, end) - 4.6 * unit, -1.7 * unit, 0],
+        max: [Math.max(0, end) + 4.6 * unit, 6.8 * unit, 0]
+      }
+    };
+  });
+  near('incline', { yaw: -0.2, pitch: 0.2 }, p => ({
+    bounds: { min: [-6.2, -0.8, -2], max: [9.2, 8.4, 2] },
+    dragHandles: [
+      {
+        hit: [-5, 12 * Math.sin(rad(p.angle)), 1.35],
+        plane: upright,
+        toParams: q => ({ angle: (Math.asin(clamp(q[1] / 12, 0, 1)) * 180) / Math.PI })
+      }
+    ]
+  }));
+  near('atwood', { yaw: -0.2, pitch: 0.12 });
+  near('table-pulley', { yaw: -0.22, pitch: 0.16 }, () => ({ bounds: { min: [-7, -0.5, -1.7], max: [5, 7.4, 1.7] } }));
+  near('elevator', { yaw: -0.22, pitch: 0.12 }, () => ({ displayPoint: s => [-1.15, s.y, 0.5] }));
+  near('work', { yaw: -0.2, pitch: 0.24 });
+  near('energy-track', { yaw: -0.2, pitch: 0.18 }, p => ({
+    dragHandles: [{ hit: [-6, p.h + 0.85, 0], plane: upright, toParams: q => ({ h: q[1] - 0.85 }) }]
+  }));
+  near('collision', { yaw: -0.16, pitch: 0.2 });
+  near('ballistic-pendulum', { yaw: -0.18, pitch: 0.14 }, (p, sim) => {
+    const V = (p.m * p.v) / (p.m + p.M),
+      c = 1 - (V * V) / (2 * p.g * p.L),
+      swing = c <= -1 ? Math.PI : Math.acos(c);
+    return { lost: sim.sample(sim.duration).loss, swing, reach: p.L * (swing > Math.PI / 2 ? 1 : Math.sin(swing)) };
+  });
+  near('rocket', { yaw: -0.2, pitch: 0.2 }, (p, sim) => {
+    const unit = Math.max(1, sim.sample(sim.duration).x / 16);
+    return {
+      ...withUnit(sim, unit),
+      displayPoint: s => [s.x, 1.4 * unit, 0],
+      events: [{ t: p.burn, label: '燃料用完，改為等速' }]
+    };
+  });
+  near('circular', { yaw: 0, pitch: 0.85 }, p => ({
+    bounds: { min: [-1.2 * p.R, 0, -1.5 * p.R], max: [3.4 * p.R + 2.2, 1.5, 1.5 * p.R] }
+  }));
+  near('banked', { yaw: -0.25, pitch: 0.42 }, p => ({
+    bounds: { min: [-1.1 * p.R - 1.7, 0, -1.1 * p.R - 1.7], max: [2.25 * p.R + 5.6, 0.9 * p.R + 2.9, 1.1 * p.R + 1.7] }
+  }));
+  near('conical', { yaw: -0.2, pitch: 0.24 });
+  near('vertical-circle', { yaw: -0.2, pitch: 0.12 }, p => {
+    const u = Math.max(1, p.R / 2.6);
+    return {
+      bounds: { min: [-p.R - 1.4, -0.5, -1.4], max: [p.R + 2.2 + 8.6 * u, Math.max(2 * p.R + 1.4, 6.4 * u), 1.4] }
+    };
+  });
+  near('torque', { yaw: -0.15, pitch: 0.5 }, p => {
+    const u = Math.max(1, p.R / 2.8),
+      edge = 1.08 * p.R + 1.3;
+    return { bounds: { min: [-edge, 0, -edge], max: [edge + 0.6 + 8.2 * u, 5.6 * u, edge] } };
+  });
 
   const api = {
     defs,

@@ -54,34 +54,6 @@ function actorScale() {
   }
   return actorScaleCache.value;
 }
-// 橫放的火箭：圓柱箭身、錐形鼻錐、四片尾翼與噴焰；s.x 是箭身中心。
-function drawRocket(s, k) {
-  const sides = 14,
-    at = (x, r, a) => [s.x + x * k, s.y + r * k * Math.cos(a), r * k * Math.sin(a)],
-    shade = a => {
-      const v = Math.round(150 + 85 * Math.max(0, Math.cos(a - 0.6)));
-      return `rgb(${v},${v + 6},${v + 10})`;
-    };
-  for (let i = 0; i < sides; i++) {
-    const a = (i * TAU) / sides,
-      b = ((i + 1) * TAU) / sides;
-    polygon([at(-0.9, 0.32, a), at(0.6, 0.32, a), at(0.6, 0.32, b), at(-0.9, 0.32, b)], shade(a), '#526c7760');
-    polygon([at(0.6, 0.32, a), at(1.25, 0, 0), at(0.6, 0.32, b)], i % 2 ? '#b8483a' : '#c9584a');
-  }
-  for (let i = 0; i < 4; i++) {
-    const a = (i * TAU) / 4 + TAU / 8;
-    polygon([at(-0.9, 0.3, a), at(-0.35, 0.3, a), at(-0.8, 0.68, a), at(-1.05, 0.68, a)], '#b8483a', '#7d2f25');
-  }
-  if (t < params.burn) {
-    const tip = -1.7 - 0.5 * Math.sin(t * 40) ** 2;
-    for (const a of [0, TAU / 4])
-      for (const [r, end, color] of [
-        [0.24, tip, '#f08a3c'],
-        [0.13, (tip - 0.9) / 2, '#ffd98a']
-      ])
-        polygon([at(-0.9, r, a), at(end, 0, 0), at(-0.9, r, a + Math.PI)], color);
-  }
-}
 function disc(center, R, angle) {
   const [x, y, z] = center;
   // 色塊跟著轉角一起轉，才看得出盤子在轉動（原本色塊固定，只有半徑線在動）。
@@ -782,12 +754,14 @@ function apparatus(s) {
     case 'relative-motion':
       drawRelativeMotion(s);
       break;
-    case 'cart':
-      {
-        const k = actorScale();
-        box([s.x, 0.5 * k, 0], [1.8 * k, k, 1.1 * k]);
-        label([s.x, 1.3 * k, 0], '物塊');
-      }
+    case 'accel-road':
+      drawAccelerationRoad(s);
+      break;
+    case 'friction-bench':
+      drawFrictionBench(s);
+      break;
+    case 'work-track':
+      drawWorkTrack(s);
       break;
     case 'massive-spring': {
       box([-4.3, 1, 0], [0.3, 2, 2]);
@@ -898,32 +872,13 @@ function apparatus(s) {
       break;
     }
     case 'two-carts':
-      box([s.x, 0.5, 0], [1.8, 1, 1.1]);
-      box([s.x2, 0.5, 2.5], [1.8, 1, 1.1], '#8f9db6');
-      label([s.x, 1.4, 0], '後車');
-      label([s.x2, 1.4, 2.5], '前車');
+      drawPursuitRoad(s);
       break;
     case 'ball':
-      sphere(point(s), r);
-      segment(
-        [0, 0, 0],
-        [
-          0,
-          Math.max(
-            p.h,
-            plotSamples.reduce((a, s) => Math.max(a, s.y), 0)
-          ) + 1,
-          0
-        ],
-        '#607a8270',
-        1,
-        true
-      );
+      drawVerticalThrow(s);
       break;
     case 'fall':
-      sphere(point(s), r);
-      segment([0, 0, 0], [0, plotSamples[plotSamples.length - 1].y, 0], '#607a8280', 1, true);
-      label([0, 1, 0], '釋放點');
+      drawTerminalFall(s);
       break;
     case 'bungee': {
       const anchor = [0, p.h, 0],
@@ -985,198 +940,31 @@ function apparatus(s) {
       bungeeMarkers(ruler);
       break;
     }
-    case 'river': {
-      // 河道長度只取決於船速、水流與河寬：取偏角全範圍內的最大漂流，左右對稱，
-      // 拖動偏角時河岸不會跟著伸縮。
-      let reach = 0;
-      for (let a = -60; a <= 60; a++) {
-        const r = (a * Math.PI) / 180;
-        reach = Math.max(reach, Math.abs(((p.u - p.v * Math.sin(r)) * p.width) / (p.v * Math.cos(r))));
-      }
-      const right = Math.max(8, Math.ceil(reach + 4)),
-        left = -right,
-        heading = (p.angle * Math.PI) / 180,
-        boatVel = [-p.v * Math.sin(heading), p.v * Math.cos(heading)];
-      // 河面切成小塊：長河道的端點落到鏡頭後方時其餘部分仍會繪出，深度排序也不會蓋過船。
-      const tileX = Math.max(2, (right - left) / 40),
-        tileZ = p.width / 4,
-        waterStart = primitives.length;
-      for (let x = left; x < right - 1e-9; x += tileX)
-        for (let z = 0; z < p.width - 1e-9; z += tileZ) {
-          const x2 = Math.min(right, x + tileX),
-            z2 = Math.min(p.width, z + tileZ);
-          polygon(
-            [
-              [x, 0.01, z],
-              [x2, 0.01, z],
-              [x2, 0.01, z2],
-              [x, 0.01, z2]
-            ],
-            '#75b5c5bb'
-          );
-        }
-      for (let x = left; x < right - 1e-9; x += tileX) {
-        const x2 = Math.min(right, x + tileX);
-        segment([x, 0.02, 0], [x2, 0.02, 0], '#4c94a4', 2);
-        segment([x, 0.02, p.width], [x2, 0.02, p.width], '#4c94a4', 2);
-      }
-      // 水面在船與箭頭之下：一律先畫（地板已另外先畫完）。
-      for (let i = waterStart; i < primitives.length; i++) primitives[i].depth += 1e6;
-      // 水面流向標記：短線＋箭頭，長度隨水流速率，水流為 0 時不畫。
-      if (Math.abs(p.u) > 0.05) {
-        const dir = Math.sign(p.u),
-          len = Math.min(2.2, 0.6 + Math.abs(p.u) * 0.35),
-          step = Math.max(3, (right - left) / 10);
-        for (const z of [p.width * 0.25, p.width * 0.75])
-          for (let x = left + 1; x < right - len; x += step) {
-            const tip = x + dir * len;
-            segment([x, 0.04, z], [tip, 0.04, z], '#1f5f8a', 2);
-            segment([tip, 0.04, z], [tip - dir * 0.35, 0.04, z - 0.25], '#1f5f8a', 2);
-            segment([tip, 0.04, z], [tip - dir * 0.35, 0.04, z + 0.25], '#1f5f8a', 2);
-          }
-      }
-      label([left, 0, 0], '此岸');
-      label([left, 0, p.width], '對岸');
-      // 小船：船頭朝航向（船相對水的速度方向），甲板低於箭頭起點，避免遮住向量。
-      const c = point(s),
-        f = [boatVel[0] / p.v, boatVel[1] / p.v],
-        side = [f[1], -f[0]],
-        at = (a, b, y) => [c[0] + f[0] * a + side[0] * b, y, c[2] + f[1] * a + side[1] * b],
-        deck = [
-          [0.85, 0],
-          [0.45, 0.32],
-          [-0.7, 0.3],
-          [-0.8, 0],
-          [-0.7, -0.3],
-          [0.45, -0.32]
-        ],
-        keel = deck.map(([a, b]) => [a * 0.82, b * 0.5]),
-        deckY = 0.22,
-        keelY = -0.06,
-        hullStart = primitives.length;
-      for (let i = 0; i < deck.length; i++) {
-        const j = (i + 1) % deck.length;
-        polygon(
-          [at(...deck[i], deckY), at(...deck[j], deckY), at(...keel[j], keelY), at(...keel[i], keelY)],
-          '#b8643c',
-          '#6e3a22'
-        );
-      }
-      const hullNear = Math.min(...primitives.slice(hullStart).map(q => q.depth));
-      polygon(
-        deck.map(([a, b]) => at(a, b, deckY)),
-        '#e3c48e',
-        '#6e3a22'
-      );
-      // 甲板是船的頂面：排在船殼之後畫，避免遠側船殼蓋到甲板。
-      if (Number.isFinite(hullNear) && primitives.length > hullStart)
-        primitives[primitives.length - 1].depth = hullNear - 1e-4;
-      // 整艘船排在水面之後、速度箭頭與軌跡之前，箭頭不會被甲板蓋住。
-      for (let i = hullStart; i < primitives.length; i++) primitives[i].depth += 1e5;
-      if ($('vectors').checked) {
-        // 向量相加：v地 = v船／水 + v水／地。船／水由船出發，水流接在其尖端，終點即 v 箭頭尖端。
-        const y = c[1],
-          tipBoat = [c[0] + boatVel[0] * velocityScale, y, c[2] + boatVel[1] * velocityScale];
-        arrow(c, tipBoat, '#8b5ac4', '船／水');
-        arrow(tipBoat, [tipBoat[0] + p.u * velocityScale, y, tipBoat[2]], '#1f5f8a', '水流');
-      }
+    case 'river':
+      drawRiverCrossing(s);
       break;
-    }
     case 'incline':
-      inclineTrack();
-      box(point(s), [0.9, 0.8, 1], '#738c90', (-p.angle * Math.PI) / 180);
+      drawInclineBoard(s);
       break;
     case 'rolling':
       inclineTrack();
       sphere(point(s), p.R);
       segment(point(s), [s.x + p.R * Math.cos(s.theta), s.y + p.R * Math.sin(s.theta), s.z], '#a64f20', 3);
       break;
-    case 'pulley': {
-      // 滑輪中心比重物最高點（y = 7，頂面 7.65）高出一個半徑以上，重物不會撞進輪緣；橫樑在輪上方，以輪軸吊住。
-      const cy = 9.5;
-      ring([0, cy, 0], 2, 'xy', '#526c77', 3);
-      for (let k = 0; k < 4; k++) {
-        const a = (k * Math.PI) / 4 + (s.s || 0) / 2;
-        segment(
-          [-2 * Math.cos(a), cy - 2 * Math.sin(a), 0],
-          [2 * Math.cos(a), cy + 2 * Math.sin(a), 0],
-          '#7d939a',
-          1.5
-        );
-      }
-      sphere([0, cy, 0], 0.22, '#526c77');
-      segment([0, cy, 0], [0, cy + 2.6, 0], '#46616a', 4);
-      box([0, cy + 2.75, 0], [5, 0.3, 1]);
-      segment([-2, s.y, 0], [-2, cy, 0], '#506e78', 2);
-      segment([2, cy, 0], [2, s.y2, 0], '#506e78', 2);
-      box([-2, s.y, 0], [1.2, 1.3, 1.2]);
-      box([2, s.y2, 0], [1.2, 1.3, 1.2]);
-      label([-2, s.y + 0.9, 0], p.m1 + ' kg');
-      label([2, s.y2 + 0.9, 0], p.m2 + ' kg');
+    case 'pulley':
+      drawAtwoodMachine(s);
       break;
-    }
-    case 'table-pulley': {
-      // 桌緣 E 在物塊最遠前緣（x = 2.5）之外；滑輪裝在桌緣外側，懸掛重物完全在桌面外，不穿過桌板。
-      const E = 2.6,
-        r = 0.25,
-        px = E + r,
-        py = 6 - r,
-        hx = px + r,
-        floor = -0.45;
-      box([(E - 7.5) / 2, 5.4, 0], [E + 7.5, 0.4, 5]);
-      for (const x of [-7.1, E - 0.4])
-        for (const z of [-2.1, 2.1]) box([x, (5.2 + floor) / 2, z], [0.3, 5.2 - floor, 0.3], '#8d9fa3');
-      segment([E, 5.45, 0], [px, py, 0], '#46616a', 3);
-      ring([px, py, 0], r, 'xy', '#526c77', 3);
-      segment([s.x + 0.5, 6, 0], [px, 6, 0], '#506e78', 2);
-      segment([hx, py, 0], [hx, s.y2 + 0.4, 0], '#506e78', 2);
-      box(point(s), [1, 0.8, 1]);
-      box([hx, s.y2, 0], [0.8, 0.8, 0.8]);
+    case 'table-pulley':
+      drawTablePulley(s);
       break;
-    }
     case 'elevator':
-      box([0, s.floor, 0], [4, 0.3, 3]);
-      segment([-2, s.floor, -1.5], [-2, s.floor + 7, -1.5], '#607a82', 3);
-      segment([2, s.floor, -1.5], [2, s.floor + 7, -1.5], '#607a82', 3);
-      box([0, s.floor + 0.25, 0], [1.8, 0.2, 1.2], '#8ee0c0');
-      sphere([0, s.y + 0.1, 0], 0.3);
-      segment([0, s.y - 0.25, 0], [0, s.y - 0.7, 0], '#46616a', 4);
-      label([1, s.floor + 1, 0], 'N = ' + format(s.N) + ' N');
+      drawElevatorShaft(s);
       break;
     case 'track':
-      for (let i = 0; i < 100; i++) {
-        const x = -6 + i * 0.12,
-          y = (p.h * x * x) / 36,
-          n = x + 0.12,
-          ny = (p.h * n * n) / 36;
-        polygon(
-          [
-            [x, y, -1.3],
-            [n, ny, -1.3],
-            [n, ny, 1.3],
-            [x, y, 1.3]
-          ],
-          i % 2 ? '#a7b8ae' : '#c5cfc0',
-          '#607a82'
-        );
-      }
-      sphere(point(s), 0.3);
+      drawEnergyTrack(s);
       break;
     case 'collision':
-      if (p.contactMode) {
-        coil([s.x + 0.5, 1, 0], [s.x + 1.5 - s.compression, 1, 0], '#a17d4d');
-        label(
-          [(s.x + s.x2) / 2, 2.4, 0],
-          s.phase === 1 ? '彈簧接觸 · δ=' + s.compression.toFixed(3) + ' m' : '彈性彈簧模式',
-          '#92683c',
-          11
-        );
-      }
-      sphere([s.x, 1, 0], 0.5);
-      sphere([s.x2, 1, 0], 0.5);
-      label([s.x, 1.9, 0], 'm₁ ' + p.m1 + ' kg');
-      label([s.x2, 1.9, 0], 'm₂ ' + p.m2 + ' kg');
-      if ($('vectors').checked) arrow([s.x2, 1, 0], [s.x2 + s.v2 * velocityScale, 1, 0], quantityColors.velocity, 'v₂');
+      drawCollisionRail(s);
       break;
     case 'collision2d':
       sphere([s.x + 0.45 * Math.cos(s.theta1), 1.2, s.z - 0.45 * Math.sin(s.theta1)], 0.07, '#467bb3');
@@ -1241,66 +1029,26 @@ function apparatus(s) {
       sphere([0, cy, 0], 0.12);
       break;
     }
-    case 'ballistic': {
-      const pivot = [0, 1 + p.L, 0];
-      segment(pivot, point(s), '#506e78', 3);
-      box(point(s), [0.8, 0.8, 0.8]);
-      sphere(pivot, 0.15);
-      if (s.bulletX !== null) sphere([s.bulletX, 1, 0], 0.14);
-      else sphere([s.x - 0.2, s.y, 0], 0.14);
+    case 'ballistic':
+      drawBallisticRig(s);
       break;
-    }
     case 'rocket':
-      drawRocket(s, actorScale());
-      label([s.x, s.y + 0.8 * actorScale(), 0], format(s.mass) + ' kg');
+      drawRocketBurn(s);
       break;
     case 'circle':
-      ring([0, 1, 0], p.R);
-      segment([0, 1, 0], point(s), '#607a8270', 1, true);
-      sphere(point(s), 0.3);
-      sphere([0, 1, 0], 0.1);
+      drawCircularTable(s);
       break;
-    case 'banked': {
-      const h = Math.tan((p.angle * Math.PI) / 180);
-      for (let i = 0; i < 64; i++) {
-        const a = (i * TAU) / 64,
-          b = ((i + 1) * TAU) / 64,
-          V = (r, a) => [r * Math.cos(a), 1 + (r - p.R) * h - 0.3, r * Math.sin(a)];
-        polygon(
-          [V(p.R - 0.8, a), V(p.R + 0.8, a), V(p.R + 0.8, b), V(p.R - 0.8, b)],
-          i % 2 ? '#a7b8ae' : '#c5cfc0',
-          '#607a82'
-        );
-      }
-      box(point(s), [0.6, 0.5, 0.8]);
+    case 'banked':
+      drawBankedRoad(s);
       break;
-    }
-    case 'conical': {
-      const pivot = [0, 2 + p.L * Math.cos((p.angle * Math.PI) / 180), 0];
-      segment(pivot, point(s), '#506e78', 2);
-      sphere(pivot, 0.12);
-      ring([0, 2, 0], p.L * Math.sin((p.angle * Math.PI) / 180), 'xz', '#607a8270', 1);
-      sphere(point(s), 0.3);
-      drawConicalAngular(s, pivot);
+    case 'conical':
+      drawConicalRig(s);
       break;
-    }
     case 'vertical-circle':
-      ring([0, p.R + 0.3, 0], p.R, 'xy', '#526c77', 3);
-      sphere(point(s), 0.3);
+      drawLoopTrack(s);
       break;
     case 'rotor':
-      disc([0, 1, 0], p.R, s.theta);
-      segment([0, 0, 0], [0, 2, 0], '#526c77', 4);
-      // 切向力是本實驗的主角，不受「合力箭頭」選項控制。
-      {
-        const pos = [p.R * Math.cos(s.theta), 1, p.R * Math.sin(s.theta)];
-        arrow(
-          pos,
-          [pos[0] - p.F * Math.sin(s.theta) * forceScale, 1, pos[2] + p.F * Math.cos(s.theta) * forceScale],
-          colors.purple,
-          'F切向'
-        );
-      }
+      drawTorqueDisc(s);
       break;
     case 'lever': {
       box([(p.L2 - p.L1) / 2, 3, 0], [p.L1 + p.L2 + 0.4, 0.2, 0.4]);
