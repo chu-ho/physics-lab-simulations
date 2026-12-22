@@ -6,7 +6,7 @@
 
 ## 現有檔案比對（2026-10-20）
 
-本地122個共用模型與3個獨立拋體頁面；數量依目前註冊模型產生。逐題功能對照、完成證據與未完成差異保存在各項existingComparison，不以相近題名當成已完成。
+本地187個共用模型與3個獨立拋體頁面；數量依目前註冊模型產生。逐題功能對照、完成證據與未完成差異保存在各項existingComparison，不以相近題名當成已完成。
 
 原站 116 題：**78 題核心已做出、15 題部分涵蓋、3 題僅相關模型、20 題未找到對應**。使用者新增 10 個方向另外計算，其中 10 個已有核心實作；其餘仍待製作。
 
@@ -149,11 +149,11 @@ core 表示核心題型已有實作，partial 表示部分功能，related 只�
 | user-moon-earth | 使用者新增 | 月地運動 | implemented | 核心已做出 | [月地運動與月相](../../moon-earth.html) | 月球公轉與同步自轉標記；月相、相位角及地球視角月相盤；傾角、交點與時間可調，區分恆星月與會合月 | 理想等速圓軌道，未含天秤動/地影/月面地形 |
 | user-sun-earth-moon | 使用者新增 | 日地月模型與日蝕月蝕 | implemented | 核心已做出 | [日地月：日蝕、月蝕與軌道交點](../../sun-earth-moon.html) | 日全蝕/日環蝕/月全蝕/錯過交點與自訂情境；可調月軌傾角/交點/相位/月地距離與觀察時間窗；本影、半影、偽本影與月相分開呈現，全景/地月近景 | 近軸中心截面相交教學判定，非地表可見地點/實際蝕日期/混合蝕預報；球面半影線性明暗示意 |
 
-## 目前專案全部 125 個實驗的反向索引
+## 目前專案全部 190 個實驗的反向索引
 
 | 本地實驗入口 | 程式來源 | 對應追蹤項目與涵蓋程度 |
 |---|---|---|
-| [平面斜拋](../../index.html) | [index.html](../../index.html) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [平面斜拋](../../projectile.html) | [projectile.html](../../projectile.html) | 目前清單無直接對應題目；保留為專案既有實驗 |
 | [階梯斜拋與反彈](../../staircase-projectile.html) | [staircase-projectile.html](../../staircase-projectile.html) | 目前清單無直接對應題目；保留為專案既有實驗 |
 | [斜面上的斜拋](../../inclined-projectile.html) | [inclined-projectile.html](../../inclined-projectile.html) | site-005（核心已做出） |
 | [等加速度直線運動](../../mechanics.html?experiment=acceleration) | [mechanics-models.js](../../mechanics-models.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
@@ -188,6 +188,7 @@ core 表示核心題型已有實作，partial 表示部分功能，related 只�
 | [收臂旋轉與角動量](../../mechanics.html?experiment=angular-momentum) | [mechanics-models.js](../../mechanics-models.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
 | [有轉動慣量的滑輪](../../mechanics.html?experiment=massive-pulley) | [mechanics-models.js](../../mechanics-models.js) | user-mass（核心已做出） |
 | [高空彈跳](../../bungee.html) | [mechanics-models.js](../../mechanics-models.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [日地運動：地軸、晝夜與四季](../../sun-earth.html) | [models/sun-earth.js](../../models/sun-earth.js) | user-sun-earth（核心已做出） |
 | [月地運動與月相](../../moon-earth.html) | [models/moon-earth.js](../../models/moon-earth.js) | user-moon-earth（核心已做出） |
 | [小角度與大角度單擺比較](../../pendulum-angle-comparison.html) | [models/pendulum-angle-comparison.js](../../models/pendulum-angle-comparison.js) | user-pendulum-angle-comparison（核心已做出） |
 | [有質量彈簧的振動](../../massive-spring.html) | [models/extended-mechanics.js](../../models/extended-mechanics.js) | site-116（核心已做出）、user-mass（核心已做出） |
@@ -236,6 +237,11 @@ core 表示核心題型已有實作，partial 表示部分功能，related 只�
 | [鉛直絕熱汽缸：快慢壓縮比較](../../adiabatic-pistons.html) | [models/adiabatic-pistons.js](../../models/adiabatic-pistons.js) | site-050（部分涵蓋） |
 | [基礎波動：傳播反射與介質](../../basic-waves.html) | [models/basic-waves.js](../../models/basic-waves.js) | site-051（核心已做出） |
 | [駐波的產生與波的疊加](../../standing-waves.html) | [models/standing-waves.js](../../models/standing-waves.js) | site-052（核心已做出） |
+| [A繩入B繩：反射與透射](../../string-interface.html) | [models/string-interface.js](../../models/string-interface.js) | site-054（核心已做出） |
+| [橫波波函數：空間、時間與曲面](../../wave-function.html) | [models/wave-function.js](../../models/wave-function.js) | site-056（核心已做出） |
+| [雙點波源干涉](../../two-source-interference.html) | [models/two-source-interference.js](../../models/two-source-interference.js) | site-058（核心已做出） |
+| [橫波的力學能與能流](../../string-wave-energy.html) | [models/string-wave-energy.js](../../models/string-wave-energy.js) | site-057（核心已做出） |
+| [橫波變縱波：振動方向轉換](../../wave-polarization.html) | [models/wave-polarization.js](../../models/wave-polarization.js) | site-055（核心已做出） |
 | [管內縱波、反射與駐波](../../longitudinal-tube.html) | [models/longitudinal-tube.js](../../models/longitudinal-tube.js) | site-053（核心已做出） |
 | [共鳴氣柱：水位與音叉](../../resonance-column.html) | [models/resonance-column.js](../../models/resonance-column.js) | site-059（核心已做出） |
 | [波以耳實驗：玻璃罩抽氣鈴聲](../../vacuum-bell.html) | [models/vacuum-bell.js](../../models/vacuum-bell.js) | site-060（核心已做出） |
@@ -264,7 +270,6 @@ core 表示核心題型已有實作，partial 表示部分功能，related 只�
 | [光學儀器：多透鏡與成像](../../optical-instruments.html) | [models/optical-instruments.js](../../models/optical-instruments.js) | site-082（核心已做出） |
 | [虹與霓：水滴光路與觀察角](../../rainbow.html) | [models/rainbow.js](../../models/rainbow.js) | site-083（核心已做出） |
 | [希區考克變焦：主體不變、背景改變](../../dolly-zoom.html) | [models/dolly-zoom.js](../../models/dolly-zoom.js) | site-084（核心已做出） |
-| [日地運動：地軸、晝夜與四季](../../sun-earth.html) | [models/sun-earth.js](../../models/sun-earth.js) | user-sun-earth（核心已做出） |
 | [天球模型：恆星周日運動](../../celestial-sphere.html) | [models/celestial-sphere.js](../../models/celestial-sphere.js) | user-celestial-sphere（核心已做出） |
 | [方塊入水與浮力簡諧振盪](../../floating-block-shm.html) | [models/floating-block-shm.js](../../models/floating-block-shm.js) | user-floating-block-shm（核心已做出） |
 | [金箔驗電器：感應、接觸與接地](../../electroscope.html) | [models/electroscope.js](../../models/electroscope.js) | site-091（核心已做出） |
@@ -273,10 +278,70 @@ core 表示核心題型已有實作，partial 表示部分功能，related 只�
 | [干涉繞射：電場向量與孔徑疊加](../../diffraction-amplitudes.html) | [models/diffraction-amplitudes.js](../../models/diffraction-amplitudes.js) | site-087（核心已做出） |
 | [雙點電荷：電場、等位線與電位](../../two-charges.html) | [models/two-charges.js](../../models/two-charges.js) | site-092（核心已做出） |
 | [光柵：廣角級次與波前](../../optical-grating.html) | [models/optical-grating.js](../../models/optical-grating.js) | site-089（核心已做出） |
-| [A繩入B繩：反射與透射](../../string-interface.html) | [models/string-interface.js](../../models/string-interface.js) | site-054（核心已做出） |
-| [橫波變縱波：振動方向轉換](../../wave-polarization.html) | [models/wave-polarization.js](../../models/wave-polarization.js) | site-055（核心已做出） |
-| [橫波波函數：空間、時間與曲面](../../wave-function.html) | [models/wave-function.js](../../models/wave-function.js) | site-056（核心已做出） |
-| [橫波的力學能與能流](../../string-wave-energy.html) | [models/string-wave-energy.js](../../models/string-wave-energy.js) | site-057（核心已做出） |
-| [雙點波源干涉](../../two-source-interference.html) | [models/two-source-interference.js](../../models/two-source-interference.js) | site-058（核心已做出） |
+| [理想氣體的 P–V 路徑與第一定律](../../pv-path.html) | [models/pv-path.js](../../models/pv-path.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [磁鐵穿線圈：磁通與感應電壓](../../magnetic-induction.html) | [models/magnetic-induction.js](../../models/magnetic-induction.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [串並聯電路與 RC 充放電](../../circuit-rc.html) | [models/circuit-rc.js](../../models/circuit-rc.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [光電效應：光子能量與光電流](../../photoelectric.html) | [models/photoelectric.js](../../models/photoelectric.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [黑體輻射：溫度與光譜](../../blackbody-radiation.html) | [models/blackbody-radiation.js](../../models/blackbody-radiation.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [氫原子能階與光譜](../../hydrogen-spectrum.html) | [models/hydrogen-spectrum.js](../../models/hydrogen-spectrum.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [放射性衰變與半衰期](../../radioactive-decay.html) | [models/radioactive-decay.js](../../models/radioactive-decay.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [薄膜干涉：反射光譜與鍍膜](../../thin-film.html) | [models/thin-film.js](../../models/thin-film.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [邁克生干涉儀](../../michelson.html) | [models/michelson.js](../../models/michelson.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [牛頓環與楔形空氣膜干涉](../../newton-rings.html) | [models/newton-rings.js](../../models/newton-rings.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [電子雙縫與物質波](../../matter-wave.html) | [models/matter-wave.js](../../models/matter-wave.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [平行板電容：接電源與斷開](../../parallel-capacitor.html) | [models/parallel-capacitor.js](../../models/parallel-capacitor.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [球形高斯面：通量與包圍電荷](../../gauss-surface.html) | [models/gauss-surface.js](../../models/gauss-surface.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [量子方井：定態與疊加](../../quantum-well.html) | [models/quantum-well.js](../../models/quantum-well.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [氫原子軌域：1s、2s 與 2p](../../hydrogen-orbitals.html) | [models/hydrogen-orbitals.js](../../models/hydrogen-orbitals.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [矽 PN 接面：偏壓與耗盡區](../../pn-junction.html) | [models/pn-junction.js](../../models/pn-junction.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [串聯 RLC 共振與相位](../../rlc-resonance.html) | [models/rlc-resonance.js](../../models/rlc-resonance.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [渦電流：磁鐵穿過導體管](../../eddy-current.html) | [models/eddy-current.js](../../models/eddy-current.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [卡諾熱機：可逆循環與效率](../../carnot-engine.html) | [models/carnot-engine.js](../../models/carnot-engine.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [通電導線的磁場與磁針](../../wire-magnetic-field.html) | [models/wire-magnetic-field.js](../../models/wire-magnetic-field.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [帶電粒子在均勻磁場中](../../charged-particle.html) | [models/charged-particle.js](../../models/charged-particle.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [發電機與理想變壓器](../../generator-transformer.html) | [models/generator-transformer.js](../../models/generator-transformer.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [拉塞福散射：集中電荷與擴散電荷](../../rutherford-scattering.html) | [models/rutherford-scattering.js](../../models/rutherford-scattering.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [核結合能：融合與分裂](../../nuclear-binding.html) | [models/nuclear-binding.js](../../models/nuclear-binding.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [偏振片：馬呂斯定律與交叉偏振](../../optical-polarizers.html) | [models/optical-polarizers.js](../../models/optical-polarizers.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [靜水壓與浮力平衡](../../hydrostatic-buoyancy.html) | [models/hydrostatic-buoyancy.js](../../models/hydrostatic-buoyancy.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [功率：等功不同時](../../power-hoist.html) | [models/power-hoist.js](../../models/power-hoist.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [萬有引力與重力加速度](../../gravitation-g.html) | [models/gravitation-g.js](../../models/gravitation-g.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [測量與不確定度：反覆測單擺週期](../../measurement-uncertainty.html) | [models/measurement-uncertainty.js](../../models/measurement-uncertainty.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [因次分析：由單位猜單擺週期](../../dimensional-analysis.html) | [models/dimensional-analysis.js](../../models/dimensional-analysis.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [電動勢、歐姆定律與電功率](../../emf-power.html) | [models/emf-power.js](../../models/emf-power.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [載流導線受磁力（電流天平）](../../current-balance.html) | [models/current-balance.js](../../models/current-balance.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [電場中的帶電粒子：陰極射線與荷質比](../../cathode-ray.html) | [models/cathode-ray.js](../../models/cathode-ray.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [密立坎油滴實驗：電荷量子化](../../millikan-oil-drop.html) | [models/millikan-oil-drop.js](../../models/millikan-oil-drop.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [X 射線產生與布拉格繞射](../../xray-bragg.html) | [models/xray-bragg.js](../../models/xray-bragg.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [電磁波的傳播：E、B 與傳播方向](../../em-wave.html) | [models/em-wave.js](../../models/em-wave.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [稜鏡色散與最小偏向角](../../prism-dispersion.html) | [models/prism-dispersion.js](../../models/prism-dispersion.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [全反射與光纖](../../optical-fiber.html) | [models/optical-fiber.js](../../models/optical-fiber.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [雙折射與波片：偏振態轉換](../../waveplate.html) | [models/waveplate.js](../../models/waveplate.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [多電荷電位地形：電場、等位線與試探電荷](../../charge-landscape.html) | [models/charge-landscape.js](../../models/charge-landscape.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [等電位線描繪：導電紙與檢流計](../../equipotential-mapping.html) | [models/equipotential-mapping.js](../../models/equipotential-mapping.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [均勻電場作功：路徑無關與電位差](../../uniform-field-work.html) | [models/uniform-field-work.js](../../models/uniform-field-work.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [導體的靜電平衡：兩導體球與導線](../../conductor-spheres.html) | [models/conductor-spheres.js](../../models/conductor-spheres.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [電偶極在均勻電場：力矩與位能](../../dipole-torque.html) | [models/dipole-torque.js](../../models/dipole-torque.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [磁鐵的磁力線：棒狀與圓餅磁鐵](../../magnet-field-lines.html) | [models/magnet-field-lines.js](../../models/magnet-field-lines.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [牛頓第一定律：伽利略雙斜面理想實驗](../../inertia-first-law.html) | [models/inertia-first-law.js](../../models/inertia-first-law.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [牛頓第二定律：滑車的力與加速度](../../force-acceleration.html) | [models/force-acceleration.js](../../models/force-acceleration.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [向心力實驗：甩橡皮塞](../../centripetal-stopper.html) | [models/centripetal-stopper.js](../../models/centripetal-stopper.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [衝量與 F–t 圖：力感測器量碰撞](../../impulse-ft.html) | [models/impulse-ft.js](../../models/impulse-ft.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [波以耳定律與查理定律：針筒與壓力計](../../gas-laws.html) | [models/gas-laws.js](../../models/gas-laws.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [物質的尺度：10 的次方縮放](../../powers-of-ten.html) | [models/powers-of-ten.js](../../models/powers-of-ten.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [四種基本交互作用：強度與作用距離](../../fundamental-forces.html) | [models/fundamental-forces.js](../../models/fundamental-forces.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [能量的形式與轉換：落錘發電點亮燈泡](../../energy-forms.html) | [models/energy-forms.js](../../models/energy-forms.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [游標尺與螺旋測微器讀數](../../vernier-micrometer.html) | [models/vernier-micrometer.js](../../models/vernier-micrometer.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [打點計時器紙帶：等加速度運動](../../ticker-tape.html) | [models/ticker-tape.js](../../models/ticker-tape.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [力的合成：力桌與平衡力](../../force-table.html) | [models/force-table.js](../../models/force-table.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [惠司同電橋：四臂電橋與滑線電橋](../../wheatstone-bridge.html) | [models/wheatstone-bridge.js](../../models/wheatstone-bridge.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [克希荷夫定律：雙迴路電路](../../kirchhoff-loops.html) | [models/kirchhoff-loops.js](../../models/kirchhoff-loops.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [電流熱效應：焦耳定律量熱實驗](../../joule-heating.html) | [models/joule-heating.js](../../models/joule-heating.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [電表改裝：安培計與伏特計](../../meter-conversion.html) | [models/meter-conversion.js](../../models/meter-conversion.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [電池內電阻測量：V–I 圖](../../internal-resistance.html) | [models/internal-resistance.js](../../models/internal-resistance.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [水波槽：反射、折射、繞射與惠更斯原理](../../ripple-tank.html) | [models/ripple-tank.js](../../models/ripple-tank.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [拍頻：兩支音叉的疊加](../../beats.html) | [models/beats.js](../../models/beats.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [Melde 弦振動：張力與駐波](../../melde-string.html) | [models/melde-string.js](../../models/melde-string.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [兩音叉共鳴：能量經空氣交換](../../tuning-fork-resonance.html) | [models/tuning-fork-resonance.js](../../models/tuning-fork-resonance.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
 
 機器可讀的需求、證據與下一步見 [implementation-plan.json](implementation-plan.json)。原站說明及截圖見 [index.html](index.html)。先更新 JSON 的 existingComparison 欄位，再執行 node tools/build-replication-tracker.cjs 產生本表。

@@ -4,8 +4,8 @@
   "description": "3D 物理互動實驗室：無外部依賴的瀏覽器物理模擬與驗證",
   "scripts": {
     "test": "node tests/verify-all.cjs",
-    "check": "node tools/build-catalog.cjs --check && node tools/check-context.cjs",
-    "build": "node tools/build-catalog.cjs",
+    "check": "node tools/build-catalog.cjs --check && node tools/check-context.cjs && node tools/check-replication.cjs",
+    "build": "node tools/build-catalog.cjs && node tools/build-replication-tracker.cjs",
     "format": "npx --yes prettier@3.3.3 --write \"assets/**/*.{js,css}\" \"models/**/*.js\" mechanics-models.js",
     "format:check": "npx --yes prettier@3.3.3 --check \"assets/**/*.{js,css}\" \"models/**/*.js\" mechanics-models.js",
     "preview": "node tools/render-previews.cjs"
