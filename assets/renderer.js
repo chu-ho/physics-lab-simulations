@@ -94,6 +94,17 @@ function polygon(points, fill, stroke) {
   if (clipped.length < 3) return;
   const pts = clipped.map(project);
   if (pts.some(a => !a)) return;
+  // 描邊和填色同色只是為了蓋住相鄰面的縫：改成把頂點往外推半個像素，只填一次，比再描一次邊快。
+  if (stroke && stroke === fill) {
+    const cx = pts.reduce((s, a) => s + a.x, 0) / pts.length,
+      cy = pts.reduce((s, a) => s + a.y, 0) / pts.length;
+    for (const a of pts) {
+      const r = Math.hypot(a.x - cx, a.y - cy) || 1;
+      a.x += ((a.x - cx) / r) * 0.5;
+      a.y += ((a.y - cy) / r) * 0.5;
+    }
+    stroke = null;
+  }
   primitives.push({
     depth: pts.reduce((s, a) => s + a.d, 0) / pts.length,
     paint: () => {

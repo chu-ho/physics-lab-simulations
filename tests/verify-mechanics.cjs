@@ -75,7 +75,7 @@ const html=fs.readFileSync('mechanics.html','utf8'),{sandbox,ids,downloads}=domH
 for(const match of html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)){const name=match[1];vm.runInContext(fs.readFileSync(name,'utf8'),sandbox,{filename:name})}
 Object.assign(sandbox,{__from:from,__to:to});
 vm.runInContext(`if(__from)selectExperiment(Mechanics.defs[__from-1].id,false);
-for(const d of Mechanics.defs.slice(__from,__to)){selectExperiment(d.id,false);if(following)fitCamera();try{render()}catch(e){throw Error(d.id+": "+e.stack)}const bounds=sceneBounds();for(const s of plotSamples){const q=project(point(s));if(!q||q.x<bounds.left||q.x>bounds.right||q.y<bounds.top||q.y>bounds.bottom)throw Error('default fit clips '+d.id)}
+for(const d of Mechanics.defs.slice(__from,__to)){selectExperiment(d.id,false);if(following)fitCamera();try{render()}catch(e){throw Error(d.id+": "+e.stack)}const bounds=sceneBounds();const hiddenStill=simulation.hidePrimary&&new Set(plotSamples.map(s=>point(s).map(v=>v.toFixed(9)).join())).size===1;if(hiddenStill&&fittedToContent&&!allInView())throw Error('drawn content clipped '+d.id);for(const s of hiddenStill?[]:plotSamples){const q=project(point(s));if(!q||q.x<bounds.left||q.x>bounds.right||q.y<bounds.top||q.y>bounds.bottom)throw Error('default fit clips '+d.id)}
  if(simulation.plotAxis&&!plotSamples.every(s=>Number.isFinite(s[simulation.plotAxis.key])))throw Error('plotAxis.key must name a finite sample field: '+d.id);
  if(!$('plotPanel').hidden)throw Error('plot should start collapsed');
  $('play').onclick();if(!running)throw Error('play');advance(Math.min(.2,simulation.duration));$('play').onclick();
@@ -118,7 +118,7 @@ mobile.sandbox.location.hash='#experiment=half-lens';
 for(const m of html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g))vm.runInContext(fs.readFileSync(m[1],'utf8'),mobile.sandbox);
 assert.equal(vm.runInContext('def.id',mobile.sandbox),'half-lens');
 Object.assign(mobile.sandbox,{__from:from,__to:to});
-vm.runInContext(`if(__from)selectExperiment(Mechanics.defs[__from-1].id,false);for(const d of Mechanics.defs.slice(__from,__to)){selectExperiment(d.id,false);if(following)fitCamera();render();const bounds=sceneBounds();for(const s of plotSamples){const q=project(point(s));if(!q||q.x<bounds.left||q.x>bounds.right||q.y<bounds.top||q.y>bounds.bottom)throw Error('mobile fit clips '+d.id)}}`,mobile.sandbox);
+vm.runInContext(`if(__from)selectExperiment(Mechanics.defs[__from-1].id,false);for(const d of Mechanics.defs.slice(__from,__to)){selectExperiment(d.id,false);if(following)fitCamera();render();const bounds=sceneBounds();const hiddenStill=simulation.hidePrimary&&new Set(plotSamples.map(s=>point(s).map(v=>v.toFixed(9)).join())).size===1;if(hiddenStill&&fittedToContent&&!allInView())throw Error('drawn content clipped '+d.id);for(const s of hiddenStill?[]:plotSamples){const q=project(point(s));if(!q||q.x<bounds.left||q.x>bounds.right||q.y<bounds.top||q.y>bounds.bottom)throw Error('mobile fit clips '+d.id)}}`,mobile.sandbox);
 if(!main){console.log(`PASS: scene and control flows for experiments ${from+1}-${to} of ${defs.length} (part ${part+1}/${parts}).`);return}
 // 分享網址：hash 參數套用並夾在範圍內、只寫出非預設值；參數還原、← 後退一步。
 const shared=domHarness(html);shared.sandbox.location.hash='#experiment=incline&angle=40&mu=0.3&mus=9&bogus=1';

@@ -8,6 +8,11 @@ function drawTwoSourceInterference(s) {
     const q = sim.field(x, z, t);
     return b + gain * (params.sourceView === 1 ? q.u1 : params.sourceView === 2 ? q.u2 : q.u);
   };
+  // 相鄰格共用頂點，每個頂點只算一次。
+  const at = n => -7 + (14 * n) / N,
+    corner = Array.from({ length: N + 1 }, (_, j) =>
+      Array.from({ length: N + 1 }, (_, i) => [at(i), height(at(i), at(j)), at(j)])
+    );
   for (let j = 0; j < N; j++)
     for (let i = 0; i < N; i++) {
       const x = -7 + (14 * i) / N,
@@ -21,12 +26,7 @@ function drawTwoSourceInterference(s) {
         mix = Math.abs(k) ** 0.7,
         rgb = ink.map((c, n) => Math.round([214, 224, 218][n] + (c - [214, 224, 218][n]) * mix));
       polygon(
-        [
-          [x, height(x, z), z],
-          [x + dx, height(x + dx, z), z],
-          [x + dx, height(x + dx, z + dx), z + dx],
-          [x, height(x, z + dx), z + dx]
-        ],
+        [corner[j][i], corner[j][i + 1], corner[j + 1][i + 1], corner[j + 1][i]],
         'rgb(' + rgb.join(',') + ')',
         'rgb(' + rgb.join(',') + ')'
       );
@@ -48,8 +48,8 @@ function drawTwoSourceInterference(s) {
         const r = (sim.omega * t - phase + 2 * Math.PI * m) / sim.k;
         if (r <= 0 || r > 10) continue;
         let prev = null;
-        for (let j = 0; j <= 96; j++) {
-          const ang = (j * 2 * Math.PI) / 96,
+        for (let j = 0; j <= 64; j++) {
+          const ang = (j * 2 * Math.PI) / 64,
             x = src[0] + r * Math.cos(ang),
             z = r * Math.sin(ang),
             p = [x, b + 0.06, z];

@@ -553,7 +553,8 @@ function selectExperiment(id, updateURL = true, overrides = {}) {
   setup(true);
   if (def.kind === 'bicycle') {
     following = true;
-    camera.zoom = Math.max(2.5, camera.zoom);
+    // 跟隨時不必看到整段路程：畫面約留四個車身長。
+    camera.zoom = Math.max(2.5, Math.min(6, scale / 4));
     $('follow').setAttribute('aria-pressed', 'true');
   }
   if (def.kind === 'bike-turn') {
@@ -820,7 +821,10 @@ function drawnContent() {
     t = savedTime;
     primitives = savedPrimitives;
   }
-  for (const s of plotSamples) keep(point(s));
+  // 隱藏且始終不動的主體點（示意圖的預設原點）看不到，不必為它留空間。
+  const track = plotSamples.map(point),
+    still = track.every(q => q.every((v, i) => Math.abs(v - track[0][i]) < 1e-9));
+  if (!(simulation.hidePrimary && still)) track.forEach(keep);
   return { points: [...new Set(points)], spill, drawn };
 }
 // 運動物體幾乎全在 x–y 平面（z 方向沒有位移）時，「正視」沿 x 軸看只剩一條線：停用並說明。
