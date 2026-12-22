@@ -148,9 +148,12 @@ function point(s) {
 }
 // 取景範圍：上緣在視角按鈕列下方、下緣在讀數與播放列上方。依實際元素位置量測（resize 時更新），
 // 矮視窗或讀數只有一列時，3D 場景可以用到兩者之間的全部空間；量不到時用固定估計值。
-let sceneInsets = null;
+let sceneInsets = null,
+  // 蓋在畫布上的按鈕、狀態、方向指示與讀數，標籤會避開。
+  sceneObstacles = [];
 function measureSceneInsets(r) {
   sceneInsets = null;
+  sceneObstacles = [];
   if (typeof document === 'undefined' || !document.querySelector) return;
   const cameraBar = document.querySelector('.camera-buttons'),
     bottomBar = document.querySelector('.viewport .bottom');
@@ -158,6 +161,18 @@ function measureSceneInsets(r) {
   const c = cameraBar.getBoundingClientRect(),
     b = bottomBar.getBoundingClientRect();
   if (c.height && b.height) sceneInsets = { top: c.bottom - r.top + 10, bottom: b.top - r.top - 10 };
+  if (!document.querySelectorAll) return;
+  const [gx, gy] = axisGizmoCenter();
+  sceneObstacles.push({ l: gx - 28, r: gx + 28, t: gy - 28, b: gy + 28 });
+  for (const element of document.querySelectorAll('.camera-buttons button, .scene-top > *, .viewport .bottom')) {
+    const q = element.getBoundingClientRect();
+    if (q.width)
+      sceneObstacles.push({ l: q.left - r.left, r: q.right - r.left, t: q.top - r.top, b: q.bottom - r.top });
+  }
+}
+// 右上角方向指示的圓心；手機避開上方鏡頭列與狀態。
+function axisGizmoCenter() {
+  return [W - 42, Math.min(H - 210, W <= 580 ? 120 : 95)];
 }
 function sceneBounds() {
   const left = Math.min(30, W * 0.05),

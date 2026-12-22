@@ -97,9 +97,9 @@ function drawSphereLens(s) {
   ctx.lineWidth = 3;
   const message = p.mode ? '內看外 · 深色為未連接球外的全反射方向' : '外看內 · 球面折射外觀 · n=' + p.n.toFixed(2),
     textY = sceneBounds().top + 18;
-  ctx.strokeText(message, 20, textY);
+  ctx.strokeText(message, W <= 580 ? 64 : 20, textY);
   ctx.fillStyle = '#496c76';
-  ctx.fillText(message, 20, textY);
+  ctx.fillText(message, W <= 580 ? 64 : 20, textY);
   if (p.math) {
     ctx.fillStyle = '#edf3e9e6';
     ctx.fillRect(15, 175, 240, 80);

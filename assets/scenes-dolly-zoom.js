@@ -106,7 +106,12 @@ function drawDollyFrame(q, s) {
   ctx.font = '12px system-ui';
   ctx.textAlign = 'left';
   ctx.fillStyle = '#577780';
-  ctx.fillText(['只移動：主環大小會變', '移動＋變焦：主環像高固定', '只變焦：深度透視比例不變'][p.mode], left, top - 8);
+  const title = ['只移動：主環大小會變', '移動＋變焦：主環像高固定', '只變焦：深度透視比例不變'][p.mode],
+    titleX = W <= 580 ? 64 : left + 8;
+  ctx.strokeStyle = '#e5f1efe0';
+  ctx.lineWidth = 3;
+  ctx.strokeText(title, titleX, top + 18);
+  ctx.fillText(title, titleX, top + 18);
   ctx.fillText(
     'd=' +
       s.distance.toFixed(2) +
