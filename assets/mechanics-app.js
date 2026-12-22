@@ -975,11 +975,7 @@ function drawPlot() {
   g.textAlign = 'left';
   g.fillText(axis ? format(x0) : '0', left, bottom + 13);
   g.textAlign = 'right';
-  g.fillText(
-    axis ? format(x1) + ' ' + axis.unit : format(simulation.duration) + ' s',
-    right,
-    bottom + 13
-  );
+  g.fillText(axis ? format(x1) + ' ' + axis.unit : format(simulation.duration) + ' s', right, bottom + 13);
   g.strokeStyle = '#8ee0c0';
   g.lineWidth = 1.5;
   g.beginPath();

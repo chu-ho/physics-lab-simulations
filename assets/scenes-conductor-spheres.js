@@ -31,7 +31,8 @@ function drawConductorSpheres(s) {
   if (connected || p.mode === 2) {
     const top = Math.max(S1.R, S2.R) * k + 0.8;
     const wire = [at3(S1.c, S1.R * 0.95), [k * S1.c, top, 0], [k * S2.c, top, 0], at3(S2.c, S2.R * 0.95)];
-    for (let i = 1; i < wire.length; i++) segment(wire[i - 1], wire[i], connected ? '#5b4a35' : '#c2b8a8', connected ? 2 : 1.2, !connected);
+    for (let i = 1; i < wire.length; i++)
+      segment(wire[i - 1], wire[i], connected ? '#5b4a35' : '#c2b8a8', connected ? 2 : 1.2, !connected);
     label([0, top + 0.35, 0], connected ? '細導線（已接上）' : '導線（尚未接上）', '#5b4a35', 11);
     if (p.mode === 2 && Math.abs(s.current) > 1e-3) {
       const dir = s.current > 0 ? 1 : -1;
@@ -48,12 +49,22 @@ function drawConductorSpheres(s) {
           sg = Mechanics.ConductorSpheres.sigma(sim.sys, now.charges, j, th),
           base = at3(S.c + S.R * Math.cos(th), S.R * Math.sin(th), 0.02),
           len = sg * scaleNow;
-        segment(base, [base[0] + Math.abs(len) * Math.cos(th), base[1] + Math.abs(len) * Math.sin(th), 0.02], sg > 0 ? '#c94a4a' : '#3f73b8', 2.2);
+        segment(
+          base,
+          [base[0] + Math.abs(len) * Math.cos(th), base[1] + Math.abs(len) * Math.sin(th), 0.02],
+          sg > 0 ? '#c94a4a' : '#3f73b8',
+          2.2
+        );
       }
     });
   }
   // 標籤
-  label(at3(S1.c, -S1.R - 0.012), '球 1：Q = ' + s.Q1.toFixed(2) + ' nC · V = ' + s.V1.toFixed(0) + ' V', '#4a3a3a', 11);
+  label(
+    at3(S1.c, -S1.R - 0.012),
+    '球 1：Q = ' + s.Q1.toFixed(2) + ' nC · V = ' + s.V1.toFixed(0) + ' V',
+    '#4a3a3a',
+    11
+  );
   label(at3(S2.c, -S2.R - 0.03), '球 2：Q = ' + s.Q2.toFixed(2) + ' nC · V = ' + s.V2.toFixed(0) + ' V', '#3a3f4a', 11);
   label(at3(S1.c, 0), 'E = 0', '#5b6a70', 11);
   if (S2.R * k > 0.35) label(at3(S2.c, 0), 'E = 0', '#5b6a70', 10);
@@ -61,7 +72,15 @@ function drawConductorSpheres(s) {
   if (p.mode !== 2) {
     const probe = at3(s.probeX / 100, 0, 0.3);
     sphere(probe, 0.09, '#d0782f');
-    label([probe[0], -k * Math.max(S1.R, S2.R) - 0.9, probe[2]], '探針 V = ' + s.probeV.toFixed(0) + ' V' + (s.inside ? '（導體內，E = 0）' : ' · E = ' + s.probeE.toFixed(1) + ' kV/m'), '#9a5a1f', 11);
+    label(
+      [probe[0], -k * Math.max(S1.R, S2.R) - 0.9, probe[2]],
+      '探針 V = ' +
+        s.probeV.toFixed(0) +
+        ' V' +
+        (s.inside ? '（導體內，E = 0）' : ' · E = ' + s.probeE.toFixed(1) + ' kV/m'),
+      '#9a5a1f',
+      11
+    );
   }
   const ratio = sim.sigmaProfile.map(list => list.reduce((a, b) => a + b, 0) / list.length);
   label(

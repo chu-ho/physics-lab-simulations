@@ -37,7 +37,14 @@
       to = p.mode === 0 ? p.logEnd : p.logR,
       span = Math.abs(to - from),
       dir = Math.sign(to - from);
-    return { from, to, span, dir, duration: span > 0 ? span / p.rate : 10, logAt: t => from + dir * Math.min(span, p.rate * t) };
+    return {
+      from,
+      to,
+      span,
+      dir,
+      duration: span > 0 ? span / p.rate : 10,
+      logAt: t => from + dir * Math.min(span, p.rate * t)
+    };
   }
   function at(r) {
     const out = { r };
@@ -76,7 +83,10 @@
         for (const c of CROSSINGS) {
           const L = Math.log10(c.r);
           if ((L - sch.from) * sch.dir > 0 && (sch.to - L) * sch.dir > 0)
-            events.push({ t: Math.abs(L - sch.from) / p.rate, label: `${c.label}：r ≈ ${(c.r * 1e15).toPrecision(3)} fm` });
+            events.push({
+              t: Math.abs(L - sch.from) / p.rate,
+              label: `${c.label}：r ≈ ${(c.r * 1e15).toPrecision(3)} fm`
+            });
         }
       events.sort((a, b) => a.t - b.t);
       return trajectory(
@@ -127,5 +137,14 @@
     metric('logStrongOverEM', '強作用／電磁力 log₁₀', ''),
     metric('rFemto', '距離 r', 'fm')
   ];
-  M.FundamentalForces = { FORCES, CROSSINGS, R_STRONG, R_WEAK, logForce, crossing, at, constants: { G, mp, kC, e, hbarC } };
+  M.FundamentalForces = {
+    FORCES,
+    CROSSINGS,
+    R_STRONG,
+    R_WEAK,
+    logForce,
+    crossing,
+    at,
+    constants: { G, mp, kC, e, hbarC }
+  };
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

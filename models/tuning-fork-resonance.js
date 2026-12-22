@@ -71,7 +71,11 @@
       deriv(c, b, db);
       const out = [0, 0, 0, 0];
       for (let j = 0; j < 4; j++)
-        out[j] = (2 * u3 - 3 * u2 + 1) * a[j] + (u3 - 2 * u2 + u) * h * da[j] + (-2 * u3 + 3 * u2) * b[j] + (u3 - u2) * h * db[j];
+        out[j] =
+          (2 * u3 - 3 * u2 + 1) * a[j] +
+          (u3 - 2 * u2 + u) * h * da[j] +
+          (-2 * u3 + 3 * u2) * b[j] +
+          (u3 - u2) * h * db[j];
       return out;
     };
     return { n, h, S, state };
@@ -93,11 +97,7 @@
       P('kappa', '耦合強度 κ = K/ω₀²', 0.2, 3, 0.1, 1.5, '×10⁻³'),
       P('gamma', '阻尼係數 γ', 0, 1, 0.05, 0.1, '1/s')
     ],
-    [
-      metric('EA', '音叉 A 能量', '%'),
-      metric('EB', '音叉 B 能量', '%'),
-      metric('total', '總能（含耦合能）', '%')
-    ],
+    [metric('EA', '音叉 A 能量', '%'), metric('EB', '音叉 B 能量', '%'), metric('total', '總能（含耦合能）', '%')],
     'x₁″ = −ω₁²x₁ − 2γx₁′ − K(x₁−x₂)，x₂″ = −ω₂²x₂ − 2γx₂′ − K(x₂−x₁) · 簡正頻率 Ω± · 能量往返週期 T = 2π/(Ω₊−Ω₋) ≈ 2πω₀/K（同頻）· 失諧時 B 最多分到約 (K/ω)²/[(K/ω)² + (Δω)²] 的能量',
     '每支音叉只取基頻振動模式，視為單位質量的諧振子；臂端位移以 mm 計，A 在 t = 0 被敲擊成振幅 1 mm、B 靜止。兩共鳴箱之間經空氣的作用簡化成彈簧式弱耦合 K = κω₀²（示意值，不計聲波傳播延遲與向外輻射），γ 代表兩支音叉相同的阻尼。B 加夾子後頻率按 ω₂ = ω₀√(m/(m+m夾)) 降低（臂端等效質量 40 g，示意）。以步長 T₀/256 的 RK4（每 T₀/32 儲存一次） 積分並以三次 Hermite 內插；能量以 A 初始能量為 100%，耦合能 ½K(x₁−x₂)² 也算入總能。實際時間播放，幾百赫茲的振動在畫面上像模糊抖動，看能量長條與振幅包絡即可。',
     [
@@ -144,7 +144,9 @@
         }
         if (isMax && e - Math.max(lo1, i + w < blocks.length ? lo2 : 0) > 0.05 * e) peaks.push(blocks[i]);
       }
-      const events = peaks.slice(0, 8).map((b, i) => ({ t: b.t, label: `第 ${i + 1} 次 B 能量最大：${((100 * b.e) / E0).toFixed(1)}%` }));
+      const events = peaks
+        .slice(0, 8)
+        .map((b, i) => ({ t: b.t, label: `第 ${i + 1} 次 B 能量最大：${((100 * b.e) / E0).toFixed(1)}%` }));
       return trajectory(
         DURATION,
         t => {

@@ -16,7 +16,13 @@ function drawFundamentalForces(s) {
   label([d / 2, py + 0.42, 0], 'p⁺', '#8a3f22', 12);
   segment([-d / 2 + 0.3, py - 0.45, 0], [d / 2 - 0.3, py - 0.45, 0], '#46616a', 1.5);
   const r = 10 ** L;
-  label([0, py - 0.85, 0], 'r = ' + (r < 1e-12 ? (r * 1e15).toPrecision(3) + ' fm' : r < 1e-3 ? r.toExponential(2) + ' m' : r.toPrecision(3) + ' m'), '#19333f', 12);
+  label(
+    [0, py - 0.85, 0],
+    'r = ' +
+      (r < 1e-12 ? (r * 1e15).toPrecision(3) + ' fm' : r < 1e-3 ? r.toExponential(2) + ' m' : r.toPrecision(3) + ' m'),
+    '#19333f',
+    12
+  );
   // 力條：長度 ∝ log10(F/N) + 70
   const x0 = -3.2,
     full = 8,
@@ -52,7 +58,8 @@ function drawFundamentalForces(s) {
   };
   mark(Math.log10(Mechanics.FundamentalForces.R_WEAK), '弱 r₀', forces[2].color, true);
   mark(Math.log10(Mechanics.FundamentalForces.R_STRONG), '強 r₀', forces[0].color, true);
-  for (const c of simulation.crossings) segment([rx(Math.log10(c.r)), ry - 0.15, 0], [rx(Math.log10(c.r)), ry + 0.15, 0], '#a15b36', 3);
+  for (const c of simulation.crossings)
+    segment([rx(Math.log10(c.r)), ry - 0.15, 0], [rx(Math.log10(c.r)), ry + 0.15, 0], '#a15b36', 3);
   sphere([rx(L), ry, 0], 0.1, '#a8291f');
   label([rx(L), ry - 0.9, 0], '目前 r', '#a8291f', 10);
 }

@@ -18,7 +18,7 @@ function drawMeldeString(s) {
   primitives = [];
   // 振動器
   box([xa - 0.35, 1.8, 0], [0.5, 0.6, 0.6], '#5f7f8c');
-  const blade = (m.DRIVE * Math.cos(ph)) * disp;
+  const blade = m.DRIVE * Math.cos(ph) * disp;
   segment([xa - 0.1, base + blade, 0], [xa, base + blade, 0], '#36474d', 4);
   label([xa - 0.35, 2.35, 0], '振動器 ' + params.f + ' Hz', '#2f4f5a', 11);
   // 滑輪與砝碼
@@ -59,11 +59,23 @@ function drawMeldeString(s) {
     for (const x of nodes) sphere([X(x), base, 0], 0.045, '#2f6fb0');
     sphere([X(L), base, 0], 0.045, '#2f6fb0');
     const loops = Math.round(q.nIndex);
-    label([(xa + xb) / 2, 3.45, 0], '共振：' + loops + ' 個腹，波節間距 λ/2 = ' + ((q.lambda / 2) * 100).toFixed(1) + ' cm', '#1f5a8a', 13);
+    label(
+      [(xa + xb) / 2, 3.45, 0],
+      '共振：' + loops + ' 個腹，波節間距 λ/2 = ' + ((q.lambda / 2) * 100).toFixed(1) + ' cm',
+      '#1f5a8a',
+      13
+    );
   } else label([(xa + xb) / 2, 3.45, 0], '未共振：弦的振幅只有幾 mm', '#5a6a70', 12);
   label(
     [(xa + xb) / 2 - 0.6, 0.05, 0.9],
-    'v = √(T/μ) = ' + q.v.toFixed(2) + ' m/s，2fL/v = ' + q.nIndex.toFixed(3) + '，最大振幅 ' + q.ampMax.toFixed(1) + ' mm' + (q.ampMax * disp > cap ? '（畫面截斷）' : ''),
+    'v = √(T/μ) = ' +
+      q.v.toFixed(2) +
+      ' m/s，2fL/v = ' +
+      q.nIndex.toFixed(3) +
+      '，最大振幅 ' +
+      q.ampMax.toFixed(1) +
+      ' mm' +
+      (q.ampMax * disp > cap ? '（畫面截斷）' : ''),
     '#3f5f6b',
     11
   );

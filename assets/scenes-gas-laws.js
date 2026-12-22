@@ -33,7 +33,13 @@ function drawGasLaws(s) {
       '#33454b',
       major ? 2 : 1
     );
-    if (major) label([gauge[0] + 0.6 * gR * Math.cos(a), gauge[1] + 0.6 * gR * Math.sin(a) - 0.08, 0.01], String(P), '#33454b', 10);
+    if (major)
+      label(
+        [gauge[0] + 0.6 * gR * Math.cos(a), gauge[1] + 0.6 * gR * Math.sin(a) - 0.08, 0.01],
+        String(P),
+        '#33454b',
+        10
+      );
   }
   // 1 atm 參考記號
   const aAtm = angleOf(101.325);
@@ -195,7 +201,12 @@ function drawGasLaws(s) {
   label([sx - 1.2, plungerY, 0], 'V = ' + s.volume.toFixed(1) + ' mL', '#1f3d4a', 12);
   if (p.mode === 0) {
     const pushing = t < sim.duration / 2;
-    arrow([sx + 0.75, handleY + 0.2, 0], [sx + 0.75, handleY + (pushing ? -0.5 : 0.9), 0], '#5a6f8f', pushing ? '推' : '拉');
+    arrow(
+      [sx + 0.75, handleY + 0.2, 0],
+      [sx + 0.75, handleY + (pushing ? -0.5 : 0.9), 0],
+      '#5a6f8f',
+      pushing ? '推' : '拉'
+    );
   } else if (p.mode === 1) {
     box([sx, zeroY + perMl * 60 + 0.35, 0], [1.2, 0.18, 0.2], '#6f6255');
     label([sx, zeroY + perMl * 60 + 0.62, 0.3], '夾子固定活塞', '#5a4038', 10);

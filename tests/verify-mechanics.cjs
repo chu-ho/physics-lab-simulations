@@ -4,8 +4,13 @@ const {defs,defaults}=require('../mechanics-models.js');
 const byId=id=>defs.find(d=>d.id===id),build=(id,override={})=>{const d=byId(id),p={...defaults(d),...override};return {p,sim:d.build(p)}};
 const near=(a,b,tol=1e-6,message='')=>assert.ok(Math.abs(a-b)<=tol,`${message}: ${a} vs ${b}`);
 let configurations=0;let seed=12345;const random=()=>((seed=(1664525*seed+1013904223)>>>0)/2**32);
+// 直接執行是完整檢查。verify-all 以 VERIFY_PART=k/n 把逐實驗的畫面流程切成 n 個連續段同時跑：
+// 第 0 段另跑全部模型物理檢查與單項測試；其餘段先切到前一個實驗，保留段界的切換覆蓋。
+const [part,parts]=(process.env.VERIFY_PART||'0/1').split('/').map(Number);
+assert.ok(Number.isInteger(part)&&Number.isInteger(parts)&&part>=0&&part<parts,'VERIFY_PART must be k/n');
+const main=part===0,from=Math.floor(part*defs.length/parts),to=Math.floor((part+1)*defs.length/parts);
 // Every slider endpoint, simultaneous extrema, and reproducible mixed settings.
-for(const d of defs){
+if(main)for(const d of defs){
  assert.ok(d.metrics.length>=1&&d.metrics.length<=3,d.id+' needs 1-3 metrics: mechanics.html has only m0-m2 readout slots');
  for(const p of d.params){near((p.value-p.min)/p.step,Math.round((p.value-p.min)/p.step),1e-7,d.id+' slider default must match step');assert.ok(p.value>=p.min&&p.value<=p.max)}
  const base=defaults(d),cases=[base,Object.fromEntries(d.params.map(p=>[p.id,p.min])),Object.fromEntries(d.params.map(p=>[p.id,p.max]))];
@@ -14,7 +19,7 @@ for(const d of defs){
  for(const p of cases){const sim=d.build(p);assert.ok(Number.isFinite(sim.duration)&&sim.duration>=0&&sim.duration<=180,d.id+' duration');for(let i=0;i<=30;i++){const s=sim.sample(sim.duration*i/30);for(const key of ['x','y','z','vx','vy','vz','fx','fy','fz',...d.metrics.map(m=>m.key),...(d.plotMetrics||[]).map(m=>m.key)])assert.ok(Number.isFinite(s[key]),d.id+' non-finite '+key+' '+JSON.stringify(p));}configurations++;}
 }
 // Independent reference cases and physical invariants.
-{
+if(main){
  const {sim}=build('acceleration',{v:4,a:-2,T:5});near(sim.sample(2).vx,0);near(sim.sample(4).x,0);
  const {sim:fall}=build('vertical',{h:20,v:0,g:10});near(fall.duration,2);near(fall.sample(2).vy,-20);
  const {sim:up}=build('vertical',{h:0,v:10,g:10});near(up.duration,2);near(up.sample(1).y,5);
@@ -68,8 +73,9 @@ const {domHarness}=require('../tools/dom-harness.cjs');
 
 const html=fs.readFileSync('mechanics.html','utf8'),{sandbox,ids,downloads}=domHarness(html);
 for(const match of html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)){const name=match[1];vm.runInContext(fs.readFileSync(name,'utf8'),sandbox,{filename:name})}
-vm.runInContext(`
-for(const d of Mechanics.defs){selectExperiment(d.id,false);if(following)fitCamera();try{render()}catch(e){throw Error(d.id+": "+e.stack)}const bounds=sceneBounds();for(const s of plotSamples){const q=project(point(s));if(!q||q.x<bounds.left||q.x>bounds.right||q.y<bounds.top||q.y>bounds.bottom)throw Error('default fit clips '+d.id)}
+Object.assign(sandbox,{__from:from,__to:to});
+vm.runInContext(`if(__from)selectExperiment(Mechanics.defs[__from-1].id,false);
+for(const d of Mechanics.defs.slice(__from,__to)){selectExperiment(d.id,false);if(following)fitCamera();try{render()}catch(e){throw Error(d.id+": "+e.stack)}const bounds=sceneBounds();for(const s of plotSamples){const q=project(point(s));if(!q||q.x<bounds.left||q.x>bounds.right||q.y<bounds.top||q.y>bounds.bottom)throw Error('default fit clips '+d.id)}
  if(simulation.plotAxis&&!plotSamples.every(s=>Number.isFinite(s[simulation.plotAxis.key])))throw Error('plotAxis.key must name a finite sample field: '+d.id);
  if(!$('plotPanel').hidden)throw Error('plot should start collapsed');
  $('play').onclick();if(!running)throw Error('play');advance(Math.min(.2,simulation.duration));$('play').onclick();
@@ -85,7 +91,7 @@ for(const d of Mechanics.defs){selectExperiment(d.id,false);if(following)fitCame
  $('export').onclick();
 }
 `,sandbox);
-vm.runInContext(`
+if(main)vm.runInContext(`
 selectExperiment('sound-elements',false);t=.043;running=true;const harmonicTime=t;$('param-h2').value=.7;$('param-h2').listeners.input();if(t!==harmonicTime||!running||params.timbre!==4||+$('param-timbre').value!==4||simulation.imag[2]<=0)throw Error('live harmonic control must select custom and preserve playback');
 globalThis.AudioContext=class {constructor(){this.state='running';this.currentTime=0;this.sampleRate=48000;this.destination={};globalThis.audioTestContext=this;}createOscillator(){return this.osc={frequency:{value:0,cancelScheduledValues(){},setValueAtTime(v){this.value=v},linearRampToValueAtTime(v){this.value=v}},connect(){},start(){}}}createGain(){return this.volume={gain:{value:0,cancelScheduledValues(){},setValueAtTime(v){this.value=v},linearRampToValueAtTime(v){this.value=v}},connect(){}}}};selectExperiment('resonance-column',false);t=simulation.duration*.2;running=true;updateUI();const soundTime=t;if($('toggleSound').hidden||experimentAudio.enabled)throw Error('sound availability/default');$('toggleSound').onclick();if(!experimentAudio.enabled||audioTestContext.osc.frequency.value!==params.f||audioTestContext.volume.gain.value<=0)throw Error('gesture audio wiring');$('rate').value=2;updateUI();if(audioTestContext.osc.frequency.value!==params.f)throw Error('slow animation changes tone');$('rate').value=1;$('toggleSound').onclick();if(t!==soundTime||!running||audioTestContext.volume.gain.value!==0)throw Error('sound toggle changes playback');$('toggleSound').onclick();$('play').onclick();if(audioTestContext.volume.gain.value!==0)throw Error('pause leaves sound');$('timeline').value=500;$('timeline').oninput();if(audioTestContext.volume.gain.value!==0)throw Error('seek leaves sound');selectExperiment('vacuum-bell',false);if(experimentAudio.enabled||$('toggleSound').hidden)throw Error('switch sound state');selectExperiment('friction',false);if(!$('toggleSound').hidden||!$('soundStatus').hidden)throw Error('irrelevant audio UI');delete globalThis.AudioContext;selectExperiment('resonance-column',false);if(!$('toggleSound').disabled||!$('soundStatus').textContent.includes('不支援'))throw Error('audio fallback');t=.001;updateUI();if(!$('time').textContent.includes('e-'))throw Error('millisecond precision');
 for(const [id,key]of [['sound-speed','receiverEnvelope'],['echo','returning']]){selectExperiment(id,false);setPlotVisible(true);render();if($('plotMetric').value!==key||!$('plot').attrs['aria-label'].includes(id==='echo'?'回聲':'姊姊'))throw Error('arrival plot default');setPlotVisible(false);}
@@ -105,13 +111,15 @@ for(const d of Mechanics.defs.filter(d=>d.params.some(p=>p.visual))){selectExper
 selectExperiment('safe-parabola',false);t=simulation.duration*.25;running=true;const visualTime=t,visualSimulation=simulation;
 for(const id of ['envelope','circle','ellipse']){$('param-'+id).value=0;$('param-'+id).listeners.input();render();if(t!==visualTime||!running||simulation!==visualSimulation)throw Error('visual toggle restarted physics');}
 `,sandbox);
-assert.equal(downloads.length,defs.length);for(const csv of downloads){assert.ok(csv.includes('time_s,x,y,z,vx,vy,vz,fx,fy,fz'));assert.ok(!/NaN|undefined|Infinity/.test(csv));const lines=csv.replace(/^\ufeff/,'').split('\r\n').filter(line=>!line.startsWith('#'));const columns=lines[0].replace(/^\ufeff/,'').split(',').length;for(const line of lines.slice(1))assert.equal(line.split(',').length,columns)}
-const thermalCsv=downloads.find(csv=>csv.includes('熱運動：固體晶格振動'));assert.ok(thermalCsv);const thermalRows=thermalCsv.replace(/^\ufeff/,'').split('\r\n').filter(line=>!line.startsWith('#')&&line.trim());assert.ok(thermalRows.length>200);const thermalData=thermalRows[2].split(',').map(Number);assert.ok(thermalData[0]>0&&thermalData[0]<1e-10);assert.ok(Math.abs(thermalData[1])>0&&Math.abs(thermalData[1])<1e-8);
+assert.equal(downloads.length,to-from);for(const csv of downloads){assert.ok(csv.includes('time_s,x,y,z,vx,vy,vz,fx,fy,fz'));assert.ok(!/NaN|undefined|Infinity/.test(csv));const lines=csv.replace(/^\ufeff/,'').split('\r\n').filter(line=>!line.startsWith('#'));const columns=lines[0].replace(/^\ufeff/,'').split(',').length;for(const line of lines.slice(1))assert.equal(line.split(',').length,columns)}
+if(defs.slice(from,to).some(d=>d.id==='thermal-lattice')){const thermalCsv=downloads.find(csv=>csv.includes('熱運動：固體晶格振動'));assert.ok(thermalCsv);const thermalRows=thermalCsv.replace(/^\ufeff/,'').split('\r\n').filter(line=>!line.startsWith('#')&&line.trim());assert.ok(thermalRows.length>200);const thermalData=thermalRows[2].split(',').map(Number);assert.ok(thermalData[0]>0&&thermalData[0]<1e-10);assert.ok(Math.abs(thermalData[1])>0&&Math.abs(thermalData[1])<1e-8);}
 const mobile=domHarness(html,390,480);
 mobile.sandbox.location.hash='#experiment=half-lens';
 for(const m of html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g))vm.runInContext(fs.readFileSync(m[1],'utf8'),mobile.sandbox);
 assert.equal(vm.runInContext('def.id',mobile.sandbox),'half-lens');
-vm.runInContext(`for(const d of Mechanics.defs){selectExperiment(d.id,false);if(following)fitCamera();render();const bounds=sceneBounds();for(const s of plotSamples){const q=project(point(s));if(!q||q.x<bounds.left||q.x>bounds.right||q.y<bounds.top||q.y>bounds.bottom)throw Error('mobile fit clips '+d.id)}}`,mobile.sandbox);
+Object.assign(mobile.sandbox,{__from:from,__to:to});
+vm.runInContext(`if(__from)selectExperiment(Mechanics.defs[__from-1].id,false);for(const d of Mechanics.defs.slice(__from,__to)){selectExperiment(d.id,false);if(following)fitCamera();render();const bounds=sceneBounds();for(const s of plotSamples){const q=project(point(s));if(!q||q.x<bounds.left||q.x>bounds.right||q.y<bounds.top||q.y>bounds.bottom)throw Error('mobile fit clips '+d.id)}}`,mobile.sandbox);
+if(!main){console.log(`PASS: scene and control flows for experiments ${from+1}-${to} of ${defs.length} (part ${part+1}/${parts}).`);return}
 // 分享網址：hash 參數套用並夾在範圍內、只寫出非預設值；參數還原、← 後退一步。
 const shared=domHarness(html);shared.sandbox.location.hash='#experiment=incline&angle=40&mu=0.3&mus=9&bogus=1';
 for(const m of html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g))vm.runInContext(fs.readFileSync(m[1],'utf8'),shared.sandbox);

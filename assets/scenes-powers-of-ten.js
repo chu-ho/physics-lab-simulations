@@ -13,7 +13,11 @@ function powersOfTenLength(m) {
   const ly = 9.4607304725808e15;
   if (m >= 0.1 * ly) {
     const v = m / ly;
-    return v >= 1e8 ? +(v / 1e8).toPrecision(2) + ' 億光年' : v >= 1e4 ? +(v / 1e4).toPrecision(2) + ' 萬光年' : +v.toPrecision(2) + ' 光年';
+    return v >= 1e8
+      ? +(v / 1e8).toPrecision(2) + ' 億光年'
+      : v >= 1e4
+        ? +(v / 1e4).toPrecision(2) + ' 萬光年'
+        : +v.toPrecision(2) + ' 光年';
   }
   if (m >= 1e7 && m < 0.1 * ly) {
     const e = Math.floor(Math.log10(m));
@@ -62,7 +66,8 @@ function drawPowersOfTen(s) {
       cx = x + size / 2,
       color = o.color;
     if (o.shape === 'sphere') sphere([cx, base + size / 2, 0], size / 2, color);
-    else if (o.shape === 'bar') box([cx, base + size / 2, 0], [Math.max(0.04, size * 0.18), size, Math.max(0.04, size * 0.18)], color);
+    else if (o.shape === 'bar')
+      box([cx, base + size / 2, 0], [Math.max(0.04, size * 0.18), size, Math.max(0.04, size * 0.18)], color);
     else if (o.shape === 'ring') {
       ring([cx, base + size / 2, 0], size / 2, 'xy', color, 2);
       sphere([cx, base + size / 2, 0], Math.max(0.03, size * 0.03), '#e2a33a');
@@ -72,8 +77,18 @@ function drawPowersOfTen(s) {
           b = ((k + 1) * Math.PI) / 8,
           y1 = base + (k / 48) * size * 1.2,
           y2 = base + ((k + 1) / 48) * size * 1.2;
-        segment([cx + (size / 2) * Math.cos(a), y1, (size / 2) * Math.sin(a)], [cx + (size / 2) * Math.cos(b), y2, (size / 2) * Math.sin(b)], color, 2);
-        segment([cx - (size / 2) * Math.cos(a), y1, -(size / 2) * Math.sin(a)], [cx - (size / 2) * Math.cos(b), y2, -(size / 2) * Math.sin(b)], '#a58fd6', 2);
+        segment(
+          [cx + (size / 2) * Math.cos(a), y1, (size / 2) * Math.sin(a)],
+          [cx + (size / 2) * Math.cos(b), y2, (size / 2) * Math.sin(b)],
+          color,
+          2
+        );
+        segment(
+          [cx - (size / 2) * Math.cos(a), y1, -(size / 2) * Math.sin(a)],
+          [cx - (size / 2) * Math.cos(b), y2, -(size / 2) * Math.sin(b)],
+          '#a58fd6',
+          2
+        );
       }
     } else {
       const y = base + 0.25;
@@ -82,7 +97,13 @@ function drawPowersOfTen(s) {
       sphere([x + size, y, 0], 0.07, color);
     }
     const isNearest = v.i === s.nearestIndex;
-    label([cx, base - 0.45 - 0.42 * (labelRow % 2), 0], o.name, isNearest ? '#a8291f' : '#355461', isNearest ? 12 : 10, !isNearest);
+    label(
+      [cx, base - 0.45 - 0.42 * (labelRow % 2), 0],
+      o.name,
+      isNearest ? '#a8291f' : '#355461',
+      isNearest ? 12 : 10,
+      !isNearest
+    );
     labelRow++;
     x += size + gap;
   }
@@ -103,7 +124,14 @@ function drawPowersOfTen(s) {
   label([0, half + 1.25, 0], '視野寬度 W = 10^' + L.toFixed(2) + ' m ≈ ' + powersOfTenLength(W), '#19333f', 13);
   label(
     [0, half + 0.8, 0],
-    '對應物體：' + near.name + '（' + near.what + '）' + (s.nearestIndex > 0 ? ' · 是「' + objects[s.nearestIndex - 1].name + '」的 ' + powersOfTenRatio(s.stepRatio) + ' 倍' : ''),
+    '對應物體：' +
+      near.name +
+      '（' +
+      near.what +
+      '）' +
+      (s.nearestIndex > 0
+        ? ' · 是「' + objects[s.nearestIndex - 1].name + '」的 ' + powersOfTenRatio(s.stepRatio) + ' 倍'
+        : ''),
     '#a8291f',
     11
   );

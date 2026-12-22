@@ -30,7 +30,12 @@ function jouleMeter(c, fraction, name, reading) {
   dial.push(pivot);
   polygon(dial, '#f7f2e6', '#9a8a70');
   const a = Math.PI * (0.82 - 0.64 * Math.min(1, Math.max(0, fraction)));
-  segment([pivot[0], pivot[1], pivot[2] + 0.01], [pivot[0] + 0.4 * Math.cos(a), pivot[1] + 0.46 * Math.sin(a), pivot[2] + 0.01], '#a8291f', 2);
+  segment(
+    [pivot[0], pivot[1], pivot[2] + 0.01],
+    [pivot[0] + 0.4 * Math.cos(a), pivot[1] + 0.46 * Math.sin(a), pivot[2] + 0.01],
+    '#a8291f',
+    2
+  );
   label([c[0], c[1] + 0.65, c[2]], name + ' ' + reading, '#80533d', 11);
 }
 function drawJouleHeating(s) {
@@ -55,7 +60,8 @@ function drawJouleHeating(s) {
   for (const r of [1.35, 1.0]) ring([cx, 2.62, cz], r, 'xz', '#6f8288', 1.6);
   // 電阻絲（螺旋），通電時發紅
   const hot = s.on ? 0.3 + 0.7 * Math.min(1, sim.power / 40) : 0,
-    coilColor = 'rgb(' + Math.round(120 + 115 * hot) + ',' + Math.round(110 - 50 * hot) + ',' + Math.round(100 - 60 * hot) + ')';
+    coilColor =
+      'rgb(' + Math.round(120 + 115 * hot) + ',' + Math.round(110 - 50 * hot) + ',' + Math.round(100 - 60 * hot) + ')';
   let prev = null;
   for (let i = 0; i <= 96; i++) {
     const a = (i * TAU * 6) / 96,
@@ -96,7 +102,12 @@ function drawJouleHeating(s) {
     I = s.on ? p.current : 0,
     V = I * p.R;
   box(supply, [1.5, 0.7, 0.9], s.on ? '#8fb3a5' : '#a7b0b3');
-  label([supply[0] + 0.3, supply[1] + 1.3, supply[2]], s.on ? '直流電源 ON' : '電源已關閉', s.on ? '#2f7a5c' : '#7a5550', 11);
+  label(
+    [supply[0] + 0.3, supply[1] + 1.3, supply[2]],
+    s.on ? '直流電源 ON' : '電源已關閉',
+    s.on ? '#2f7a5c' : '#7a5550',
+    11
+  );
   jouleMeter(amm, I / 3, 'A', I.toFixed(2) + ' A');
   jouleMeter(volt, V / 30, 'V', V.toFixed(1) + ' V');
   const wire = (a, b, color = '#3e5056') => segment(a, b, color, 1.8);
@@ -106,7 +117,12 @@ function drawJouleHeating(s) {
   wire([volt[0] - 0.4, 0.8, volt[2] - 0.25], [post1[0], 2.98, post1[2]], '#6f5a8a');
   wire([volt[0] + 0.4, 0.8, volt[2] - 0.25], [post2[0], 2.98, post2[2]], '#6f5a8a');
   // 狀態與能量收支
-  label([3.1, 4.55, 0], s.on ? '通電中：P = I²R = ' + sim.power.toFixed(1) + ' W' : '電流已關閉：牛頓冷卻中', s.on ? '#a15b36' : '#3e6f8f', 12);
+  label(
+    [3.1, 4.55, 0],
+    s.on ? '通電中：P = I²R = ' + sim.power.toFixed(1) + ' W' : '電流已關閉：牛頓冷卻中',
+    s.on ? '#a15b36' : '#3e6f8f',
+    12
+  );
   label(
     [3.1, 4.1, 0],
     '電能 ' + s.electric.toFixed(0) + ' J ＝ 吸熱 ' + s.absorbed.toFixed(0) + ' J ＋ 散失 ' + s.lost.toFixed(0) + ' J',
@@ -115,7 +131,9 @@ function drawJouleHeating(s) {
   );
   label(
     [3.1, 3.65, 0],
-    t > 0 ? '平均斜率推算：c ≈ ' + s.cEstimate.toFixed(0) + ' J/(kg·K) · J ≈ ' + s.jEstimate.toFixed(3) + ' J/cal' : '按播放開始加熱',
+    t > 0
+      ? '平均斜率推算：c ≈ ' + s.cEstimate.toFixed(0) + ' J/(kg·K) · J ≈ ' + s.jEstimate.toFixed(3) + ' J/cal'
+      : '按播放開始加熱',
     '#80533d',
     11
   );

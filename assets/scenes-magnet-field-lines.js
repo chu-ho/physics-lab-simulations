@@ -29,7 +29,13 @@ function magnetCylinderPart(m, z0, z1, color) {
     [z1, 1]
   ]) {
     const capCenter = at(z, 0, 0);
-    if (dot(u.map(q => q * sign), vector(eye, capCenter)) < 0) continue;
+    if (
+      dot(
+        u.map(q => q * sign),
+        vector(eye, capCenter)
+      ) < 0
+    )
+      continue;
     const pts = [];
     for (let i = 0; i < N; i++) pts.push(at(z, (i * TAU) / N));
     polygon(pts, color + 'c8', color);
@@ -153,7 +159,9 @@ function drawMagnetFieldLines(s) {
   const cx = sim.compass.x,
     cy = sim.compass.y;
   polygon(
-    Array.from({ length: 24 }, (_, i) => magnetAt3(cx + 0.85 * Math.cos((i * TAU) / 24), cy + 0.85 * Math.sin((i * TAU) / 24), 0.03)),
+    Array.from({ length: 24 }, (_, i) =>
+      magnetAt3(cx + 0.85 * Math.cos((i * TAU) / 24), cy + 0.85 * Math.sin((i * TAU) / 24), 0.03)
+    ),
     '#f6f8f5e6',
     '#4f6670'
   );

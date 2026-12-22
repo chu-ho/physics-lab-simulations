@@ -191,8 +191,7 @@
           hideGrid: () => true,
           hideFloor: true,
           bounds: { min: [-6.5, -0.5, -6.5], max: [6.5, 5, 6.5] },
-          endLabel:
-            run.outcome === 'hit' ? '撞上固定電荷' : run.outcome === 'escape' ? '離開觀察視窗' : '觀察時間結束'
+          endLabel: run.outcome === 'hit' ? '撞上固定電荷' : run.outcome === 'escape' ? '離開觀察視窗' : '觀察時間結束'
         }
       );
     },

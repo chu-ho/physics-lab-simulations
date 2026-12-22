@@ -2,9 +2,9 @@
 function updatePlotMode() {
   const position = Boolean(
     (simulation?.positionPlot && $('plotMode').value === 'position') ||
-    (simulation?.phasePlot && $('plotMode').value === 'phase') ||
-    (simulation?.histogramPlot && $('plotMode').value === 'distribution') ||
-    (simulation?.barPlot && $('plotMode').value === 'bars')
+      (simulation?.phasePlot && $('plotMode').value === 'phase') ||
+      (simulation?.histogramPlot && $('plotMode').value === 'distribution') ||
+      (simulation?.barPlot && $('plotMode').value === 'bars')
   );
   $('plotMetricChoice').hidden = position;
   dirty = true;

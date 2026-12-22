@@ -46,7 +46,11 @@ function drawEquipotentialMapping(s) {
   // 紙面：2 cm 方格
   for (let x = -HALF_W; x < HALF_W; x += 2)
     for (let y = -HALF_H; y < HALF_H; y += 2)
-      polygon([at3(x, y, -0.01), at3(x + 2, y, -0.01), at3(x + 2, y + 2, -0.01), at3(x, y + 2, -0.01)], '#f3f1e8', '#ddd8c4');
+      polygon(
+        [at3(x, y, -0.01), at3(x + 2, y, -0.01), at3(x + 2, y + 2, -0.01), at3(x, y + 2, -0.01)],
+        '#f3f1e8',
+        '#ddd8c4'
+      );
   // 紙面先畫（同地板的做法），紙上的線、點與電極一律畫在紙之上
   primitives.sort((a, b) => b.depth - a.depth);
   for (const item of primitives) item.paint();
@@ -99,8 +103,7 @@ function drawEquipotentialMapping(s) {
   label([battery[0] - 1.1, battery[1] + 0.2, battery[2]], '+', '#a2522e', 14);
   label([battery[0] + 1.1, battery[1] + 0.2, battery[2]], '−', '#3d6a96', 14);
   // 理論等位線、通過參考點的等位線與電力線
-  if (p.theory)
-    for (const seg of sim.theory) segment(at3(...seg.a, 0.02), at3(...seg.b, 0.02), '#b8606e', 1.1);
+  if (p.theory) for (const seg of sim.theory) segment(at3(...seg.a, 0.02), at3(...seg.b, 0.02), '#b8606e', 1.1);
   if (p.refLine)
     for (const seg of sim.refLine) segment(at3(...seg.a, 0.025), at3(...seg.b, 0.025), '#3b8a5c', 1.4, true);
   if (p.fieldLines)
@@ -154,11 +157,48 @@ function drawEquipotentialMapping(s) {
     CASE = '#34444c',
     EDGE = '#22303a';
   // 外殼（楔形）：前下緣、頂、背、兩側
-  polygon([[-halfW, 0, zFront], [halfW, 0, zFront], [halfW, baseY, zFront], [-halfW, baseY, zFront]], CASE, EDGE);
-  polygon([[-halfW, topY, zTop], [halfW, topY, zTop], [halfW, topY, zBack], [-halfW, topY, zBack]], '#4a5c65', EDGE);
-  polygon([[-halfW, 0, zBack], [halfW, 0, zBack], [halfW, topY, zBack], [-halfW, topY, zBack]], CASE, EDGE);
+  polygon(
+    [
+      [-halfW, 0, zFront],
+      [halfW, 0, zFront],
+      [halfW, baseY, zFront],
+      [-halfW, baseY, zFront]
+    ],
+    CASE,
+    EDGE
+  );
+  polygon(
+    [
+      [-halfW, topY, zTop],
+      [halfW, topY, zTop],
+      [halfW, topY, zBack],
+      [-halfW, topY, zBack]
+    ],
+    '#4a5c65',
+    EDGE
+  );
+  polygon(
+    [
+      [-halfW, 0, zBack],
+      [halfW, 0, zBack],
+      [halfW, topY, zBack],
+      [-halfW, topY, zBack]
+    ],
+    CASE,
+    EDGE
+  );
   for (const sx of [-halfW, halfW])
-    polygon([[sx, 0, zFront], [sx, baseY, zFront], [sx, topY, zTop], [sx, topY, zBack], [sx, 0, zBack]], '#3d4f58', EDGE);
+    polygon(
+      [
+        [sx, 0, zFront],
+        [sx, baseY, zFront],
+        [sx, topY, zTop],
+        [sx, topY, zBack],
+        [sx, 0, zBack]
+      ],
+      '#3d4f58',
+      EDGE
+    );
   polygon([face(-halfW, 0), face(halfW, 0), face(halfW, faceH), face(-halfW, faceH)], '#2c3a41', EDGE);
   primitives.sort((a, b) => b.depth - a.depth);
   for (const item of primitives) item.paint();
@@ -166,7 +206,12 @@ function drawEquipotentialMapping(s) {
   // 錶面（米白）與刻度弧
   const inset = 0.16;
   polygon(
-    [face(-halfW + inset, inset, 0.01), face(halfW - inset, inset, 0.01), face(halfW - inset, faceH - inset, 0.01), face(-halfW + inset, faceH - inset, 0.01)],
+    [
+      face(-halfW + inset, inset, 0.01),
+      face(halfW - inset, inset, 0.01),
+      face(halfW - inset, faceH - inset, 0.01),
+      face(-halfW + inset, faceH - inset, 0.01)
+    ],
     '#f7f3e6',
     '#9aa6aa'
   );
@@ -191,7 +236,8 @@ function drawEquipotentialMapping(s) {
     const theta = (i / 10) * EQUIPOTENTIAL_FULL,
       major = i % 5 === 0;
     segment(onArc(theta, R), onArc(theta, R + (major ? 0.22 : 0.12)), '#33424a', major ? 1.6 : 0.9);
-    if (major) label(onArc(theta, R + 0.42), i === 0 ? '0' : (i > 0 ? '+' : '−') + show(Math.abs((i / 10) * fs)), '#2a383f', 11);
+    if (major)
+      label(onArc(theta, R + 0.42), i === 0 ? '0' : (i > 0 ? '+' : '−') + show(Math.abs((i / 10) * fs)), '#2a383f', 11);
   }
   label(face(-halfW + 0.55, 0.42, 0.02), 'G', '#2a383f', 16);
   label(face(halfW - 1.0, 0.4, 0.02), '量程 ±' + show(fs) + ' ' + unitLabel, '#56656b', 10);

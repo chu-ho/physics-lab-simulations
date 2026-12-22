@@ -34,7 +34,15 @@ function drawNewtonRings(s) {
   const p = params,
     sim = simulation,
     ring0 = p.mode === 0,
-    beam = '#' + spectralColor(p.lambda).map(c => Math.round(c * 200).toString(16).padStart(2, '0')).join(''),
+    beam =
+      '#' +
+      spectralColor(p.lambda)
+        .map(c =>
+          Math.round(c * 200)
+            .toString(16)
+            .padStart(2, '0')
+        )
+        .join(''),
     filmColor = p.n > 1.005 ? '#7fb6d6' : '#d7ecf2';
 
   // —— 左：剖面示意（膜厚大幅放大）——
@@ -176,8 +184,16 @@ function drawNewtonRings(s) {
   );
   label(
     [X0 + side / 2, Y0 - side - 0.8, 0],
-    (ring0 ? (p.view === 0 ? 'rₘ = √(mλR/n)' : 'rₘ = √((m−½)λR/n)') : p.view === 0 ? 'xₘ = mλ/(2nα)' : 'xₘ = (m−½)λ/(2nα)') +
-      '　相鄰間距 ' + s.spacing.toFixed(3) + ' mm',
+    (ring0
+      ? p.view === 0
+        ? 'rₘ = √(mλR/n)'
+        : 'rₘ = √((m−½)λR/n)'
+      : p.view === 0
+        ? 'xₘ = mλ/(2nα)'
+        : 'xₘ = (m−½)λ/(2nα)') +
+      '　相鄰間距 ' +
+      s.spacing.toFixed(3) +
+      ' mm',
     '#576577',
     10
   );

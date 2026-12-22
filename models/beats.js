@@ -18,7 +18,8 @@
     const envelope = t => Math.hypot(A1 + A2 * Math.cos(2 * Math.PI * df * t), A2 * Math.sin(2 * Math.PI * df * t));
     // 包絡最小（最弱）出現在 cos(2πΔf t) = −1
     const minima = [];
-    if (beat > 1e-9 && A2 > 0) for (let n = 0; (n + 0.5) / beat <= DURATION + 1e-12 && minima.length < 40; n++) minima.push((n + 0.5) / beat);
+    if (beat > 1e-9 && A2 > 0)
+      for (let n = 0; (n + 0.5) / beat <= DURATION + 1e-12 && minima.length < 40; n++) minima.push((n + 0.5) / beat);
     return { f1, f2, A1, A2, df, beat, y1, y2, envelope, minima, period: beat > 1e-9 ? 1 / beat : Infinity };
   }
   M.register(
@@ -49,7 +50,9 @@
       const c = setup(p);
       const events = c.minima.slice(0, 12).map((t, i) => ({
         t,
-        label: `第 ${i + 1} 次最弱（包絡 ${Math.abs(c.A1 - c.A2).toFixed(2)}）` + (i === 1 ? `，拍週期 ${c.period.toFixed(3)} s` : '')
+        label:
+          `第 ${i + 1} 次最弱（包絡 ${Math.abs(c.A1 - c.A2).toFixed(2)}）` +
+          (i === 1 ? `，拍週期 ${c.period.toFixed(3)} s` : '')
       }));
       if (c.beat < 1e-9) events.push({ t: 0, label: 'f₁ = f₂：包絡固定，沒有拍' });
       return trajectory(

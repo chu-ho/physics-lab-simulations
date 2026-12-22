@@ -135,7 +135,11 @@ function drawWaveplate(s) {
   const names = simulation.typeName;
   label(
     [0, 4.2, 0],
-    '出射：' + names + '　b/a = ' + s.ellipticity.toFixed(3) + (s.type >= 3 ? '　無固定長軸' : '　長軸方位 ' + s.orientation.toFixed(1) + '°'),
+    '出射：' +
+      names +
+      '　b/a = ' +
+      s.ellipticity.toFixed(3) +
+      (s.type >= 3 ? '　無固定長軸' : '　長軸方位 ' + s.orientation.toFixed(1) + '°'),
     '#375765',
     13
   );

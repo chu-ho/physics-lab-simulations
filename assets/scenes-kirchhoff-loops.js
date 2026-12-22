@@ -69,7 +69,12 @@ function drawKirchhoffLoops(s) {
   const currentArrow = (x, y0, y1, I, name, tx, ty) => {
     if (Math.abs(I) > 1e-6) {
       const up = y1 > y0 === I > 0;
-      arrow(at(x, up ? Math.min(y0, y1) : Math.max(y0, y1), 0.1), at(x, up ? Math.max(y0, y1) : Math.min(y0, y1), 0.1), '#a8291f', '');
+      arrow(
+        at(x, up ? Math.min(y0, y1) : Math.max(y0, y1), 0.1),
+        at(x, up ? Math.max(y0, y1) : Math.min(y0, y1), 0.1),
+        '#a8291f',
+        ''
+      );
     }
     text(tx, ty, name + ' = ' + sign(I) + ' A' + (I < 0 ? '（與參考方向相反）' : ''), I < 0 ? warm : flow, 11);
   };
@@ -83,7 +88,13 @@ function drawKirchhoffLoops(s) {
     text(-1.5, 2.3, '迴路 1', s.loop === 1 ? '#8b5ac4' : '#93a5ab', 12);
     text(1.5, 2.3, '迴路 2', s.loop === 2 ? '#8b5ac4' : '#93a5ab', 12);
     sphere(at(s.x, s.y, 0.12), 0.13, '#8b5ac4');
-    text(s.x + (s.x < -1 ? 0.95 : s.x > 1 ? -0.95 : 0.85), s.y + (s.y > 3.3 ? -0.5 : 0.32), 'V = ' + s.walkV.toFixed(2) + ' V', '#8b5ac4', 11);
+    text(
+      s.x + (s.x < -1 ? 0.95 : s.x > 1 ? -0.95 : 0.85),
+      s.y + (s.y > 3.3 ? -0.5 : 0.32),
+      'V = ' + s.walkV.toFixed(2) + ' V',
+      '#8b5ac4',
+      11
+    );
     const done = s.loop === 1 ? t >= 5 - 1e-9 : t >= simulation.duration - 1e-9;
     text(
       0,
@@ -96,7 +107,15 @@ function drawKirchhoffLoops(s) {
   text(
     0,
     -0.9,
-    '電池輸出 ε₁I₁ + ε₂I₂ = ' + sign(s.P1) + ' + ' + sign(s.P2) + ' = ' + (s.P1 + s.P2).toFixed(2) + ' W ＝ 電阻耗散 ΣI²R = ' + s.heat.toFixed(2) + ' W',
+    '電池輸出 ε₁I₁ + ε₂I₂ = ' +
+      sign(s.P1) +
+      ' + ' +
+      sign(s.P2) +
+      ' = ' +
+      (s.P1 + s.P2).toFixed(2) +
+      ' W ＝ 電阻耗散 ΣI²R = ' +
+      s.heat.toFixed(2) +
+      ' W',
     ink,
     11
   );

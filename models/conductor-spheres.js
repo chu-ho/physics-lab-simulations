@@ -103,11 +103,7 @@
       { ...P('equipotential', '顯示等位線', 0, 1, 1, 1), visual: true },
       { ...P('sigmaBars', '顯示表面電荷密度', 0, 1, 1, 1), visual: true }
     ],
-    [
-      metric('V1', '球 1 電位', 'V'),
-      metric('V2', '球 2 電位', 'V'),
-      metric('probeV', '探針電位', 'V')
-    ],
+    [metric('V1', '球 1 電位', 'V'), metric('V2', '球 2 電位', 'V'), metric('probeV', '探針電位', 'V')],
     '靜電平衡：導體內 E = 0、整個導體等電位、淨電荷只在表面 · 表面外 E = σ/ε0（垂直表面）· 孤立球 V = kQ/R · 相連且相距很遠 Q₁/Q₂ ≈ R₁/R₂、σ₁/σ₂ ≈ R₂/R₁',
     '兩顆理想導體球位於真空，球心連線為 x 軸。以鏡像電荷級數求每顆球分別為 1 V、另一顆為 0 V 的解（疊加 400 次以內、收斂到 10⁻¹⁶），由電容係數換算任意電荷下的電位，因此球面確為等位面、包含兩球互相感應的效果。導線視為極細，不帶電、不改變電場，只讓兩球電位相等。「接上導線瞬間」以 τ = 1.2 s 的指數變化示意電荷流動（真實導線約奈秒以內完成），t = 1 s 接上。探針沿 x 軸掃描，導體內部顯示該導體的電位、電場為零。表面電荷密度 σ = ε0E·n 以垂直球面的短棒長度示意，紅正藍負；電力線條數不代表通量。',
     [
@@ -152,7 +148,11 @@
               start,
               dir,
               (x, y) => Math.abs(x) > half + 0.05 || Math.abs(y) > half * 0.7 + 0.05,
-              (x, y) => Math.max(0.0015, 0.004 + 0.05 * Math.min(...sys.spheres.map(s => Math.abs(Math.hypot(x - s.c, y) - s.R)))),
+              (x, y) =>
+                Math.max(
+                  0.0015,
+                  0.004 + 0.05 * Math.min(...sys.spheres.map(s => Math.abs(Math.hypot(x - s.c, y) - s.R)))
+                ),
               500
             ),
             endInside = sys.spheres.some(s => Math.hypot(path.at(-1)[0] - s.c, path.at(-1)[1]) < s.R * 1.05);
@@ -173,9 +173,15 @@
         60,
         levels
       );
-      const sigmaProfile = [0, 1].map(j => Array.from({ length: 36 }, (_, n) => sigma(sys, still.charges, j, (2 * Math.PI * n) / 36)));
+      const sigmaProfile = [0, 1].map(j =>
+        Array.from({ length: 36 }, (_, n) => sigma(sys, still.charges, j, (2 * Math.PI * n) / 36))
+      );
       const events = [];
-      if (p.mode === 2) events.push({ t: T0, label: '接上導線：電荷由高電位球流向低電位球' }, { t: T0 + 3 * TAU, label: '約 3τ 後接近平衡（兩球電位相等）' });
+      if (p.mode === 2)
+        events.push(
+          { t: T0, label: '接上導線：電荷由高電位球流向低電位球' },
+          { t: T0 + 3 * TAU, label: '約 3τ 後接近平衡（兩球電位相等）' }
+        );
       return trajectory(
         DURATION,
         t => {
@@ -198,7 +204,7 @@
             probeEx: f.Ex / 1000,
             inside: f.inside,
             energyMicro: energy * 1e6,
-            current: p.mode === 2 && t > T0 ? ((Q - Qeq) * Math.exp(-(t - T0) / TAU)) / TAU * 1e9 : 0
+            current: p.mode === 2 && t > T0 ? (((Q - Qeq) * Math.exp(-(t - T0) / TAU)) / TAU) * 1e9 : 0
           };
         },
         {

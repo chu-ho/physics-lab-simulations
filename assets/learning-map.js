@@ -59,7 +59,12 @@ const learningBranches = [
         '1.4',
         '能量',
         '能量與動量',
-        [['作功與能量守恆', 'work energy-track vertical-circle vertical-spring joule-experiment power-hoist energy-forms']]
+        [
+          [
+            '作功與能量守恆',
+            'work energy-track vertical-circle vertical-spring joule-experiment power-hoist energy-forms'
+          ]
+        ]
       ],
       [
         '1.5',
@@ -83,8 +88,14 @@ const learningBranches = [
         '波動 聲音',
         [
           ['波形與傳播', 'basic-waves wave-function string-interface string-wave-energy wave-polarization ripple-tank'],
-          ['疊加與駐波', 'standing-waves longitudinal-tube two-source-interference resonance-column beats melde-string'],
-          ['聲音與頻譜', 'doppler echo sound-speed vacuum-bell sound-elements violin-fourier fourier-square tuning-fork-resonance']
+          [
+            '疊加與駐波',
+            'standing-waves longitudinal-tube two-source-interference resonance-column beats melde-string'
+          ],
+          [
+            '聲音與頻譜',
+            'doppler echo sound-speed vacuum-bell sound-elements violin-fourier fourier-square tuning-fork-resonance'
+          ]
         ]
       ],
       [
@@ -268,7 +279,8 @@ const aliases = {
   'force-acceleration': '牛頓第二定律 F=ma 滑車 力學車 光電閘 滑輪 砝碼 吊盤 加速度 平衡摩擦 線性關係',
   'centripetal-stopper': '向心力 甩橡皮塞 橡皮塞 玻璃管 圓錐擺 等速圓周運動 週期 張力 角速度',
   'impulse-ft': '衝量 動量 F-t圖 力感測器 碰撞 緩衝 安全氣囊 恢復係數 彈簧緩衝器 峰值力 接觸時間 impulse momentum',
-  'gas-laws': '波以耳定律 查理定律 給呂薩克 理想氣體 PV=nRT 針筒 壓力計 絕對零度 外插 死體積 等溫 定容 定壓 Boyle Charles',
+  'gas-laws':
+    '波以耳定律 查理定律 給呂薩克 理想氣體 PV=nRT 針筒 壓力計 絕對零度 外插 死體積 等溫 定容 定壓 Boyle Charles',
   michelson: '麥克森 邁克耳孫 干涉儀 數條紋 LIGO',
   'newton-rings': '牛頓環 等厚干涉 空氣楔 劈尖 半波損失',
   elevator: '電梯變重 視重',

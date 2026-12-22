@@ -22,11 +22,31 @@ node tools/context.cjs --task legacy-stairs
 
 1. 用 new-experiment 路由，確認同類場景是否可共用。
 2. 寫出物理假設、狀態、參數、單位、終止條件及可驗證的參考結果。
-3. 註冊模型、場景，必要時補取景／額外讀值；保留共用圖表與播放行為。
-4. 新增物理驗證，不只驗證函式能執行。總覽及下拉選單會自動列入模型。
-5. 有獨立入口例外時，同步更新 `assets/library.js` 及 `docs/routes.json` 的 entryOverrides；不要只改文件。
-6. 更新 README 的索引、CURRICULUM 的範圍；重新執行後才更新 QA 的數量及證據。
-7. 執行對應檢查、必要的視覺預覽及路由驗證。若新增場景未可視或模型有錯，不能只以總覽存在宣告完成。
+3. 手動新增或修改下列檔案（`<id>` 為實驗 ID）：
+
+   | 檔案 | 內容 |
+   |---|---|
+   | `models/<id>.js`、`mechanics-models.js` | 模型與 `Mechanics.register`；在核心檔加入 require（順序決定實驗編號，新題放最後） |
+   | `assets/scenes-<id>.js`、`assets/mechanics-scenes.js` | 場景與對應的 `case` |
+   | `docs/routes.json` | sceneExtensions、modelVerifiers，以及需要時的 modelDependencies、entryOverrides |
+   | `assets/textbook-hanlin.js`、`assets/learning-map.js` | 課本節次與學習地圖歸屬 |
+   | `<id>.html` | 轉址短入口 |
+   | `assets/thumbs/<id>.webp` | 縮圖，用 `node tools/serve.cjs 8792 --thumbs` 擷取 |
+   | `tests/verify-<id>.cjs` | 獨立物理驗證，不只驗證函式能執行 |
+   | `docs/EXPERIMENTS.md`、`docs/CURRICULUM.md`、README 的模型數 | 索引、範圍與數量 |
+
+4. 執行 `npm run build`，重新產生 catalog、版本參數與原站對照表。漏掉的檔案由 `npm run check` 與 `npm test` 指出。
+5. 有獨立入口例外時，同步更新 `assets/library.js`；不要只改文件。
+6. 完成必要的視覺預覽。若新增場景未可視或模型有錯，不能只以總覽存在宣告完成。
+
+## 分支、PR 與合併
+
+1. 從最新的 `origin/main` 開分支：`feat/`、`fix/`、`chore/` 加簡短名稱。平行工作使用各自的 worktree。
+2. 推送前執行 `npm run format`、`npm run build`、`npm run check`、`npm test`。
+3. PR 依範本寫明改了什麼、決策與未做、驗證結果。影響後續工作的取捨另記入 [決策紀錄](DECISIONS.md)。
+4. **等 `verify` 通過才合併。** main 一更新，GitHub Pages 就會發布，不會等測試結果。
+5. `assets/catalog.js` 或 HTML 的 `?v=` 發生衝突時，不要手動合併：先解決其他檔案，再執行 `npm run build`。
+6. 合併後刪除遠端與本機分支，並移除用完的 worktree。
 
 ## 一般修正的交付
 

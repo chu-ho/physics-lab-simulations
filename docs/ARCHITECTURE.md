@@ -59,10 +59,10 @@ simulation.events / markers → 事件文字 / 高度標線
 
 ## 驗證依賴與產物
 
-- `tests/verify-mechanics.cjs`：新模型、守恆量、操作替身、圖表切換、投影邊界、總覽及 CSV；匯出 `domHarness`。
-- `tests/verify-projectile.cjs`：會先載入上項，再測原始平面斜拋。
+- `tests/verify-mechanics.cjs`：新模型、守恆量、操作替身、圖表切換、投影邊界、總覽及 CSV。
+- `tests/verify-projectile.cjs`：測原始平面斜拋。
 - `tests/verify-stairs.cjs`、`tests/verify-incline.cjs`：獨立拋體的專用檢查。
-- `tests/verify-all.cjs`：組合上述入口，避免手動重複跑同一組檢查。
+- `tests/verify-all.cjs`：平行執行全部驗證檔並列出所有失敗；以 `VERIFY_PART` 把 verify-mechanics 分段同時跑。加關鍵字可只跑部分。
 - `tools/render-previews.cjs`：也會載入共用驗證器，使用 `@napi-rs/canvas` 產生離線 PNG。
 - `artifacts/`：忽略版控、可重建。不是文件或模型來源。
 
@@ -112,6 +112,6 @@ library.html 的 `#learning-map` 由 `assets/atlas.js` 的 `mountAtlas` 掛載�
 
 實驗頁只固定載入 11 個共用檔（清單見 `assets/catalog.js` 的 `MechanicsStaticScripts`）；各實驗的模型、核心依賴與場景檔記錄在 `MechanicsCatalog[].files`，由 `assets/experiment-loader.js` 在解析階段以 `document.write` 依序插入（位於 mechanics-controls.js 之前，初始化流程維持同步），切換實驗時再動態載入缺少的檔案。總覽頁只讀 `catalog.js`，不載入任何模型程式。
 
-- `tools/build-catalog.cjs` 由模型定義、`docs/routes.json` 的 modelDependencies／sceneExtensions、`mechanics-scenes.js` 的 kind 分支與場景函式引用產生 catalog；新增或修改實驗後執行，`--check` 驗證一致。共用程式呼叫場景函式時必須以 `def.kind`／`def.id`／`typeof` 保護，否則產生器會報錯。
+- `tools/build-catalog.cjs` 由模型定義、`docs/routes.json` 的 modelDependencies／sceneExtensions、`mechanics-scenes.js` 的 kind 分支與場景函式引用產生 catalog；也把 `library.html`、`mechanics.html` 引用的共用 js／css 蓋上內容雜湊 `?v=`。新增或修改實驗、共用程式或樣式後執行，`--check` 驗證一致。共用程式呼叫場景函式時必須以 `def.kind`／`def.id`／`typeof` 保護，否則產生器會報錯。
 - 實驗編號（PHYSICS LAB / NN、卡片序號）依 `mechanics-models.js` 的 require 順序，與原本 HTML 的載入順序一致。
 - DOM 測試支架提供 `__loadScript`，載入器在測試中預設載入全部實驗檔案；`tests/verify-loading.cjs` 以 `__isolatedExperiment` 讓每個實驗只載入自己的檔案，確認清單完整。

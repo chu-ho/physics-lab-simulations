@@ -196,7 +196,10 @@
         plane = { point: [0, HEAD, 0], normal: [0, 1, 0] },
         handle = (xId, yId, x, y) => ({
           hit: [k * x, HEAD, -k * y],
-          extra: [[k * x, 0.5, -k * y], [k * x, 0, -k * y]],
+          extra: [
+            [k * x, 0.5, -k * y],
+            [k * x, 0, -k * y]
+          ],
           plane,
           toParams: q => ({ [xId]: q[0] / k, [yId]: -q[2] / k })
         });

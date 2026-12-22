@@ -48,7 +48,12 @@ function drawWheatstoneBridge(s) {
     }
     const theta = 0.85 * Math.tanh(ig / 40),
       a = Math.PI / 2 - theta;
-    segment(at(c[0], c[1] - 0.22, 0.13), at(c[0] + 0.4 * Math.cos(a), c[1] - 0.22 + 0.42 * Math.sin(a), 0.13), '#a8291f', 2);
+    segment(
+      at(c[0], c[1] - 0.22, 0.13),
+      at(c[0] + 0.4 * Math.cos(a), c[1] - 0.22 + 0.42 * Math.sin(a), 0.13),
+      '#a8291f',
+      2
+    );
     sphere(at(c[0], c[1] - 0.22, 0.13), 0.04, '#46616a');
     text(c[0], c[1] - 0.62, 'G', meter, 12);
   };
@@ -62,7 +67,10 @@ function drawWheatstoneBridge(s) {
     text(
       x,
       y,
-      'I_G = ' + s.ig.toFixed(Math.abs(s.ig) < 10 ? 2 : 1) + ' μA' + (Math.abs(s.ig) < 0.05 ? '（平衡）' : s.ig > 0 ? '（B→D）' : '（D→B）'),
+      'I_G = ' +
+        s.ig.toFixed(Math.abs(s.ig) < 10 ? 2 : 1) +
+        ' μA' +
+        (Math.abs(s.ig) < 0.05 ? '（平衡）' : s.ig > 0 ? '（B→D）' : '（D→B）'),
       Math.abs(s.ig) < 0.05 ? warm : '#a8291f',
       12
     );
@@ -115,7 +123,13 @@ function drawWheatstoneBridge(s) {
       text(
         0,
         3.7,
-        '零點 l = ' + (sim.lRead * 100).toFixed(1) + ' cm ⇒ Rₓ ≈ ' + fmt(sim.estimateNull, 2) + ' Ω（真值 ' + p.rx + ' Ω）',
+        '零點 l = ' +
+          (sim.lRead * 100).toFixed(1) +
+          ' cm ⇒ Rₓ ≈ ' +
+          fmt(sim.estimateNull, 2) +
+          ' Ω（真值 ' +
+          p.rx +
+          ' Ω）',
         warm,
         11
       );
@@ -149,13 +163,17 @@ function drawWheatstoneBridge(s) {
   node(B, 'B', 0, 0.25);
   node(C, 'C', 0.25, 0.2);
   node(D, 'D', 0.3, -0.2);
-  if (Math.abs(s.ig) > 0.05) arrow(at(0.55, s.ig > 0 ? 3.05 : 0.55, 0.1), at(0.55, s.ig > 0 ? 2.55 : 1.05, 0.1), '#a8291f', '');
+  if (Math.abs(s.ig) > 0.05)
+    arrow(at(0.55, s.ig > 0 ? 3.05 : 0.55, 0.1), at(0.55, s.ig > 0 ? 2.55 : 1.05, 0.1), '#a8291f', '');
   igText(-2.7, 3.85);
   text(0, 4.35, '四電阻電橋 · 若此刻平衡 Rₓ = R₂R₃/R₁ = ' + fmt(s.estimate) + ' Ω', ink, 12);
   text(
     0,
     -2.15,
-    '平衡所需 R₃ = R₁Rₓ/R₂ = ' + fmt(sim.nullSlide, 2) + ' Ω' + (sim.nullSlide > 200 || sim.nullSlide < 1 ? '（超出 R₃ 可調範圍）' : ''),
+    '平衡所需 R₃ = R₁Rₓ/R₂ = ' +
+      fmt(sim.nullSlide, 2) +
+      ' Ω' +
+      (sim.nullSlide > 200 || sim.nullSlide < 1 ? '（超出 R₃ 可調範圍）' : ''),
     warm,
     11
   );

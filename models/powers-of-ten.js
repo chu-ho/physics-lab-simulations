@@ -30,7 +30,13 @@
     { name: '比鄰星距離', length: 4.24 * LIGHT_YEAR, shape: 'length', color: '#b05f5f', what: '約 4.24 光年' },
     { name: '銀河系', length: 1e5 * LIGHT_YEAR, shape: 'ring', color: '#8f84c8', what: '直徑約 10 萬光年' },
     { name: '仙女座星系距離', length: 2.5e6 * LIGHT_YEAR, shape: 'length', color: '#6f6fa8', what: '約 250 萬光年' },
-    { name: '拉尼亞凱亞超星系團', length: 5.2e8 * LIGHT_YEAR, shape: 'ring', color: '#7f7fb0', what: '直徑約 5.2 億光年' },
+    {
+      name: '拉尼亞凱亞超星系團',
+      length: 5.2e8 * LIGHT_YEAR,
+      shape: 'ring',
+      color: '#7f7fb0',
+      what: '直徑約 5.2 億光年'
+    },
     { name: '可觀測宇宙', length: 8.8e26, shape: 'ring', color: '#46616a', what: '直徑約 930 億光年' }
   ];
   for (const o of OBJECTS) o.log = Math.log10(o.length);
@@ -39,7 +45,8 @@
   // 最接近視野寬度的物體（log 距離最小）
   function nearestIndex(L) {
     let best = 0;
-    for (let i = 1; i < OBJECTS.length; i++) if (Math.abs(OBJECTS[i].log - L) < Math.abs(OBJECTS[best].log - L)) best = i;
+    for (let i = 1; i < OBJECTS.length; i++)
+      if (Math.abs(OBJECTS[i].log - L) < Math.abs(OBJECTS[best].log - L)) best = i;
     return best;
   }
   function schedule(p) {
@@ -79,7 +86,8 @@
       for (const o of OBJECTS) {
         const lo = Math.min(sch.from, sch.to),
           hi = Math.max(sch.from, sch.to);
-        if (o.log > lo && o.log < hi) events.push({ t: Math.abs(o.log - sch.from) / p.rate, label: `視野 ≈ ${o.name}（${o.what}）` });
+        if (o.log > lo && o.log < hi)
+          events.push({ t: Math.abs(o.log - sch.from) / p.rate, label: `視野 ≈ ${o.name}（${o.what}）` });
       }
       events.sort((a, b) => a.t - b.t);
       return trajectory(

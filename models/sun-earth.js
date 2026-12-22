@@ -107,7 +107,8 @@
         }
       );
       Object.defineProperty(sim, 'bounds', {
-        get: () => (p.view ? { min: [-2.2, -2.2, -1.4], max: [2.2, 2.2, 1.4] } : { min: [-8.2, -1.6, -8.2], max: [8.2, 2.4, 8.2] })
+        get: () =>
+          p.view ? { min: [-2.2, -2.2, -1.4], max: [2.2, 2.2, 1.4] } : { min: [-8.2, -1.6, -8.2], max: [8.2, 2.4, 8.2] }
       });
       sim.displayPoint = s => (p.view ? [0, 0, 0] : [s.x, s.y, s.z]);
       sim.plotAxis = { key: 'elapsedDays', label: '經過天數', unit: '天' };

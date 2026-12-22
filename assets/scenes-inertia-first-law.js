@@ -14,19 +14,105 @@ function drawInertiaFirstLaw(s) {
     woodSide = '#c49a66',
     edge = '#8a6a44';
   // 左斜面（三角柱）
-  polygon([[xL, H, -w], [0, 0, -w], [0, 0, w], [xL, H, w]], wood, edge);
-  polygon([[xL, 0, w], [0, 0, w], [xL, H, w]], woodSide, edge);
-  polygon([[xL, 0, -w], [0, 0, -w], [xL, H, -w]], woodSide, edge);
-  polygon([[xL, 0, -w], [xL, 0, w], [xL, H, w], [xL, H, -w]], woodSide, edge);
+  polygon(
+    [
+      [xL, H, -w],
+      [0, 0, -w],
+      [0, 0, w],
+      [xL, H, w]
+    ],
+    wood,
+    edge
+  );
+  polygon(
+    [
+      [xL, 0, w],
+      [0, 0, w],
+      [xL, H, w]
+    ],
+    woodSide,
+    edge
+  );
+  polygon(
+    [
+      [xL, 0, -w],
+      [0, 0, -w],
+      [xL, H, -w]
+    ],
+    woodSide,
+    edge
+  );
+  polygon(
+    [
+      [xL, 0, -w],
+      [xL, 0, w],
+      [xL, H, w],
+      [xL, H, -w]
+    ],
+    woodSide,
+    edge
+  );
   // 右斜面（0° 時為水平木板）
   if (p.theta2 > 0) {
-    polygon([[0, 0, -w], [xR, HR, -w], [xR, HR, w], [0, 0, w]], wood, edge);
-    polygon([[0, 0, w], [xR, 0, w], [xR, HR, w]], woodSide, edge);
-    polygon([[0, 0, -w], [xR, 0, -w], [xR, HR, -w]], woodSide, edge);
-    polygon([[xR, 0, -w], [xR, 0, w], [xR, HR, w], [xR, HR, -w]], woodSide, edge);
+    polygon(
+      [
+        [0, 0, -w],
+        [xR, HR, -w],
+        [xR, HR, w],
+        [0, 0, w]
+      ],
+      wood,
+      edge
+    );
+    polygon(
+      [
+        [0, 0, w],
+        [xR, 0, w],
+        [xR, HR, w]
+      ],
+      woodSide,
+      edge
+    );
+    polygon(
+      [
+        [0, 0, -w],
+        [xR, 0, -w],
+        [xR, HR, -w]
+      ],
+      woodSide,
+      edge
+    );
+    polygon(
+      [
+        [xR, 0, -w],
+        [xR, 0, w],
+        [xR, HR, w],
+        [xR, HR, -w]
+      ],
+      woodSide,
+      edge
+    );
   } else {
-    polygon([[0, 0, -w], [xR, 0, -w], [xR, 0, w], [0, 0, w]], wood, edge);
-    polygon([[0, -0.06, w], [xR, -0.06, w], [xR, 0, w], [0, 0, w]], woodSide, edge);
+    polygon(
+      [
+        [0, 0, -w],
+        [xR, 0, -w],
+        [xR, 0, w],
+        [0, 0, w]
+      ],
+      wood,
+      edge
+    );
+    polygon(
+      [
+        [0, -0.06, w],
+        [xR, -0.06, w],
+        [xR, 0, w],
+        [0, 0, w]
+      ],
+      woodSide,
+      edge
+    );
   }
   primitives.sort((a, b) => b.depth - a.depth);
   for (const item of primitives) item.paint();
@@ -48,7 +134,12 @@ function drawInertiaFirstLaw(s) {
       const top = k * sim.finalHeight * s2;
       if (Math.abs(top - H) > 0.02) {
         segment([0, top, 0], [k * sim.finalHeight * c2 + 0.4, top, 0], '#b0643a', 1.2, true);
-        label([k * sim.finalHeight * c2 + 0.5, top - 0.3, 0], '最高點 h′ = ' + (sim.finalHeight * s2 * 100).toFixed(1) + ' cm', '#9a4f26', 10);
+        label(
+          [k * sim.finalHeight * c2 + 0.5, top - 0.3, 0],
+          '最高點 h′ = ' + (sim.finalHeight * s2 * 100).toFixed(1) + ' cm',
+          '#9a4f26',
+          10
+        );
       }
     }
     // 無摩擦時的理想到達處
@@ -56,7 +147,15 @@ function drawInertiaFirstLaw(s) {
       const X = k * sim.ideal * c2,
         Y = k * sim.ideal * s2;
       segment([X, Y, -w], [X, Y + 0.45, -w], '#4b7a4f', 2);
-      polygon([[X, Y + 0.45, -w], [X + 0.25, Y + 0.37, -w], [X, Y + 0.29, -w]], '#7fbf7f', '#4b7a4f');
+      polygon(
+        [
+          [X, Y + 0.45, -w],
+          [X + 0.25, Y + 0.37, -w],
+          [X, Y + 0.29, -w]
+        ],
+        '#7fbf7f',
+        '#4b7a4f'
+      );
       label([X, Y + 0.65, -w], '無摩擦：路程 h/sinθ₂ = ' + (sim.ideal * 100).toFixed(1) + ' cm', '#3d6b41', 10);
     } else
       label(
@@ -77,15 +176,14 @@ function drawInertiaFirstLaw(s) {
     center = [base[0] + nx * r, base[1] + ny * r, 0],
     color = p.body === 1 ? '#c8553d' : '#4a78b8';
   sphere(center, r, color);
-  const ang = p.body === 1 ? -s.spin : (left ? -run.th1 : run.th2);
+  const ang = p.body === 1 ? -s.spin : left ? -run.th1 : run.th2;
   segment(
     [center[0] - r * Math.cos(ang), center[1] - r * Math.sin(ang), r * 1.02],
     [center[0] + r * Math.cos(ang), center[1] + r * Math.sin(ang), r * 1.02],
     '#ffffff',
     2
   );
-  if (s.speed > 0.02)
-    arrow(center, [center[0] + 0.6 * s.vx, center[1] + 0.6 * s.vy, 0], quantityColors.velocity, 'v');
+  if (s.speed > 0.02) arrow(center, [center[0] + 0.6 * s.vx, center[1] + 0.6 * s.vy, 0], quantityColors.velocity, 'v');
   // 讀數
   const topY = Math.max(H, HR) + 1.05;
   label(

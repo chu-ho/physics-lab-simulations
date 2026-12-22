@@ -18,7 +18,12 @@
         Rp = (R * d.RV) / (R + d.RV),
         V = (E * Rp) / (R + Rp),
         ideal = E / 2;
-      return { reading: V, ideal, galv: V / d.RV, error: E > 0 ? (100 * (V - ideal)) / ideal : (100 * (Rp - R)) / (R + Rp) };
+      return {
+        reading: V,
+        ideal,
+        galv: V / d.RV,
+        error: E > 0 ? (100 * (V - ideal)) / ideal : (100 * (Rp - R)) / (R + Rp)
+      };
     }
     const R = load ?? p.loadA,
       I = E / (R + d.RA),

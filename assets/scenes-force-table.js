@@ -59,7 +59,10 @@ function drawForceTable(s) {
     if (!(f.F > 0)) return;
     // 繩：小環 → 滑輪頂 → 垂下到砝碼；繩長固定，小環遠離滑輪時砝碼上升
     const ringPhys = [s.ringX / 1000, s.ringY / 1000],
-      d = Math.hypot(R * Math.cos((f.theta * Math.PI) / 180) - ringPhys[0], R * Math.sin((f.theta * Math.PI) / 180) - ringPhys[1]),
+      d = Math.hypot(
+        R * Math.cos((f.theta * Math.PI) / 180) - ringPhys[0],
+        R * Math.sin((f.theta * Math.PI) / 180) - ringPhys[1]
+      ),
       hang = -1.3 + (d - R) * K,
       ox = (rim + 0.2 + pr) * cx,
       oz = (rim + 0.2 + pr) * cz;
@@ -67,7 +70,18 @@ function drawForceTable(s) {
     segment([ox, pc[1], oz], [ox, hang, oz], color, 1.6);
     const h = 0.15 + (masses[i] / 500) * 0.9;
     box([ox, hang - h / 2, oz], [0.32, h, 0.32], color);
-    label([ox + 0.5 * cx, hang - h - 0.25, oz + 0.5 * cz], (i === 2 && sim.auto ? '平衡力 ' : 'F' + (i + 1) + ' ') + masses[i].toFixed(0) + ' g · ' + f.F.toFixed(2) + ' N · ' + f.theta.toFixed(i === 2 && sim.auto ? 1 : 0) + '°', color, 11);
+    label(
+      [ox + 0.5 * cx, hang - h - 0.25, oz + 0.5 * cz],
+      (i === 2 && sim.auto ? '平衡力 ' : 'F' + (i + 1) + ' ') +
+        masses[i].toFixed(0) +
+        ' g · ' +
+        f.F.toFixed(2) +
+        ' N · ' +
+        f.theta.toFixed(i === 2 && sim.auto ? 1 : 0) +
+        '°',
+      color,
+      11
+    );
   });
   // 向量圖（桌面上方，1 N = 1.2 格）
   const mode = params.overlay,
@@ -107,8 +121,18 @@ function drawForceTable(s) {
   const balanced = s.netF < 0.005;
   label(
     [0, 0, rim + 1.9],
-    (sim.auto ? '自動模式 · 平衡力 ' + sim.equilibrant.F.toFixed(3) + ' N（' + (sim.equilibrant.mass * 1000).toFixed(0) + ' g）在 ' + sim.equilibrant.theta.toFixed(1) + '°' : '自訂模式 · 第三力 ' + params.m3 + ' g 在 ' + params.th3 + '°') +
-      ' · |ΣF| = ' + s.netF.toFixed(3) + ' N',
+    (sim.auto
+      ? '自動模式 · 平衡力 ' +
+        sim.equilibrant.F.toFixed(3) +
+        ' N（' +
+        (sim.equilibrant.mass * 1000).toFixed(0) +
+        ' g）在 ' +
+        sim.equilibrant.theta.toFixed(1) +
+        '°'
+      : '自訂模式 · 第三力 ' + params.m3 + ' g 在 ' + params.th3 + '°') +
+      ' · |ΣF| = ' +
+      s.netF.toFixed(3) +
+      ' N',
     '#2f4650',
     12
   );
@@ -116,7 +140,12 @@ function drawForceTable(s) {
     [0, 0, rim + 2.5],
     balanced
       ? '小環偏離中央 ' + s.offset.toFixed(2) + ' mm · 三力平衡'
-      : '小環偏離 ' + s.offset.toFixed(2) + ' mm（插銷限制 10 mm）· 合力指向 ' + s.netAngle.toFixed(0) + '°' + (s.pinForce > 1e-6 ? ' · 插銷正向力 ' + s.pinForce.toFixed(3) + ' N' : ''),
+      : '小環偏離 ' +
+          s.offset.toFixed(2) +
+          ' mm（插銷限制 10 mm）· 合力指向 ' +
+          s.netAngle.toFixed(0) +
+          '°' +
+          (s.pinForce > 1e-6 ? ' · 插銷正向力 ' + s.pinForce.toFixed(3) + ' N' : ''),
     balanced ? '#2f6a3c' : '#a15b36',
     11
   );

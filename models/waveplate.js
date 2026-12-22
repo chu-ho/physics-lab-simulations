@@ -55,8 +55,7 @@
   }
 
   const TOL = 0.005;
-  const stateType = (ratio, handed) =>
-    ratio < TOL ? 0 : ratio > 1 - TOL ? (handed > 0 ? 3 : 4) : handed > 0 ? 1 : 2;
+  const stateType = (ratio, handed) => (ratio < TOL ? 0 : ratio > 1 - TOL ? (handed > 0 ? 3 : 4) : handed > 0 ? 1 : 2);
   const TYPE_NAMES = ['線偏振', '橢圓偏振（逆時針）', '橢圓偏振（順時針）', '圓偏振（逆時針）', '圓偏振（順時針）'];
 
   M.register(
@@ -87,7 +86,8 @@
       '切換到 mode = 1，用石英 Δn = 0.0092、λ = 589 nm，找出讓 45° 線偏振變成圓偏振的最薄厚度。'
     ],
     p => {
-      const gamma = p.mode === 1 ? (2 * Math.PI * p.dn * p.thickness * 1e-6) / (p.wavelength * 1e-9) : 2 * Math.PI * p.retard,
+      const gamma =
+          p.mode === 1 ? (2 * Math.PI * p.dn * p.thickness * 1e-6) / (p.wavelength * 1e-9) : 2 * Math.PI * p.retard,
         lambdaNm = p.wavelength,
         thicknessUm = p.mode === 1 ? p.thickness : (p.retard * lambdaNm * 1e-3) / p.dn,
         J = jones(p.polarizer, p.fastAxis, gamma),

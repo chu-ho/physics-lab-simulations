@@ -42,27 +42,57 @@ function drawImpulseFt(s) {
   const cx = s.x;
   box([cx, 0.62, 0], [cartLen, 0.5, 0.7], '#d39a55');
   box([cx - 0.15, 0.95, 0], [cartLen * 0.6, 0.16, 0.5], '#b9814a');
-  for (const dx of [-cartLen / 3, cartLen / 3]) for (const z of [-0.36, 0.36]) ring([cx + dx, 0.3, z], 0.14, 'xy', '#33464c', 2.5);
+  for (const dx of [-cartLen / 3, cartLen / 3])
+    for (const z of [-0.36, 0.36]) ring([cx + dx, 0.3, z], 0.14, 'xy', '#33464c', 2.5);
   label([cx, -0.25, 0.4], 'm = ' + params.m.toFixed(2) + ' kg', '#5a3d1c', 11);
   // 速度與作用力（畫在滑車上方，避免和軌道重疊）
   if (Math.abs(s.velocity) > 1e-4)
-    arrow([cx, 1.65, 0], [cx + 1.6 * s.velocity, 1.65, 0], quantityColors.velocity, 'v = ' + s.velocity.toFixed(2) + ' m/s');
+    arrow(
+      [cx, 1.65, 0],
+      [cx + 1.6 * s.velocity, 1.65, 0],
+      quantityColors.velocity,
+      'v = ' + s.velocity.toFixed(2) + ' m/s'
+    );
   if (s.force > 1e-3) {
     const len = Math.min(2, 0.12 * s.force);
     arrow([cx + cartLen / 2, 0.62, 0.55], [cx + cartLen / 2 - len, 0.62, 0.55], quantityColors.force, 'F');
   }
   // 讀值看板
-  const phase = s.phase === 0 ? '接近中' : s.phase === 1 ? '接觸中（慢動作 ×' + sim.slow.toFixed(0) + '）' : '已分離，e = ' + sim.hit.restitution.toFixed(3);
-  label([0, 3.15, 0], phase + '　F = ' + s.force.toFixed(2) + ' N　∫F dt = ' + s.impulse.toFixed(3) + ' N·s', '#1f3d4a', 13);
+  const phase =
+    s.phase === 0
+      ? '接近中'
+      : s.phase === 1
+        ? '接觸中（慢動作 ×' + sim.slow.toFixed(0) + '）'
+        : '已分離，e = ' + sim.hit.restitution.toFixed(3);
+  label(
+    [0, 3.15, 0],
+    phase + '　F = ' + s.force.toFixed(2) + ' N　∫F dt = ' + s.impulse.toFixed(3) + ' N·s',
+    '#1f3d4a',
+    13
+  );
   label(
     [0, 2.75, 0],
-    'Δp = m(v − v₀) = ' + s.deltaP.toFixed(3) + ' kg·m/s　接觸 ' + (sim.hit.ts * 1000).toFixed(1) + ' ms　峰值 ' + sim.hit.peak.toFixed(2) + ' N',
+    'Δp = m(v − v₀) = ' +
+      s.deltaP.toFixed(3) +
+      ' kg·m/s　接觸 ' +
+      (sim.hit.ts * 1000).toFixed(1) +
+      ' ms　峰值 ' +
+      sim.hit.peak.toFixed(2) +
+      ' N',
     '#3f6f8f',
     11
   );
   label(
     [0, 2.4, 0],
-    '比較 k = ' + params.kCompare + ' N/m：接觸 ' + (sim.other.ts * 1000).toFixed(1) + ' ms、峰值 ' + sim.other.peak.toFixed(2) + ' N、衝量 ' + sim.other.impulse.toFixed(3) + ' N·s',
+    '比較 k = ' +
+      params.kCompare +
+      ' N/m：接觸 ' +
+      (sim.other.ts * 1000).toFixed(1) +
+      ' ms、峰值 ' +
+      sim.other.peak.toFixed(2) +
+      ' N、衝量 ' +
+      sim.other.impulse.toFixed(3) +
+      ' N·s',
     '#8a5a2b',
     11
   );

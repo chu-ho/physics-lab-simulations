@@ -56,7 +56,21 @@
       damp += w * c * v * v;
     }
     damp *= ts / (3 * N);
-    return { w0, wd, c, ts, decay, state, tPeak, peak, vSep, xSep, restitution: -vSep / v0, damp, impulse: m * (v0 - vSep) };
+    return {
+      w0,
+      wd,
+      c,
+      ts,
+      decay,
+      state,
+      tPeak,
+      peak,
+      vSep,
+      xSep,
+      restitution: -vSep / v0,
+      damp,
+      impulse: m * (v0 - vSep)
+    };
   }
   // 分離後無質量彈簧端在阻尼下回復：x = x_s e^{−(k/c)(t−t_s)}
   function tipAfter(k, c, xSep, dt) {
@@ -74,7 +88,11 @@
       P('zeta', '緩衝器阻尼比 ζ（0＝彈性碰撞）', 0, 0.6, 0.05, 0.1),
       { ...P('kCompare', '比較用緩衝器勁度（F–t 比較圖）', 100, 2000, 10, 1500, 'N/m'), preservePlayback: true }
     ],
-    [metric('force', '感測器讀數 F', 'N'), metric('impulse', '累積衝量 ∫F dt', 'N·s'), metric('momentum', '滑車動量 p', 'kg·m/s')],
+    [
+      metric('force', '感測器讀數 F', 'N'),
+      metric('impulse', '累積衝量 ∫F dt', 'N·s'),
+      metric('momentum', '滑車動量 p', 'kg·m/s')
+    ],
     'J = ∫F dt = 曲線下面積 = Δp · 無阻尼 t_c = π√(m/k)、F_max = v₀√(km) · 恢復係數 e = exp[−ζ(π − 2 asin ζ)/√(1−ζ²)] · 同一 Δp：軟緩衝器 t 長、F 小',
     '滑車在無摩擦軌道上以 v₀ 撞向固定在力感測器上的彈簧緩衝器。緩衝器視為無質量的彈簧（勁度 k）與阻尼器（阻尼比 ζ）並聯，感測器讀數 F = kx + cẋ；F 只能推不能拉，F 回到 0 的瞬間滑車與緩衝器分離（此時有阻尼的彈簧仍略被壓縮，之後自行回復）。接觸期間用欠阻尼簡諧運動的解析解，分離時間 ω_d t = π − 2 asin ζ。有阻尼時剛接觸瞬間 F 會由 0 跳到 cv₀（阻尼並聯模型的特性）。累積衝量與動量變化用滑車速度計算；驗證器另以數值積分 F(t) 比對。播放 12 秒：0–3 秒接近、3–9 秒以慢動作播放接觸過程、9–12 秒離開（離開與接近的實際時間相同，因此離開距離 = e × 接近距離）。圖表的「F–t 比較圖」橫軸是實際接觸時間（ms），同時畫出比較用緩衝器的曲線。場景 1 m = 12 格。',
     [

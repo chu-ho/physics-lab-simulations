@@ -48,7 +48,11 @@
       P('ambient', '環境（初始）溫度', 10, 35, 1, 20, '°C'),
       P('offTime', '關閉電流的時刻（180＝全程通電）', 10, 180, 10, 120, 's')
     ],
-    [metric('T', '水溫 T', '°C'), metric('electric', '電能 W = I²Rt', 'J'), metric('cEstimate', '由平均斜率推算的水比熱', 'J/(kg·K)')],
+    [
+      metric('T', '水溫 T', '°C'),
+      metric('electric', '電能 W = I²Rt', 'J'),
+      metric('cEstimate', '由平均斜率推算的水比熱', 'J/(kg·K)')
+    ],
     '(mc + C) dT/dt = I²R − k(T − T₀) · 無散熱：ΔT = I²Rt/(mc + C) · 散熱時 ΔT = (I²R/k)(1 − e^{−kt/(mc+C)}) · J = W/Q',
     '電阻絲電阻固定、電流恆定，電功率 P = I²R 全部變成熱。水、量熱器、攪拌棒與電阻絲隨時保持同溫（持續攪拌），整體熱容量 H = mc + C，水的比熱取 c = 4186 J/(kg·K)。與環境的熱交換用牛頓冷卻 k(T − T₀)，開始時水溫等於環境溫度 T₀；參數範圍內水溫最高約 89 °C，不考慮沸騰與蒸發。溫度—時間曲線用解析指數解：通電時 ΔT = (P/k)(1 − e^{−t/τ})，τ = H/k；關閉電流後 ΔT 以 e^{−(t − t關)/τ} 指數衰減；k = 0 時升溫為直線。推算值用「從開始到目前（或到關閉電流）」的平均斜率 ΔT/Δt：c推 = (P·t/ΔT − C)/m，熱功當量 J推 = W/Q（Q 以卡計，水 1 cal/(g·°C)、C 換算成 cal/K）；有散熱時 ΔT 偏小，推算值偏大。播放秒等於物理秒。',
     [
@@ -58,7 +62,8 @@
     ],
     p => {
       const sys = model(p),
-        events = sys.tOff < DURATION ? [{ t: sys.tOff, label: `關閉電流：ΔT = ${sys.at(sys.tOff).dT.toFixed(2)} °C` }] : [];
+        events =
+          sys.tOff < DURATION ? [{ t: sys.tOff, label: `關閉電流：ΔT = ${sys.at(sys.tOff).dT.toFixed(2)} °C` }] : [];
       return trajectory(
         DURATION,
         t => {
