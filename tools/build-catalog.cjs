@@ -2,7 +2,8 @@
 // 產生 assets/catalog.js：所有共用實驗的目錄資料（標題、分類、公式、探究問題）與按需載入所需的檔案清單。
 // 檔案清單 = 核心依賴（docs/routes.json modelDependencies）＋ 被引用的其他模型 ＋ 模型檔 ＋ 場景檔（含場景間引用）。
 // 用法：node tools/build-catalog.cjs        重新產生
-//       node tools/build-catalog.cjs --check 確認 assets/catalog.js 與目前的模型、場景一致
+//       node tools/build-catalog.cjs --check 確認 assets/catalog.js 與 HTML 的版本參數和目前檔案一致
+// 同時把 library.html、mechanics.html 引用的共用 js／css 蓋上內容雜湊 ?v=，不必手動改版本號。
 //       node tools/build-catalog.cjs --report 列出每個實驗的檔案
 const fs = require('node:fs');
 const path = require('node:path');
@@ -120,8 +121,8 @@ assert.deepEqual(orphans, [], 'scene files not reachable from any experiment: ' 
 
 // 按需檔的版本參數：內容雜湊前 8 碼（換行統一為 LF，Windows 與 Linux 結果相同）；檔案一改，catalog 就要重建。
 const crypto = require('node:crypto');
-const versions = Object.fromEntries([...used].sort().map(file =>
-  [file, crypto.createHash('sha256').update(read(file).replace(/\r\n/g, '\n')).digest('hex').slice(0, 8)]));
+const hash = file => crypto.createHash('sha256').update(read(file).replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
+const versions = Object.fromEntries([...used].sort().map(file => [file, hash(file)]));
 
 if (process.argv.includes('--report')) {
   for (const entry of catalog) console.log(entry.id.padEnd(28), entry.kind.padEnd(26), entry.files.join(' '));
@@ -136,4 +137,12 @@ const target = path.join(root, 'assets/catalog.js');
 if (process.argv.includes('--check')) {
   assert.equal(fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '', body, 'Run node tools/build-catalog.cjs');
 } else fs.writeFileSync(target, body);
+// 必須在 catalog.js 寫好之後，因為 catalog.js 本身也有版本參數。
+for (const page of ['library.html', 'mechanics.html']) {
+  const html = read(page);
+  const stamped = html.replace(/\b(src|href)="((?:assets\/[\w.-]+|mechanics-models)\.(?:js|css))(?:\?v=[^"]*)?"/g,
+    (match, attribute, file) => attribute + '="' + file + '?v=' + hash(file) + '"');
+  if (process.argv.includes('--check')) assert.ok(html === stamped, page + ' 的版本參數過時，請執行 node tools/build-catalog.cjs');
+  else if (html !== stamped) fs.writeFileSync(path.join(root, page), stamped);
+}
 console.log('PASS: catalog of ' + catalog.length + ' experiments, ' + used.size + ' on-demand files, ' + sceneFiles.length + ' scene files reachable.');
