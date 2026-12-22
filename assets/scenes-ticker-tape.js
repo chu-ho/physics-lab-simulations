@@ -116,7 +116,12 @@ function drawTickerTape(s) {
     lastS = (xa + xb) / 2;
     label([lastS, 0, stripZ - 0.55], (q.s * 100).toFixed(2) + ' cm', '#a15b36', 10);
   });
-  label([stripX0 + stripLen / 2 - 0.3, 0, stripZ + 0.95], '攤開的紙帶：每 5 點一個計數點，T = ' + tp.T.toFixed(3) + ' s', '#2f4650', 11);
+  label(
+    [stripX0 + stripLen / 2 - 0.3, 0, stripZ + 0.95],
+    '攤開的紙帶：每 5 點一個計數點，T = ' + tp.T.toFixed(3) + ' s',
+    '#2f4650',
+    11
+  );
   // 小圖
   if (showGraphs) {
     const tMax = Math.max(run.tEnd, 1e-6);
@@ -138,10 +143,16 @@ function drawTickerTape(s) {
     const xMax = Math.max(maxX * 100, 1);
     const PX = axes(panels.xt, xMax, 'x–t（計數點）', 'cm');
     for (let i = 0; i < 40; i++)
-      segment(PX((tMax * i) / 40, run.x((tMax * i) / 40) * 100), PX((tMax * (i + 1)) / 40, run.x((tMax * (i + 1)) / 40) * 100), '#b7c7c4', 1.2);
+      segment(
+        PX((tMax * i) / 40, run.x((tMax * i) / 40) * 100),
+        PX((tMax * (i + 1)) / 40, run.x((tMax * (i + 1)) / 40) * 100),
+        '#b7c7c4',
+        1.2
+      );
     for (const c of tp.counts) if (c.t <= tPhys + 1e-12) sphere(PX(c.t, c.x * 100), 0.05, '#1f2a30');
     // v–t：中點平均速度 + 真實 v + 擬合直線
-    const vMax = Math.max(0.1, ...tp.intervals.map(q => q.vBar), run.v0, run.v(Math.min(run.tEnd, run.tStop - 1e-12))) * 1.1;
+    const vMax =
+      Math.max(0.1, ...tp.intervals.map(q => q.vBar), run.v0, run.v(Math.min(run.tEnd, run.tStop - 1e-12))) * 1.1;
     const PV = axes(panels.vt, vMax, 'v–t（v̄ 標在區間中點）', 'm/s');
     segment(PV(0, run.v(0)), PV(Math.min(tMax, run.tStop), run.v(Math.min(tMax, run.tStop) - 1e-12)), '#b7c7c4', 1.2);
     for (const q of done) sphere(PV(q.tMid, q.vBar), 0.055, '#c0392b');
@@ -152,7 +163,9 @@ function drawTickerTape(s) {
     }
     label(
       [panels.vt[0], panels.vt[1] - ph / 2 - 0.4, graphZ],
-      fit.ok ? '紙帶 a = ' + fit.a.toFixed(3) + ' m/s² · 真值 ' + run.a.toFixed(3) + ' m/s²' : '真值 a = ' + run.a.toFixed(3) + ' m/s²（需兩段以上才可推算）',
+      fit.ok
+        ? '紙帶 a = ' + fit.a.toFixed(3) + ' m/s² · 真值 ' + run.a.toFixed(3) + ' m/s²'
+        : '真值 a = ' + run.a.toFixed(3) + ' m/s²（需兩段以上才可推算）',
       '#a15b36',
       11
     );
@@ -162,7 +175,19 @@ function drawTickerTape(s) {
     prev = done.at(-2);
   label(
     [-0.5, 3.95, graphZ],
-    't = ' + tPhys.toFixed(3) + ' s · 已打 ' + made.length + ' 點' + (last ? ' · 最新 s = ' + (last.s * 100).toFixed(2) + ' cm' : '') + (prev ? ' · Δs = ' + ((last.s - prev.s) * 100).toFixed(2) + ' cm（aT² = ' + (run.a * tp.T * tp.T * 100).toFixed(2) + ' cm）' : ''),
+    't = ' +
+      tPhys.toFixed(3) +
+      ' s · 已打 ' +
+      made.length +
+      ' 點' +
+      (last ? ' · 最新 s = ' + (last.s * 100).toFixed(2) + ' cm' : '') +
+      (prev
+        ? ' · Δs = ' +
+          ((last.s - prev.s) * 100).toFixed(2) +
+          ' cm（aT² = ' +
+          (run.a * tp.T * tp.T * 100).toFixed(2) +
+          ' cm）'
+        : ''),
     '#2f4650',
     11
   );

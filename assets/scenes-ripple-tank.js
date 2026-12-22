@@ -167,7 +167,12 @@ function drawRippleTank(s) {
       const hit = [x0, 0],
         len = 0.06;
       arrow(P(hit[0] - len, 0, 0.6), P(hit[0] - 0.006, 0, 0.6), '#2f6fb0', '');
-      arrow(P(hit[0] + 0.004 * c.kRef[0], 0.004 * c.kRef[1], 0.6), P(hit[0] + len * c.kRef[0], len * c.kRef[1], 0.6), '#b0532f', '');
+      arrow(
+        P(hit[0] + 0.004 * c.kRef[0], 0.004 * c.kRef[1], 0.6),
+        P(hit[0] + len * c.kRef[0], len * c.kRef[1], 0.6),
+        '#b0532f',
+        ''
+      );
       segment(P(hit[0], 0, 0.6), P(hit[0] + 0.05 * n[0], 0.05 * n[1], 0.6), '#46616a', 1.5, true);
       label(P(hit[0] + 0.055 * n[0], 0.055 * n[1], 0.6), '法線', '#46616a', 10);
       label(P(hit[0] - 0.035, -0.012, 0.6), '入射角 ' + params.angle + '°', '#2f6fb0', 11);
@@ -179,7 +184,12 @@ function drawRippleTank(s) {
     const ext = sim.HALF / Math.max(Math.abs(tdir[1]), 1e-9),
       sMax = Math.min(ext, sim.HALF / Math.max(Math.abs(tdir[0]), 1e-9));
     segment(P(-sMax * tdir[0], -sMax * tdir[1], 0.05), P(sMax * tdir[0], sMax * tdir[1], 0.05), '#41606a', 2, true);
-    label(P(0.6 * sMax * tdir[0] + 0.02 * n[0], 0.6 * sMax * tdir[1] + 0.02 * n[1], 0.7), '淺水區 h₂ = ' + params.h2 + ' cm', '#355f6b', 11);
+    label(
+      P(0.6 * sMax * tdir[0] + 0.02 * n[0], 0.6 * sMax * tdir[1] + 0.02 * n[1], 0.7),
+      '淺水區 h₂ = ' + params.h2 + ' cm',
+      '#355f6b',
+      11
+    );
     label(P(-0.06, 0.075, 0.7), '深水區 h₁ = ' + params.h1 + ' cm', '#355f6b', 11);
     if (showRays) {
       const k2 = [c.k2v[0] / c.k2, c.k2v[1] / c.k2],
@@ -248,9 +258,20 @@ function drawRippleTank(s) {
   );
   const second =
     c.mode === 1
-      ? 'λ₂ = ' + lam(c.lambda2) + '，v₂ = ' + (c.c2 * 100).toFixed(1) + ' cm/s · sinθ₁/sinθ₂ = ' + (params.angle > 0 ? (Math.sin(c.ang) / Math.sin(c.theta2)).toFixed(3) : '—') + '，v₁/v₂ = ' + (c.c1 / c.c2).toFixed(3)
+      ? 'λ₂ = ' +
+        lam(c.lambda2) +
+        '，v₂ = ' +
+        (c.c2 * 100).toFixed(1) +
+        ' cm/s · sinθ₁/sinθ₂ = ' +
+        (params.angle > 0 ? (Math.sin(c.ang) / Math.sin(c.theta2)).toFixed(3) : '—') +
+        '，v₁/v₂ = ' +
+        (c.c1 / c.c2).toFixed(3)
       : c.mode === 2
-        ? 'a/λ = ' + (c.a / c.lambda1).toFixed(2) + (c.lambda1 < c.a ? ' · sinθ = λ/a = ' + (c.lambda1 / c.a).toFixed(3) : ' · 縫寬小於波長：沒有暗紋，波向各方向擴散')
+        ? 'a/λ = ' +
+          (c.a / c.lambda1).toFixed(2) +
+          (c.lambda1 < c.a
+            ? ' · sinθ = λ/a = ' + (c.lambda1 / c.a).toFixed(3)
+            : ' · 縫寬小於波長：沒有暗紋，波向各方向擴散')
         : c.mode === 0
           ? '反射角 = 入射角；反射波以鏡像點為波源'
           : '次波半徑 = vT = λ；所有次波的包絡就是下一個波前';

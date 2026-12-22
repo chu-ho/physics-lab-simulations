@@ -90,7 +90,15 @@
           moving = r.moves && tau < stop,
           tt = Math.min(tau, stop),
           disp = r.moves ? 0.5 * r.a * tt * tt : 0;
-        return { i, r, tau, moving, disp, v: moving ? r.a * tt : 0, gatePassed: r.moves && tau >= r.tGate && r.tGate <= T.run };
+        return {
+          i,
+          r,
+          tau,
+          moving,
+          disp,
+          v: moving ? r.a * tt : 0,
+          gatePassed: r.moves && tau >= r.tGate && r.tGate <= T.run
+        };
       };
       return trajectory(
         duration,

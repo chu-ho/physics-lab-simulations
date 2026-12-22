@@ -86,7 +86,11 @@
       P('noise', '讀數雜訊標準差（V 以 mV、I 以 mA 計）', 0, 20, 1, 0),
       P('seed', '雜訊種子', 1, 20, 1, 1)
     ],
-    [metric('V', '伏特計讀數 V', 'V'), metric('fitEmf', '擬合截距 ε（至少兩點）', 'V'), metric('fitR', '擬合 r = −斜率（至少兩點）', 'Ω')],
+    [
+      metric('V', '伏特計讀數 V', 'V'),
+      metric('fitEmf', '擬合截距 ε（至少兩點）', 'V'),
+      metric('fitR', '擬合 r = −斜率（至少兩點）', 'Ω')
+    ],
     'V = ε − Ir · 最小平方：斜率 = (nΣIV − ΣIΣV)/(nΣI² − (ΣI)²) = −r，截距 = ε · 伏特計直接跨電池：ε′ = εR_V/(R_V + r)、r′ = r∥R_V · 安培計緊鄰電池：ε′ = ε、r′ = r + R_A',
     '電池以理想電動勢 ε 串聯內電阻 r 表示，導線理想、電阻不隨溫度改變。滑線變阻器由最大電阻等速調到 0.5 Ω（避免短路），共記錄 n 組讀數，第 k 組在 t = 9k/(n−1) 秒記下，播放時點逐一出現。理想電表：伏特計不分流、安培計無壓降。接法 1：伏特計直接跨在電池兩端，安培計與變阻器串聯在外側，安培計量不到伏特計分走的電流，擬合結果 ε、r 都偏小；接法 2：安培計緊鄰電池、伏特計跨在電池與安培計兩端，量到的電壓多扣了安培計壓降，ε 正確但 r 偏大（多了 R_A）。雜訊為固定種子的常態分布，同一組參數與種子結果完全可重現；雜訊只加在記錄的資料點上，目前讀值顯示無雜訊值。擬合需至少兩點，之前顯示 0。',
     [
@@ -101,7 +105,14 @@
           const t = (LAST * k) / (n - 1),
             R = rheostat(p, t),
             q = readings(p, R);
-          return { t, R, V: q.V + (p.noise / 1000) * noise[2 * k], I: q.I + (p.noise / 1000) * noise[2 * k + 1], trueV: q.V, trueI: q.I };
+          return {
+            t,
+            R,
+            V: q.V + (p.noise / 1000) * noise[2 * k],
+            I: q.I + (p.noise / 1000) * noise[2 * k + 1],
+            trueV: q.V,
+            trueI: q.I
+          };
         }),
         full = fit(points),
         expect = apparent(p),
@@ -135,7 +146,10 @@
           apparent: expect,
           connection: CONNECTIONS[p.conn],
           Imax,
-          events: points.map((q, k) => ({ t: q.t, label: `記錄第 ${k + 1} 點：I = ${q.I.toFixed(3)} A、V = ${q.V.toFixed(3)} V` })),
+          events: points.map((q, k) => ({
+            t: q.t,
+            label: `記錄第 ${k + 1} 點：I = ${q.I.toFixed(3)} A、V = ${q.V.toFixed(3)} V`
+          })),
           positionPlot: {
             key: 'I',
             label: '安培計讀數 I',

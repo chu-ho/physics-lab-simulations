@@ -89,7 +89,8 @@
       const T = exactPeriod(theta0, c.omega0),
         events = [];
       if (p.zeta === 0 && Number.isFinite(T) && theta0 > 0)
-        for (let n = 1; n * T <= DURATION; n++) events.push({ t: n * T, label: `第 ${n} 個週期（T = ${T.toFixed(3)} s）` });
+        for (let n = 1; n * T <= DURATION; n++)
+          events.push({ t: n * T, label: `第 ${n} 個週期（T = ${T.toFixed(3)} s）` });
       return Object.assign(sim, {
         parts: c,
         period: T,

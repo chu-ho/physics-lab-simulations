@@ -67,7 +67,10 @@ function drawTuningForkResonance(s) {
   bar(0, s.total, '#5b8c5a', '總能');
   label(
     [0, -0.1, 1.45],
-    '能量往返週期 2π/(Ω₊−Ω₋) = ' + c.exchange.toFixed(2) + ' s' + (Math.abs(c.w1 - c.w2) > 1e-9 ? '，失諧 ' + (c.w1 / (2 * Math.PI) - c.f2).toFixed(2) + ' Hz' : '，兩音叉同頻'),
+    '能量往返週期 2π/(Ω₊−Ω₋) = ' +
+      c.exchange.toFixed(2) +
+      ' s' +
+      (Math.abs(c.w1 - c.w2) > 1e-9 ? '，失諧 ' + (c.w1 / (2 * Math.PI) - c.f2).toFixed(2) + ' Hz' : '，兩音叉同頻'),
     '#3f5f6b',
     11
   );

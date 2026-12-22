@@ -7,7 +7,16 @@ function drawEnergyForms(s) {
     ropeX = cx + rDrum,
     E0 = simulation.E0;
   // 地板先畫並 flush，避免蓋住上面的物件
-  polygon([[-5.2, 0, -2], [3.2, 0, -2], [3.2, 0, 1.4], [-5.2, 0, 1.4]], '#dfe7e4', '#b7c7c4');
+  polygon(
+    [
+      [-5.2, 0, -2],
+      [3.2, 0, -2],
+      [3.2, 0, 1.4],
+      [-5.2, 0, 1.4]
+    ],
+    '#dfe7e4',
+    '#b7c7c4'
+  );
   primitives.sort((a, b) => b.depth - a.depth);
   for (const item of primitives) item.paint();
   primitives = [];
@@ -30,7 +39,13 @@ function drawEnergyForms(s) {
   box([ropeX, wy, 0], [side, side, side], '#b5643f');
   label([ropeX + 1.0, wy, 0], 'm = ' + params.m + ' kg', '#8a3f22', 11);
   label([ropeX + 1.1, wy - 0.38, 0], 'v = ' + s.v.toFixed(2) + ' m/s', quantityColors.velocity, 10);
-  segment([ropeX + 0.45, 0.25 + params.h * simulation.scaleY, 0], [ropeX + 0.75, 0.25 + params.h * simulation.scaleY, 0], '#7f8d96', 1, true);
+  segment(
+    [ropeX + 0.45, 0.25 + params.h * simulation.scaleY, 0],
+    [ropeX + 0.75, 0.25 + params.h * simulation.scaleY, 0],
+    '#7f8d96',
+    1,
+    true
+  );
   label([ropeX + 1.25, 0.15 + params.h * simulation.scaleY, 0], '起點 h = ' + params.h + ' m', '#7f8d96', 9, true);
   // 燈泡：亮度依電功率（相對終端功率）
   const bulb = [-0.7, top - 0.3, -1.05],
@@ -46,7 +61,12 @@ function drawEnergyForms(s) {
       const a = (k * Math.PI) / 4,
         r1 = 0.42,
         r2 = 0.42 + 0.45 * glow;
-      segment([bulb[0] + r1 * Math.cos(a), bulb[1] + r1 * Math.sin(a), bulb[2]], [bulb[0] + r2 * Math.cos(a), bulb[1] + r2 * Math.sin(a), bulb[2]], '#e2a33a', 2);
+      segment(
+        [bulb[0] + r1 * Math.cos(a), bulb[1] + r1 * Math.sin(a), bulb[2]],
+        [bulb[0] + r2 * Math.cos(a), bulb[1] + r2 * Math.sin(a), bulb[2]],
+        '#e2a33a',
+        2
+      );
     }
   label([bulb[0], bulb[1] + 0.95, bulb[2]], '燈泡 ' + params.RL + ' Ω · ' + s.Pe.toFixed(1) + ' W', '#9a6a06', 11);
   // 導線

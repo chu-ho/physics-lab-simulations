@@ -66,7 +66,12 @@ function drawDipoleTorque(s) {
   for (let i = 1; i <= arcN; i++) {
     const a0 = (th * (i - 1)) / arcN,
       a1 = (th * i) / arcN;
-    segment(at3(arcR * Math.cos(a0), arcR * Math.sin(a0), 0.12), at3(arcR * Math.cos(a1), arcR * Math.sin(a1), 0.12), '#6a4ca0', 1);
+    segment(
+      at3(arcR * Math.cos(a0), arcR * Math.sin(a0), 0.12),
+      at3(arcR * Math.cos(a1), arcR * Math.sin(a1), 0.12),
+      '#6a4ca0',
+      1
+    );
   }
   segment(at3(0, 0, 0.12), at3(2.2, 0, 0.12), '#6a4ca0', 1, true);
   label(at3(arcR + 1.2, 0.9), 'θ = ' + s.thetaDeg.toFixed(1) + '°', '#5a3f8a', 11);
@@ -76,7 +81,7 @@ function drawDipoleTorque(s) {
       r = 0.9,
       pts = [];
     for (let i = 0; i <= 10; i++) {
-      const a = th + Math.PI / 2 + (dir * (i - 5) * 0.12);
+      const a = th + Math.PI / 2 + dir * (i - 5) * 0.12;
       pts.push(at3(r * Math.cos(a), r * Math.sin(a), 0.2));
     }
     for (let i = 1; i < pts.length - 1; i++) segment(pts[i - 1], pts[i], '#a8291f', 2);
@@ -98,7 +103,12 @@ function drawDipoleTorque(s) {
   }
   label(
     at3(0, -Ymax - 1),
-    '淨力 = 0 · τ = ' + s.torque.toFixed(3) + ' μN·m · U = ' + s.U.toFixed(3) + ' μJ · 小角度週期 ' + (Number.isFinite(sim.smallPeriod) ? sim.smallPeriod.toFixed(3) + ' s' : '—'),
+    '淨力 = 0 · τ = ' +
+      s.torque.toFixed(3) +
+      ' μN·m · U = ' +
+      s.U.toFixed(3) +
+      ' μJ · 小角度週期 ' +
+      (Number.isFinite(sim.smallPeriod) ? sim.smallPeriod.toFixed(3) + ' s' : '—'),
     '#365464',
     11
   );

@@ -6,8 +6,8 @@
     "test": "node tests/verify-all.cjs",
     "check": "node tools/build-catalog.cjs --check && node tools/check-context.cjs",
     "build": "node tools/build-catalog.cjs",
-    "format": "prettier --write \"assets/**/*.{js,css}\" \"models/**/*.js\" mechanics-models.js",
-    "format:check": "prettier --check \"assets/**/*.{js,css}\" \"models/**/*.js\" mechanics-models.js",
+    "format": "npx --yes prettier@3.3.3 --write \"assets/**/*.{js,css}\" \"models/**/*.js\" mechanics-models.js",
+    "format:check": "npx --yes prettier@3.3.3 --check \"assets/**/*.{js,css}\" \"models/**/*.js\" mechanics-models.js",
     "preview": "node tools/render-previews.cjs"
   },
   "engines": {

@@ -11,7 +11,12 @@ function internalResMeter(c, fraction, name, reading) {
   dial.push(pivot);
   polygon(dial, '#f7f2e6', '#9a8a70');
   const a = Math.PI * (0.82 - 0.64 * Math.min(1, Math.max(0, fraction)));
-  segment([pivot[0], pivot[1], pivot[2] + 0.01], [pivot[0] + 0.36 * Math.cos(a), pivot[1] + 0.42 * Math.sin(a), pivot[2] + 0.01], '#a8291f', 2);
+  segment(
+    [pivot[0], pivot[1], pivot[2] + 0.01],
+    [pivot[0] + 0.36 * Math.cos(a), pivot[1] + 0.42 * Math.sin(a), pivot[2] + 0.01],
+    '#a8291f',
+    2
+  );
   label([c[0], c[1] + 0.62, c[2]], name + ' ' + reading, '#80533d', 11);
 }
 function drawInternalResistance(s) {
@@ -55,7 +60,13 @@ function drawInternalResistance(s) {
   const Iend = Math.min(Imax, p.r > 0 ? p.emf / p.r : Imax);
   segment(gp(0, p.emf), gp(Iend, p.emf - p.r * Iend), '#5f8fc0', 1.5, true);
   // 已記錄的點與目前擬合直線
-  for (const q of sim.points) if (q.t <= t + 1e-9) sphere(gp(q.I, q.V).map((v, i) => (i === 2 ? v + 0.08 : v)), 0.11, '#cf7632');
+  for (const q of sim.points)
+    if (q.t <= t + 1e-9)
+      sphere(
+        gp(q.I, q.V).map((v, i) => (i === 2 ? v + 0.08 : v)),
+        0.11,
+        '#cf7632'
+      );
   if (s.count >= 2) {
     const Ia = 0,
       Ib = Imax,
@@ -112,7 +123,9 @@ function drawInternalResistance(s) {
   label([-2.5, 4.3, 0], '接法：' + sim.connection, ink, 12);
   label(
     [-2.0, 3.85, 0],
-    s.count >= 2 ? '擬合（' + s.count + ' 點）：ε = ' + s.fitEmf.toFixed(3) + ' V · r = ' + s.fitR.toFixed(3) + ' Ω' : '已記錄 ' + s.count + ' 點，至少兩點才能擬合',
+    s.count >= 2
+      ? '擬合（' + s.count + ' 點）：ε = ' + s.fitEmf.toFixed(3) + ' V · r = ' + s.fitR.toFixed(3) + ' Ω'
+      : '已記錄 ' + s.count + ' 點，至少兩點才能擬合',
     '#a15b36',
     12
   );

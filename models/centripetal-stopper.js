@@ -16,7 +16,20 @@
       omega = Math.sqrt(T / (m * L)), // T sinφ = mω²(L sinφ) ⇒ T = mω²L，與 φ 無關
       period = (2 * Math.PI) / omega,
       radius = L * Math.sin(phi);
-    return { valid: true, m, Mh, L, T, cosPhi, phi, omega, period, radius, speed: omega * radius, centripetal: T * Math.sin(phi) };
+    return {
+      valid: true,
+      m,
+      Mh,
+      L,
+      T,
+      cosPhi,
+      phi,
+      omega,
+      period,
+      radius,
+      speed: omega * radius,
+      centripetal: T * Math.sin(phi)
+    };
   }
   M.register(
     'centripetal-stopper',
@@ -29,7 +42,11 @@
       P('L', '繩長 L（管口到橡皮塞）', 0.2, 1, 0.05, 0.6, 'm'),
       { ...P('forces', '顯示力與向心力分量', 0, 1, 1, 1), visual: true }
     ],
-    [metric('period', '週期 P', 's'), metric('coneAngle', '繩與鉛直夾角 φ', '°'), metric('radius', '轉動半徑 r = L sinφ', 'cm')],
+    [
+      metric('period', '週期 P', 's'),
+      metric('coneAngle', '繩與鉛直夾角 φ', '°'),
+      metric('radius', '轉動半徑 r = L sinφ', 'cm')
+    ],
     'T = Mg · 水平：T sinφ = mω²(L sinφ) ⇒ T = mω²L（與 φ 無關） · 鉛直：T cosφ = mg ⇒ cosφ = m/M · P = 2π√(mL/(Mg))',
     '繩穿過光滑玻璃管，管與繩之間無摩擦，管口固定不動；重物 M 靜止，所以繩張力 T = Mg。繩質量與空氣阻力忽略，橡皮塞視為質點，做等速圓周運動。繩與鉛直方向夾角 φ 由 cosφ = m/M 決定，圓周在管口下方 L cosφ 的水平面上，半徑 r = L sinφ。張力的水平分量 T sinφ 就是向心力；因為半徑也帶 sinφ，T = mω²L 對任何 φ 都成立，課本「水平轉動」只是 M ≫ m、φ 接近 90° 的近似。M ≤ m 時張力不足以支撐橡皮塞的重量，無法穩定轉動，模擬只顯示提示，不播放轉動。若週期短於 0.6 s，畫面放慢播放，讀值仍為實際值。',
     [
@@ -117,7 +134,10 @@
           events,
           hidePrimary: true,
           hideGrid: () => true,
-          bounds: { min: [-Math.max(R, 1) - 0.6, 0, -Math.max(R, 1) - 0.6], max: [Math.max(R, 1) + 0.6, TOP + 1.2, Math.max(R, 1) + 0.6] },
+          bounds: {
+            min: [-Math.max(R, 1) - 0.6, 0, -Math.max(R, 1) - 0.6],
+            max: [Math.max(R, 1) + 0.6, TOP + 1.2, Math.max(R, 1) + 0.6]
+          },
           scaleNote: '1 m 畫成 3 格' + (slow > 1 ? `；週期太短，畫面放慢 ${slow} 倍播放。` : '。'),
           endLabel: `完成 ${REV} 圈`
         }

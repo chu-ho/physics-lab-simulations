@@ -59,7 +59,8 @@ function vmDrawCaliper(s) {
       hit = j === r.k,
       len = j % labelEvery === 0 ? 0.16 : 0.09;
     segment([x, 0.53, 0.135], [x, 0.53 - len, 0.135], hit ? '#d0342c' : '#24343a', hit ? 2 : 1);
-    if (j % (labelEvery * (N === 50 ? 2 : 1)) === 0) label([x, 0.12, 0.135], String(j / labelEvery), '#24343a', 9, true);
+    if (j % (labelEvery * (N === 50 ? 2 : 1)) === 0)
+      label([x, 0.12, 0.135], String(j / labelEvery), '#24343a', 9, true);
   }
   if (r.k > 0 || zeroMm % 1 !== 0) segment([X(r.main + r.k), 0.8, 0.07], [X(r.main + r.k), 0.6, 0.07], '#d0342c', 2);
   sphere([X(zeroMm), 0.56, 0.14], 0.035, '#d0342c');
@@ -99,13 +100,34 @@ function vmDrawCaliper(s) {
   const fix = v => v.toFixed(2);
   label(
     [0, 1.55, 0],
-    '主尺 ' + r.main + ' mm + ' + r.k + ' × ' + (1 / N).toFixed(2) + ' mm = 讀數 ' + fix(r.reading) + ' mm（' + N + ' 分度，精度 ' + (1 / N).toFixed(2) + ' mm）',
+    '主尺 ' +
+      r.main +
+      ' mm + ' +
+      r.k +
+      ' × ' +
+      (1 / N).toFixed(2) +
+      ' mm = 讀數 ' +
+      fix(r.reading) +
+      ' mm（' +
+      N +
+      ' 分度，精度 ' +
+      (1 / N).toFixed(2) +
+      ' mm）',
     '#2f4650',
     12
   );
   label(
     [0, 1.22, 0],
-    '修正後 = ' + fix(r.reading) + ' − (' + e.toFixed(3) + ') = ' + (r.reading - e).toFixed(3) + ' mm · 真值 ' + L.toFixed(4) + ' mm' + (t >= simulation.events[0].t - 1e-9 ? ' · 已夾緊' : ' · 夾緊中'),
+    '修正後 = ' +
+      fix(r.reading) +
+      ' − (' +
+      e.toFixed(3) +
+      ') = ' +
+      (r.reading - e).toFixed(3) +
+      ' mm · 真值 ' +
+      L.toFixed(4) +
+      ' mm' +
+      (t >= simulation.events[0].t - 1e-9 ? ' · 已夾緊' : ' · 夾緊中'),
     '#a15b36',
     11
   );
@@ -186,7 +208,13 @@ function vmDrawMicrometer(s) {
     const cy = 3.55,
       m = 0.9,
       px = mm => 0.4 + (mm - readMm) * m;
-    vmPanel(0, cy, 6.4, 1.9, '放大：套管讀 ' + r.sleeveMm.toFixed(1) + ' mm，參考線對準套筒 ' + r.thimbleDiv.toFixed(1) + ' 格');
+    vmPanel(
+      0,
+      cy,
+      6.4,
+      1.9,
+      '放大：套管讀 ' + r.sleeveMm.toFixed(1) + ' mm，參考線對準套筒 ' + r.thimbleDiv.toFixed(1) + ' 格'
+    );
     vmFlush();
     segment([-3, cy, 0], [0.4, cy, 0], '#24343a', 1.2);
     for (let i = Math.ceil((readMm - 3.6) * 2); i <= Math.floor(readMm * 2); i++) {
@@ -210,13 +238,29 @@ function vmDrawMicrometer(s) {
   }
   label(
     [0, -1.0, 0],
-    '套管 ' + r.sleeveMm.toFixed(1) + ' mm + ' + r.thimbleDiv.toFixed(1) + ' 格 × 0.01 mm = 讀數 ' + r.reading.toFixed(3) + ' mm' + (r.halfShown ? '（已露出半毫米刻線）' : ''),
+    '套管 ' +
+      r.sleeveMm.toFixed(1) +
+      ' mm + ' +
+      r.thimbleDiv.toFixed(1) +
+      ' 格 × 0.01 mm = 讀數 ' +
+      r.reading.toFixed(3) +
+      ' mm' +
+      (r.halfShown ? '（已露出半毫米刻線）' : ''),
     '#2f4650',
     12
   );
   label(
     [0, -1.4, 0],
-    '修正後 = ' + r.reading.toFixed(3) + ' − (' + e.toFixed(3) + ') = ' + (r.reading - e).toFixed(3) + ' mm · 真值 ' + L.toFixed(4) + ' mm' + (t >= simulation.events[0].t - 1e-9 ? ' · 已夾緊' : ' · 旋進中'),
+    '修正後 = ' +
+      r.reading.toFixed(3) +
+      ' − (' +
+      e.toFixed(3) +
+      ') = ' +
+      (r.reading - e).toFixed(3) +
+      ' mm · 真值 ' +
+      L.toFixed(4) +
+      ' mm' +
+      (t >= simulation.events[0].t - 1e-9 ? ' · 已夾緊' : ' · 旋進中'),
     '#a15b36',
     11
   );

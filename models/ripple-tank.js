@@ -120,8 +120,33 @@
     const theta2 = Math.atan2(Math.abs(kt), kn2);
     const darkAngle = lambda1 < a ? Math.asin(lambda1 / a) : Math.PI / 2;
     return {
-      mode, f, omega, h1, h2, k1, k2, c1, c2, lambda1, lambda2, ang, a, N, slitZ, nB, kRef, nI, tI, k2v,
-      refAngle, theta2, darkAngle, field, slitAmplitude, slitDistance, huygens
+      mode,
+      f,
+      omega,
+      h1,
+      h2,
+      k1,
+      k2,
+      c1,
+      c2,
+      lambda1,
+      lambda2,
+      ang,
+      a,
+      N,
+      slitZ,
+      nB,
+      kRef,
+      nI,
+      tI,
+      k2v,
+      refAngle,
+      theta2,
+      darkAngle,
+      field,
+      slitAmplitude,
+      slitDistance,
+      huygens
     };
   }
   const PROBES = [
@@ -173,7 +198,8 @@
       if (c.mode === 3) events.push({ t: SLOW * T, label: '一個週期後：次波包絡形成新波前' });
       for (const ev of events) ev.t = Math.max(0, Math.min(duration, ev.t));
       const keyAngle = [c.refAngle, c.theta2, c.darkAngle, 0][c.mode] * (180 / Math.PI);
-      const sinRatio = c.mode === 1 && c.ang > 0 ? Math.sin(c.ang) / Math.sin(c.theta2) : c.mode === 1 ? c.c1 / c.c2 : 0;
+      const sinRatio =
+        c.mode === 1 && c.ang > 0 ? Math.sin(c.ang) / Math.sin(c.theta2) : c.mode === 1 ? c.c1 / c.c2 : 0;
       return trajectory(
         duration,
         t => {

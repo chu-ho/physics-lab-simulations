@@ -44,7 +44,14 @@
     const intervals = [];
     for (let i = 0; i + 1 < counts.length; i++) {
       const s = counts[i + 1].x - counts[i].x;
-      intervals.push({ i, tStart: counts[i].t, tEnd: counts[i + 1].t, tMid: (counts[i].t + counts[i + 1].t) / 2, s, vBar: s / T });
+      intervals.push({
+        i,
+        tStart: counts[i].t,
+        tEnd: counts[i + 1].t,
+        tMid: (counts[i].t + counts[i + 1].t) / 2,
+        s,
+        vBar: s / T
+      });
     }
     // 只用滑車停止前的區間求加速度
     const prefix = [{ n: 0, St: 0, Sv: 0, Stt: 0, Stv: 0 }];
@@ -53,7 +60,13 @@
       const use = q.tEnd <= run.tStop + 1e-12;
       prefix.push(
         use
-          ? { n: last.n + 1, St: last.St + q.tMid, Sv: last.Sv + q.vBar, Stt: last.Stt + q.tMid * q.tMid, Stv: last.Stv + q.tMid * q.vBar }
+          ? {
+              n: last.n + 1,
+              St: last.St + q.tMid,
+              Sv: last.Sv + q.vBar,
+              Stt: last.Stt + q.tMid * q.tMid,
+              Stv: last.Stv + q.tMid * q.vBar
+            }
           : last
       );
     }

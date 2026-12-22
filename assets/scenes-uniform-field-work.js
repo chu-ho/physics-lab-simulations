@@ -56,7 +56,14 @@ function drawUniformFieldWork(s) {
   // 讀數與比較表
   label(
     at3(0, d + 2.4),
-    sim.pathName + ' · W電 = ' + s.workField.toFixed(2) + ' nJ · ΔU = ' + s.deltaU.toFixed(2) + ' nJ · E = ' + sim.E.toFixed(0) + ' V/m',
+    sim.pathName +
+      ' · W電 = ' +
+      s.workField.toFixed(2) +
+      ' nJ · ΔU = ' +
+      s.deltaU.toFixed(2) +
+      ' nJ · E = ' +
+      sim.E.toFixed(0) +
+      ' V/m',
     '#365464',
     12
   );
@@ -68,7 +75,10 @@ function drawUniformFieldWork(s) {
   );
   label(
     at3(0, -3.6),
-    'q(V_A − V_B) = ' + (p.q * (sim.VA - sim.VB)).toFixed(2) + ' nJ' + (sim.closed ? ' · 閉合路徑回到 A 後淨作功 0' : ''),
+    'q(V_A − V_B) = ' +
+      (p.q * (sim.VA - sim.VB)).toFixed(2) +
+      ' nJ' +
+      (sim.closed ? ' · 閉合路徑回到 A 後淨作功 0' : ''),
     '#5b6f76',
     11
   );

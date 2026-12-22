@@ -49,7 +49,7 @@
     }
     return { T, mu, v, omega, kappa, U, ampMax, xMax, nIndex: (2 * L * f) / v, lambda: v / f };
   }
-  const resonanceMass = (n, f, L, muGram) => ((((2 * L * f) / n) ** 2 * muGram) / G);
+  const resonanceMass = (n, f, L, muGram) => (((2 * L * f) / n) ** 2 * muGram) / G;
   M.register(
     'melde-string',
     'Melde 弦振動：張力與駐波',
@@ -91,8 +91,12 @@
         if (scan) {
           if (Mn < SCAN_MIN) break;
           if (Mn <= SCAN_MAX)
-            events.push({ t: (SCAN_T * Math.log(Mn / SCAN_MIN)) / Math.log(SCAN_MAX / SCAN_MIN), label: `n = ${n} 共振：M = ${Mn.toFixed(1)} g（n√M = ${(n * Math.sqrt(Mn)).toFixed(1)}）` });
-        } else if (Math.abs(Mn - p.M) / Mn < 0.02) events.push({ t: 0, label: `接近第 ${n} 共振（M_${n} = ${Mn.toFixed(1)} g）：${n} 個腹` });
+            events.push({
+              t: (SCAN_T * Math.log(Mn / SCAN_MIN)) / Math.log(SCAN_MAX / SCAN_MIN),
+              label: `n = ${n} 共振：M = ${Mn.toFixed(1)} g（n√M = ${(n * Math.sqrt(Mn)).toFixed(1)}）`
+            });
+        } else if (Math.abs(Mn - p.M) / Mn < 0.02)
+          events.push({ t: 0, label: `接近第 ${n} 共振（M_${n} = ${Mn.toFixed(1)} g）：${n} 個腹` });
       }
       events.sort((a, b) => a.t - b.t);
       return trajectory(

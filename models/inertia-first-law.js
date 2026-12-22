@@ -61,7 +61,12 @@
       cands.sort((x, y) => x.tau - y.tau);
       let ev = cands[0] || { tau: Infinity, kind: 'none' };
       // 同時到達靜止與邊界時，以靜止優先（無摩擦回到同高）
-      if (cands.length > 1 && cands[0].kind !== 'rest' && cands[1].kind === 'rest' && cands[1].tau - cands[0].tau < 1e-9)
+      if (
+        cands.length > 1 &&
+        cands[0].kind !== 'rest' &&
+        cands[1].kind === 'rest' &&
+        cands[1].tau - cands[0].tau < 1e-9
+      )
         ev = cands[1];
       let tau = ev.tau,
         kind = ev.kind;
@@ -90,7 +95,8 @@
       const tt = Math.max(0, time);
       let lo = 0,
         hi = segs.length - 1;
-      if (!segs.length || tt >= t) return { s, v: status === 'exit' || status === 'cap' ? v : 0, side: s < 0 ? 'L' : 'R' };
+      if (!segs.length || tt >= t)
+        return { s, v: status === 'exit' || status === 'cap' ? v : 0, side: s < 0 ? 'L' : 'R' };
       while (lo < hi) {
         const mid = (lo + hi + 1) >> 1;
         if (segs[mid].t0 <= tt) lo = mid;
@@ -149,7 +155,10 @@
             label: `右側最高點：h′ = ${(100 * sTop * Math.sin(run.th2)).toFixed(1)} cm，沿斜面 ${(100 * sTop).toFixed(1)} cm`
           });
         } else if (g.kind === 'exit') {
-          events.push({ t: end * SLOW, label: `到達軌道末端：v = ${Math.abs(g.v0 + g.a * g.dur).toFixed(2)} m/s，仍在前進` });
+          events.push({
+            t: end * SLOW,
+            label: `到達軌道末端：v = ${Math.abs(g.v0 + g.a * g.dur).toFixed(2)} m/s，仍在前進`
+          });
         }
       }
       if (!run.segs.length) events.push({ t: 0, label: '阻力過大：重力沿斜面分量不足以讓小球起動' });

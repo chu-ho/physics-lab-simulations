@@ -47,7 +47,7 @@
       cosi = -dot2(d, N),
       eta = n1 / n2,
       k = 1 - eta * eta * (1 - cosi * cosi),
-          angle = Math.atan2(Math.abs(crossz(d, N)), cosi);
+      angle = Math.atan2(Math.abs(crossz(d, N)), cosi);
     if (k < 0) return { tir: true, dir: [d[0] + 2 * cosi * N[0], d[1] + 2 * cosi * N[1]], cosi, angle };
     const c = eta * cosi - Math.sqrt(k);
     return { tir: false, dir: [eta * d[0] + c * N[0], eta * d[1] + c * N[1]], cosi, angle };

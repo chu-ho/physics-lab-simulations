@@ -65,7 +65,7 @@
       g = em;
       em = k + em;
     }
-    return (Math.PI / 2) * (ss + cc * em) / (em * (em + pp));
+    return ((Math.PI / 2) * (ss + cc * em)) / (em * (em + pp));
   }
   // 軸向均勻磁化圓柱（半徑 a、半長 b，剩磁 Br = μ₀M，單位 T）在柱座標 (ρ, z) 的 [Bρ, Bz]（T）。
   function cylinderField(a, b, Br, rho, z) {
@@ -196,9 +196,7 @@
         n = points[i + 1],
         d = Math.hypot(p[0] - last[0], p[1] - last[1]),
         turn =
-          Math.abs(
-            Math.atan2(n[1] - p[1], n[0] - p[0]) - Math.atan2(p[1] - last[1], p[0] - last[0])
-          ) % (2 * Math.PI);
+          Math.abs(Math.atan2(n[1] - p[1], n[0] - p[0]) - Math.atan2(p[1] - last[1], p[0] - last[0])) % (2 * Math.PI);
       if (d > 0.4 || (d > 0.06 && Math.min(turn, 2 * Math.PI - turn) > 0.12)) out.push(p);
     }
     out.push(points.at(-1));
@@ -270,7 +268,7 @@
   function filingsOf(field) {
     const out = [];
     let seed = 12345;
-    const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+    const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
     const N = 46,
       h = (2 * L) / N;
     for (let i = 0; i < N; i++)
@@ -312,11 +310,7 @@
         k4 = deriv(s.map((v, j) => v + DT * k3[j]));
       s = s.map((v, j) => v + (DT / 6) * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));
       states.push(s);
-      if (
-        settled === null &&
-        Math.abs(wrap180(((s[0] - phi) * 180) / Math.PI)) < SETTLE_DEG &&
-        Math.abs(s[1]) < 0.05
-      )
+      if (settled === null && Math.abs(wrap180(((s[0] - phi) * 180) / Math.PI)) < SETTLE_DEG && Math.abs(s[1]) < 0.05)
         settled = (i + 1) * DT;
     }
     return { states, settled };
@@ -325,7 +319,9 @@
   // 磁針；每個磁鐵的旋轉圓環（N 極外 b + 1.1 cm）與本體（中心及沿軸 ±0.6b）。
   function dragHandlesFor(p, magnets) {
     const ground = { point: [0, 0, 0], normal: [0, 1, 0] },
-      handles = [{ hit: [p.compassX, 0.03, -p.compassY], plane: ground, toParams: q => ({ compassX: q[0], compassY: -q[2] }) }];
+      handles = [
+        { hit: [p.compassX, 0.03, -p.compassY], plane: ground, toParams: q => ({ compassX: q[0], compassY: -q[2] }) }
+      ];
     for (const m of magnets) {
       const r = m.b + 1.1;
       handles.push(
@@ -371,7 +367,11 @@
     '電磁學',
     'magnet-field-lines',
     params,
-    [metric('Bmag', '磁針處 |B|', 'mT'), metric('fieldAngle', 'B 的方向', '°'), metric('needleAngle', '磁針 N 極指向', '°')],
+    [
+      metric('Bmag', '磁針處 |B|', 'mT'),
+      metric('fieldAngle', 'B 的方向', '°'),
+      metric('needleAngle', '磁針 N 極指向', '°')
+    ],
     '∇·B = 0：磁力線為封閉曲線，外部由 N 到 S、磁鐵內部由 S 回到 N · 磁鐵內 B = μ₀(H + M) · 磁針 N 極靜止時沿 B 方向 · 遠處 B ∝ 1/r³（磁偶極）',
     '磁鐵都視為沿軸均勻磁化的圓柱：棒狀長 6 cm、直徑 1.2 cm，圓餅直徑 4 cm、厚 0.8 cm（沿厚度磁化，所以 N、S 在兩個圓面）。磁性強度以剩磁 Br = μ₀M 表示（鐵氧體約 0.4 T、釹鐵硼約 1.2 T）。磁場用 Derby–Olbert 的圓柱磁鐵精確解（等效表面電流），磁鐵內外都直接算出 B，再把多個磁鐵的場向量相加；不考慮磁鐵互相改變磁化、也不算磁鐵之間的力。所有磁鐵的軸都在同一水平面上，磁力線畫在這個對稱平面內（平面上的 B 沒有垂直分量）。磁力線起點按磁鐵中央剖面的等通量間隔排列，條數正比於穿過剖面的通量，所以線越密處 B 越強（只是剖面上的示意）；穿過其他磁鐵的線不重複畫。磁針為只在平面內轉動的小磁針，以 θ″ = ω₀²(|B|/1 mT) sin(φ − θ) − γθ′ 計算（ω₀ = 2π rad/s、γ = 1.2 s⁻¹），只用來顯示方向，不影響磁場。磁針初始方向以「偏離所在處 B 的角度」設定，預設 0（已對準），所以暫停時拖曳磁鐵或磁針，磁針都會直接轉到新的 B 方向；設成非零再播放，可看磁針擺回 B 方向。可直接在 3D 畫面拖曳磁鐵本體移動、拖曳 N 極外的圓環旋轉，也可拖曳磁針。',
     [
@@ -397,7 +397,8 @@
         return run.states[i].map((v, j) => v + w * (run.states[i + 1][j] - v));
       };
       const events = [];
-      if (run.settled !== null && Math.abs(p.needleOffset) >= SETTLE_DEG) events.push({ t: run.settled, label: '磁針靜止：N 極沿 B 方向' });
+      if (run.settled !== null && Math.abs(p.needleOffset) >= SETTLE_DEG)
+        events.push({ t: run.settled, label: '磁針靜止：N 極沿 B 方向' });
       return trajectory(
         DURATION,
         t => {

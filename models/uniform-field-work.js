@@ -20,7 +20,8 @@
             const a = a0 + (sign * Math.PI * i) / 120;
             return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)];
           }),
-        outside = pts => pts.reduce((sum, [x, y]) => sum + Math.max(0, MARGIN - y, y - (d - MARGIN), Math.abs(x) - (HALF - 1)), 0),
+        outside = pts =>
+          pts.reduce((sum, [x, y]) => sum + Math.max(0, MARGIN - y, y - (d - MARGIN), Math.abs(x) - (HALF - 1)), 0),
         cw = arc(-1),
         ccw = arc(1),
         pts = (outside(cw) <= outside(ccw) ? cw : ccw).map(([x, y]) => clampPoint(x, y, d));
@@ -104,7 +105,10 @@
       });
       const corners = [];
       for (let i = 1; i < pts.length - 1 && p.path !== 3; i++) corners.push(i);
-      const events = (total > 0 ? corners : []).map(i => ({ t: (duration * cumLength[i]) / total, label: `轉角：W電 = ${(cumWork[i] * 1e9).toFixed(2)} nJ` }));
+      const events = (total > 0 ? corners : []).map(i => ({
+        t: (duration * cumLength[i]) / total,
+        label: `轉角：W電 = ${(cumWork[i] * 1e9).toFixed(2)} nJ`
+      }));
       return trajectory(
         duration,
         t => {

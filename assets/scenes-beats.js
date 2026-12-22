@@ -111,22 +111,45 @@ function drawBeats(s) {
       if (shown.length >= 2) {
         const yb = mid + halfH + 0.22;
         segment([X(shown[0]), yb, zS + 0.05], [X(shown[1]), yb, zS + 0.05], '#a9772a', 2.5);
-        for (const m of shown.slice(0, 2)) segment([X(m), yb - 0.1, zS + 0.05], [X(m), yb + 0.1, zS + 0.05], '#a9772a', 2.5);
-        label([(X(shown[0]) + X(shown[1])) / 2, yb + 0.33, zS + 0.05], 'T拍 = 1/|f₁−f₂| = ' + c.period.toFixed(3) + ' s', '#8a5a1a', 11);
+        for (const m of shown.slice(0, 2))
+          segment([X(m), yb - 0.1, zS + 0.05], [X(m), yb + 0.1, zS + 0.05], '#a9772a', 2.5);
+        label(
+          [(X(shown[0]) + X(shown[1])) / 2, yb + 0.33, zS + 0.05],
+          'T拍 = 1/|f₁−f₂| = ' + c.period.toFixed(3) + ' s',
+          '#8a5a1a',
+          11
+        );
       }
-      label([0, mid + halfH + 1.05, zS], '時間窗 ' + span.toFixed(2) + ' s：亮帶 = 合成波形，邊緣 = 包絡', '#26404a', 11);
+      label(
+        [0, mid + halfH + 1.05, zS],
+        '時間窗 ' + span.toFixed(2) + ' s：亮帶 = 合成波形，邊緣 = 包絡',
+        '#26404a',
+        11
+      );
     }
     sphere(at(end, s.displacement), 0.05, '#ffffff');
   }
   label(
     [0, 6.05, -1.6],
-    'f₁ = ' + c.f1.toFixed(2) + ' Hz，f₂ = ' + c.f2.toFixed(2) + ' Hz → 拍頻 ' + c.beat.toFixed(2) + ' Hz' + (c.beat < 1e-9 ? '（沒有拍）' : ''),
+    'f₁ = ' +
+      c.f1.toFixed(2) +
+      ' Hz，f₂ = ' +
+      c.f2.toFixed(2) +
+      ' Hz → 拍頻 ' +
+      c.beat.toFixed(2) +
+      ' Hz' +
+      (c.beat < 1e-9 ? '（沒有拍）' : ''),
     '#1f3a44',
     13
   );
   label(
     [0, -0.35, 1.5],
-    '包絡最大 A₁+A₂ = ' + (c.A1 + c.A2).toFixed(2) + '，最小 |A₁−A₂| = ' + Math.abs(c.A1 - c.A2).toFixed(2) + '，目前 ' + s.envelope.toFixed(2),
+    '包絡最大 A₁+A₂ = ' +
+      (c.A1 + c.A2).toFixed(2) +
+      '，最小 |A₁−A₂| = ' +
+      Math.abs(c.A1 - c.A2).toFixed(2) +
+      '，目前 ' +
+      s.envelope.toFixed(2),
     '#3f5f6b',
     11
   );

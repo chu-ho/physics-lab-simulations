@@ -23,7 +23,12 @@
       x += f.F * Math.cos(deg(f.theta));
       y += f.F * Math.sin(deg(f.theta));
     }
-    return { x, y, F: Math.hypot(x, y), theta: Math.hypot(x, y) < 1e-12 ? 0 : wrap((Math.atan2(y, x) * 180) / Math.PI) };
+    return {
+      x,
+      y,
+      F: Math.hypot(x, y),
+      theta: Math.hypot(x, y) < 1e-12 ? 0 : wrap((Math.atan2(y, x) * 180) / Math.PI)
+    };
   }
   function equilibrant(f1, f2) {
     const r = resultant([f1, f2]);
@@ -142,9 +147,17 @@
       const events = auto
         ? [
             { t: 0, label: `只掛兩力：合力 ${net12.F.toFixed(3)} N，方向 ${net12.theta.toFixed(1)}°` },
-            { t: T_ADD, label: `掛上平衡力 ${eq.F.toFixed(3)} N（${(eq.mass * 1000).toFixed(0)} g），方向 ${eq.theta.toFixed(1)}°` }
+            {
+              t: T_ADD,
+              label: `掛上平衡力 ${eq.F.toFixed(3)} N（${(eq.mass * 1000).toFixed(0)} g），方向 ${eq.theta.toFixed(1)}°`
+            }
           ]
-        : [{ t: 0, label: `三力向量和 ${net3.F.toFixed(3)} N${net3.F > 1e-9 ? `，指向 ${net3.theta.toFixed(1)}°` : '（平衡）'}` }];
+        : [
+            {
+              t: 0,
+              label: `三力向量和 ${net3.F.toFixed(3)} N${net3.F > 1e-9 ? `，指向 ${net3.theta.toFixed(1)}°` : '（平衡）'}`
+            }
+          ];
       return trajectory(
         DURATION,
         t => {
@@ -196,7 +209,9 @@
           scaleNote: `桌面 1 cm 畫成 0.25 格（小環偏移按實際比例）。向量圖畫在桌面上方，1 N = 1.2 格。`,
           endLabel: auto
             ? `平衡力 ${eq.F.toFixed(3)} N、方向 ${eq.theta.toFixed(1)}°；` +
-              (Math.hypot(fr.at(-1).x, fr.at(-1).y) < 5e-5 ? '小環回到中央' : '三力近乎共線，沿力線方向幾乎沒有回復力，小環停在偏離處')
+              (Math.hypot(fr.at(-1).x, fr.at(-1).y) < 5e-5
+                ? '小環回到中央'
+                : '三力近乎共線，沿力線方向幾乎沒有回復力，小環停在偏離處')
             : net3.F < 0.01
               ? '三力近乎平衡，小環停在中央'
               : `未平衡：小環靠在插銷上，偏向 ${net3.theta.toFixed(0)}°`
