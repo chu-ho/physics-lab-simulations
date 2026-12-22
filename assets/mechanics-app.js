@@ -73,8 +73,8 @@ function updateEnergy(s) {
   $('energyU').style.width = pct(u);
   $('energyH').style.width = pct(h);
   const shownU = total === null ? u : total - s.K - h,
-    parts = ['K ' + format(s.K), uName + ' ' + format(shownU)];
-  if (heat) parts.push('熱 ' + format(h));
+    parts = ['K ' + format(s.K, max), uName + ' ' + format(shownU, max)];
+  if (heat) parts.push('熱 ' + format(h, max));
   parts.push('總 ' + format(total === null ? s.K + u + h : total) + ' ' + (totalMetric?.unit || 'J'));
   if (total !== null && shifted) parts.push('（長條以最低位能為起點）');
   $('energyText').textContent = parts.join('　');
@@ -200,9 +200,11 @@ function snapParam(p, raw) {
 }
 // 讀數格式：浮點殘差（|v| < 1e-9）顯示 0.00；小量保留三位有效數字而不是被捨成 0.00；
 // 一萬到一千萬之間用整數，不用科學記號。
-function format(v) {
+// peak 是該量整段運動的最大絕對值：比它小兩千倍以上的值（轉折點附近的 0.00000352 J）沒有觀察意義，顯示 0.00。
+function format(v, peak = 0) {
   if (!Number.isFinite(v)) return '—';
   const a = Math.abs(v);
+  if (a < 0.005 && a < peak * 5e-4) return '0.00';
   if (v !== 0 && simulation?.scientificNumbers && a < 0.01) return v.toExponential(2);
   if (a < 1e-9) return '0.00';
   if (a < 0.005) return v.toPrecision(3);
@@ -210,10 +212,22 @@ function format(v) {
   if (a >= 10000) return v.toFixed(0);
   return v.toFixed(2);
 }
-// 計數類讀數（顆、次、個…）顯示整數。
-const countUnits = new Set(['顆', '次', '個', '條', '粒', '階', '層', '圈']);
-function formatMetric(v, unit) {
-  return countUnits.has(unit) && Number.isFinite(v) ? String(Math.round(v)) : format(v);
+// 計數類讀數（顆、次、個…，以及整段都是整數的「…數」「…像」）顯示整數。
+const countUnits = new Set(['顆', '次', '個', '條', '粒', '階', '層', '圈', '點', '塊', '格']);
+let metricInfo = null;
+function formatMetric(v, metric) {
+  if (metricInfo?.samples !== plotSamples) metricInfo = { samples: plotSamples, byKey: new Map() };
+  if (!metricInfo.byKey.has(metric.key)) {
+    const values = plotSamples.map(s => s[metric.key]).filter(Number.isFinite);
+    metricInfo.byKey.set(metric.key, {
+      peak: values.reduce((max, x) => Math.max(max, Math.abs(x)), 0),
+      count:
+        countUnits.has(metric.unit) ||
+        (!metric.unit && /數|像$|界面/.test(metric.label) && values.length > 0 && values.every(Number.isInteger))
+    });
+  }
+  const { peak, count } = metricInfo.byKey.get(metric.key);
+  return count && Number.isFinite(v) ? String(Math.round(v)) : format(v, peak);
 }
 // 網址 #experiment=id&參數=值：可分享目前參數；只記錄與預設不同的參數。
 // 寫入一個參數並執行 setOnInput 連動（拉桿與場景拖曳共用）
@@ -490,7 +504,7 @@ function selectExperiment(id, updateURL = true, overrides = {}) {
     } else {
       // 拖曳拉桿時鏡頭固定不動；放開後只有原本完整在畫面內、改完卻有部分跑出畫面，才重新取景一次。
       input.addEventListener('input', () => {
-        if (sliderHold === null) sliderHold = allInView();
+        if (sliderHold === null) sliderHold = autoFramed();
         onChange();
       });
       input.addEventListener('change', releaseSlider);
@@ -548,7 +562,7 @@ function selectExperiment(id, updateURL = true, overrides = {}) {
     $('follow').setAttribute('aria-pressed', 'true');
   }
 }
-// 拖曳拉桿期間記錄開始時裝置是否完整在畫面內（null 表示沒有在拖曳），期間 setup() 不自動取景。
+// 拖曳拉桿期間記錄開始時鏡頭是否由程式決定（null 表示沒有在拖曳），期間 setup() 不自動取景。
 let sliderHold = null;
 function releaseSlider() {
   if (sliderHold === null) return;
@@ -560,7 +574,7 @@ function releaseSlider() {
   }
 }
 function setup(fit, preserveAudio = false) {
-  const wasInView = !fit && allInView();
+  const wasInView = !fit && autoFramed();
   simulation = def.build(params);
   experimentAudio.setExperiment(simulation, params, { preserveEnabled: preserveAudio });
   for (const p of def.params) showParam(p);
@@ -739,21 +753,75 @@ function framePositions() {
 }
 // 改參數後：原本整個裝置都在畫面內、改完卻有部分跑出畫面，才自動重新取景；
 // 使用者自行放大觀察細節（原本就有部分在畫面外）或跟隨物體時不動鏡頭。
+// 改參數時 params 已是新值而 simulation 還是舊的，不能在這時試畫場景；只看鏡頭是不是仍由程式決定。
+function autoFramed() {
+  return !!simulation && !following && !userZoomed;
+}
 function allInView() {
-  if (!simulation || following) return false;
   updateCamera();
   const bounds = sceneBounds(),
-    pad = 12;
-  return framePositions().every(q => {
-    const p = project(q);
-    return (
-      p &&
-      p.x >= bounds.left - pad &&
-      p.x <= bounds.right + pad &&
-      p.y >= bounds.top - pad &&
-      p.y <= bounds.bottom + pad
-    );
-  });
+    pad = 12,
+    inside = q => {
+      const p = project(q);
+      return (
+        p &&
+        p.x >= bounds.left - pad &&
+        p.x <= bounds.right + pad &&
+        p.y >= bounds.top - pad &&
+        p.y <= bounds.bottom + pad
+      );
+    };
+  if (!fittedToContent) return framePositions().every(inside);
+  const content = drawnContent();
+  return !content.spill && content.points.every(inside);
+}
+// 實際畫出來的範圍：在五個時刻各畫一次裝置（不上畫布），記下用到的場景座標，每個方向只留最外側的點。
+// 有內容遠遠超出目前可用畫面（河面、無限長光線等）時 spill 為 true。
+const contentDirections = [];
+for (const x of [-1, -0.5, 0, 0.5, 1])
+  for (const y of [-1, -0.5, 0, 0.5, 1])
+    for (const z of [-1, -0.5, 0, 0.5, 1]) if (x || y || z) contentDirections.push([x, y, z]);
+let projectRecorder = null;
+function drawnContent() {
+  const bounds = sceneBounds(),
+    farX = (bounds.right - bounds.left) * 0.5,
+    farY = (bounds.bottom - bounds.top) * 0.5,
+    best = contentDirections.map(() => -Infinity),
+    points = [],
+    keep = q =>
+      contentDirections.forEach((d, i) => {
+        const v = d[0] * q[0] + d[1] * q[1] + d[2] * q[2];
+        if (v > best[i]) {
+          best[i] = v;
+          points[i] = q;
+        }
+      });
+  let spill = false,
+    drawn = 0;
+  const savedTime = t,
+    savedPrimitives = primitives;
+  updateCamera();
+  try {
+    projectRecorder = (q, p) => {
+      if (!p || p.x < bounds.left - farX || p.x > bounds.right + farX) spill = true;
+      else if (p.y < bounds.top - farY || p.y > bounds.bottom + farY) spill = true;
+      else {
+        drawn++;
+        keep(q);
+      }
+    };
+    for (let i = 0; i < 5 && !spill; i++) {
+      t = (simulation.duration * i) / 4;
+      primitives = [];
+      apparatus(stateAt(t));
+    }
+  } finally {
+    projectRecorder = null;
+    t = savedTime;
+    primitives = savedPrimitives;
+  }
+  for (const s of plotSamples) keep(point(s));
+  return { points: [...new Set(points)], spill, drawn };
 }
 // 運動物體幾乎全在 x–y 平面（z 方向沒有位移）時，「正視」沿 x 軸看只剩一條線：停用並說明。
 function updateFrontView() {
@@ -763,7 +831,10 @@ function updateFrontView() {
   $('front').disabled = flat;
   $('front').title = flat ? '此實驗裝置位於 x–y 平面，正視只會看到側邊；請用「側視」。' : '沿 x 軸看裝置';
 }
-let frameKey = null;
+let frameKey = null,
+  fittedToContent = false,
+  // 使用者自己縮放過就不再自動改鏡頭，直到按「完整取景」。
+  userZoomed = false;
 function fitCamera() {
   frameKey = typeof simulation?.frameBounds === 'function' ? JSON.stringify(simulation.frameBounds()) : null;
   const positions = framePositions();
@@ -811,8 +882,49 @@ function fitCamera() {
     updateCamera();
   }
   following = false;
+  userZoomed = false;
   $('follow').setAttribute('aria-pressed', 'false');
+  tightenFrame(bounds);
   dirty = true;
+}
+// 上面的取景以寬鬆的外框為準，主角常只占畫面一小塊。這裡改以實際畫出的內容置中並填滿；略微超出外框的部分也收進來，
+// 四周留 12% 給標籤。
+function tightenFrame(bounds) {
+  fittedToContent = false;
+  if (typeof apparatus !== 'function' || simulation.keepFrame) return;
+  const { points, spill, drawn } = drawnContent();
+  if (spill || !drawn) return;
+  const baseZoom = camera.zoom,
+    baseTarget = camera.target,
+    width = bounds.right - bounds.left,
+    height = bounds.bottom - bounds.top;
+  camera.target = [0, 1, 2].map(i => (Math.min(...points.map(q => q[i])) + Math.max(...points.map(q => q[i]))) / 2);
+  for (let k = 0; k < 8; k++) {
+    updateCamera();
+    const ps = points.map(project);
+    if (ps.some(p => !p)) break;
+    const x0 = Math.min(...ps.map(p => p.x)),
+      x1 = Math.max(...ps.map(p => p.x)),
+      y0 = Math.min(...ps.map(p => p.y)),
+      y1 = Math.max(...ps.map(p => p.y)),
+      depth = (scale * 1.3) / camera.zoom,
+      dx = (((x0 + x1) / 2 - W / 2) * depth) / focal,
+      dy = ((sceneCenterY() - (y0 + y1) / 2) * depth) / focal;
+    camera.target = camera.target.map((v, i) => v + right[i] * dx + up[i] * dy);
+    const gain = 0.88 * Math.min(width / Math.max(1, x1 - x0), height / Math.max(1, y1 - y0));
+    camera.zoom = Math.min(baseZoom * 3.5, camera.zoom * gain);
+  }
+  updateCamera();
+  const fits = points
+    .map(project)
+    .every(p => p && p.x >= bounds.left && p.x <= bounds.right && p.y >= bounds.top && p.y <= bounds.bottom);
+  if (!fits) {
+    camera.zoom = baseZoom;
+    camera.target = baseTarget;
+    updateCamera();
+    return;
+  }
+  fittedToContent = true;
 }
 function restoreDefaults() {
   params = Mechanics.defaults(def);
@@ -831,7 +943,7 @@ function updateUI() {
     ended = t >= simulation.duration;
   // 播放時間與物理時間不同的實驗（例如渦電流、量子井）主讀數顯示物理時間。
   $('time').textContent = format(Number.isFinite(s.physicalTime) ? s.physicalTime : t);
-  def.metrics.forEach((m, i) => ($('m' + i).textContent = formatMetric(s[m.key], m.unit)));
+  def.metrics.forEach((m, i) => ($('m' + i).textContent = formatMetric(s[m.key], m)));
   updateEnergy(s);
   if (typeof measureUpdate === 'function' && (measureTool || stopwatch.on)) measureUpdate();
   $('timeline').value = simulation.duration ? (t / simulation.duration) * 1000 : 0;
@@ -866,7 +978,7 @@ function updateUI() {
 // 播放中不更新（狀態列已會報「實驗進行中」），避免螢幕閱讀器被數字洗版。
 let sceneSummaryTimer = null;
 function sceneSummaryText(s, ended) {
-  const parts = def.metrics.map(m => m.label + ' ' + formatMetric(s[m.key], m.unit) + (m.unit ? ' ' + m.unit : ''));
+  const parts = def.metrics.map(m => m.label + ' ' + formatMetric(s[m.key], m) + (m.unit ? ' ' + m.unit : ''));
   if (energyInfo && $('energyToggle').checked) parts.push($('energyText').textContent);
   return (
     def.title +

@@ -246,9 +246,13 @@ header > div:first-child {
   min-width: 0;
 }
 header h1 {
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+@media (min-width: 581px) {
+  header h1 {
+    white-space: nowrap;
+  }
 }
 .overline {
   white-space: nowrap;

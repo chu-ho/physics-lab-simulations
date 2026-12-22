@@ -76,6 +76,7 @@
         {
           schematic: true,
           hidePrimary: true,
+          keepFrame: true,
           hideGrid: () => true,
           optics,
           rings,

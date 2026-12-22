@@ -55,7 +55,7 @@
   M.register(
     'vernier-micrometer',
     '游標尺與螺旋測微器讀數',
-    '運動學',
+    '測量與方法',
     'vernier-micrometer',
     [
       P('mode', '儀器：0 游標尺 1 螺旋測微器', 0, 1, 1, 0),

@@ -135,6 +135,7 @@
         {
           schematic: true,
           hidePrimary: true,
+          keepFrame: true,
           hideGrid: () => true,
           radius,
           height: H,

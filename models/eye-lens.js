@@ -75,6 +75,7 @@
         {
           schematic: true,
           hidePrimary: true,
+          keepFrame: true,
           hideGrid: () => true,
           mirror,
           plane,

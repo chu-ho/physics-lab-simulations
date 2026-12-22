@@ -53,13 +53,17 @@ function sceneCenterY() {
 }
 function project(a) {
   const d = vector(a, eye),
-    depth = dot(d, forward);
-  if (depth < scale * 0.015) return null;
-  return {
-    x: W / 2 + (dot(d, right) * focal) / depth,
-    y: sceneCenterY() - (dot(d, up) * focal) / depth,
-    d: depth
-  };
+    depth = dot(d, forward),
+    p =
+      depth < scale * 0.015
+        ? null
+        : {
+            x: W / 2 + (dot(d, right) * focal) / depth,
+            y: sceneCenterY() - (dot(d, up) * focal) / depth,
+            d: depth
+          };
+  if (projectRecorder) projectRecorder(a, p);
+  return p;
 }
 // 多邊形對鏡頭近平面裁切（Sutherland–Hodgman）：貼近地板放大時，跨過鏡頭的面只切掉後方部分，不整片消失。
 function clipNear(points) {
@@ -261,6 +265,9 @@ function sphere(center, radius, color = '#ffa04c') {
   const rgb = /^#[0-9a-f]{6}$/i.test(color) ? [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16)) : [255, 160, 76];
   const p = project(center),
     pixels = p && (radius * focal) / p.d;
+  if (projectRecorder)
+    for (const side of [-radius, radius])
+      for (const axis of [right, up]) project(center.map((v, i) => v + axis[i] * side));
   if (p && pixels < SMALL_SPHERE) {
     smallSphere(p, p.d - radius, pixels, rgb);
     return;

@@ -48,6 +48,7 @@
       return trajectory(4, () => ({ x: fish[0], y: fish[1], z: 0, maxIncidence, criticalAngle, tirFraction }), {
         schematic: true,
         hidePrimary: true,
+        keepFrame: true,
         hideGrid: () => true,
         radius,
         center,

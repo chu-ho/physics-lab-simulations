@@ -37,7 +37,7 @@
   M.register(
     'measurement-uncertainty',
     '測量與不確定度：反覆測單擺週期',
-    '振動',
+    '測量與方法',
     'measurement-uncertainty',
     [
       P('L', '擺長', 0.4, 2, 0.05, 1, 'm'),
