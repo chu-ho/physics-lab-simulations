@@ -119,4 +119,17 @@
     metric('K', '兩重物動能', 'J'),
     metric('U', '重力＋彈性位能', 'J')
   ];
+  M.helpers.near(
+    'spring-atwood',
+    { yaw: -0.16, pitch: 0.1 },
+    (p, sim) => {
+      const unit = Math.max(0.9, sim.ceiling / 12);
+      return {
+        ...M.helpers.withUnit(sim, unit),
+        displayPoint: s => [s.x, s.y, 0.6],
+        bounds: { min: [-4.4 * unit, -0.4, -0.8], max: [10.4 * unit, sim.ceiling + 0.7, 0.8] }
+      };
+    },
+    '看長條：彈簧拉力和「兩重物重量和」哪一個大？兩塊質量相等且初始伸長比例為 1 時呢？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

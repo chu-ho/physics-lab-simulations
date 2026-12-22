@@ -141,4 +141,13 @@
     metric('E1', '左組機械能', 'J'),
     metric('E2', '右組機械能', 'J')
   ];
+  M.helpers.near(
+    'falling-spring',
+    { yaw: -0.16, pitch: 0.14 },
+    (p, sim) => ({
+      displayPoint: s => [-2.5, s.y, 0.5],
+      bounds: { min: [-4, -0.3, -0.9], max: [12.8, sim.initialHeight + 1.4, 0.9] }
+    }),
+    '圖上速率曲線的最高點在哪個壓縮量？那時彈簧力和重力的長度有什麼關係？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

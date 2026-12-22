@@ -162,4 +162,14 @@
     metric('seriesError', '四階週期低估', '%'),
     metric('E', '完整單擺機械能（1kg）', 'J')
   ];
+  M.helpers.near('pendulum-angle-comparison', { yaw: -0.3, pitch: 0.12 }, p => {
+    const u = Math.max(0.45, p.L / 2.6),
+      x = p.L * (p.angle > 90 ? 1 : Math.sin((p.angle * Math.PI) / 180));
+    return {
+      bounds: {
+        min: [-x - u, 0.2, -1.6 * u],
+        max: [x + 9.6 * u, Math.max(1.42, 1 - Math.cos((p.angle * Math.PI) / 180)) * p.L + 1.4, 1.6 * u]
+      }
+    };
+  });
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

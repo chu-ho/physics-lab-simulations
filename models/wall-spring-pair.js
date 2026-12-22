@@ -106,4 +106,18 @@
     metric('vx', '貼牆塊速度', 'm/s'),
     metric('v2', '外側塊速度', 'm/s')
   ];
+  M.helpers.near(
+    'wall-spring-pair',
+    { yaw: -0.14, pitch: 0.16 },
+    (p, sim) => {
+      const reach = sim.bounds.max[0],
+        unit = M.helpers.clamp(reach / 12, 0.75, 1.9);
+      return {
+        ...M.helpers.withUnit(sim, unit),
+        displayPoint: s => [s.x, 0.15 * unit, 0.6 * unit],
+        bounds: { min: [-1.9 * unit, -1.3 * unit, -0.6], max: [reach + 0.6 * unit, 7.8 * unit, 0.6] }
+      };
+    },
+    '看圖上紫色的質心線：離牆之前是彎的還是直的？離牆之後呢？和牆的推力對照。'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

@@ -212,4 +212,13 @@
     metric('px', '系統x動量', 'kg·m/s'),
     metric('pz', '系統z動量', 'kg·m/s')
   ];
+  M.helpers.near(
+    'ball-rod',
+    { yaw: -0.1, pitch: 0.75 },
+    (p, sim) => {
+      const b = sim.bounds;
+      return { ice: b, bounds: { min: [b.min[0], 0, b.min[2]], max: [b.max[0] + 7.6, 4, b.max[2]] } };
+    },
+    '撞擊點離棒中心越遠，長條中「轉動」的部分怎麼變？棒上的綠點（撞後瞬間不動的位置）跑到哪裡？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

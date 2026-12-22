@@ -184,4 +184,16 @@
     }
   );
   M.springModes = springModes;
+  M.helpers.near(
+    'massive-spring',
+    { yaw: -0.14, pitch: 0.16 },
+    () => ({ bounds: { min: [-5.2, -1.2, -0.6], max: [7.6, 6.2, 0.6] }, displayPoint: s => [s.x, 0.1, 0.6] }),
+    '彈簧質量由 0.2 kg 加到 6 kg：紅虛線（實際週期）離「＋⅓ 彈簧」那條有多遠？什麼時候開始看得出差別？'
+  );
+  M.helpers.near(
+    'bicycle-friction',
+    { yaw: -0.24, pitch: 0.16 },
+    () => ({ hidePrimary: true, displayPoint: s => [s.x + 1.5, 0.95, 0] }),
+    '只踩踏時，後輪與前輪的箭頭各指向哪裡？前輪那支為什麼小很多？改變每輪質量再看。'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

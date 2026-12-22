@@ -126,4 +126,17 @@
     metric('couplingEnergy', '耦合彈簧位能', 'J'),
     metric('transferPower', '流入左側功率', 'W')
   ];
+  M.helpers.near(
+    'coupled-oscillators',
+    { yaw: -0.12, pitch: 0.16 },
+    (p, sim) => {
+      const unit = Math.max(0.8, sim.anchor / 6);
+      return {
+        ...M.helpers.withUnit(sim, unit),
+        displayPoint: s => [s.x, 0.15 * unit, 0.6 * unit],
+        bounds: { min: [-sim.anchor - 0.6 * unit, -1.3 * unit, -0.6], max: [sim.anchor + 0.6 * unit, 7.4 * unit, 0.6] }
+      };
+    },
+    '左圖兩側能量忽大忽小時，右圖兩條模式曲線的擺幅有沒有改變？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

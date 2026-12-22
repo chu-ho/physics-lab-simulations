@@ -105,4 +105,15 @@
     metric('qdot', '向下速度', 'm/s'),
     metric('period', '週期', 's')
   ];
+  M.helpers.near('vertical-spring', { yaw: -0.16, pitch: 0.12 }, (p, sim) => {
+    const unit = Math.max(0.55, sim.topY / 6.5);
+    return {
+      ...M.helpers.withUnit(sim, unit),
+      displayPoint: s => [0, s.y, 0.5 * unit],
+      bounds: {
+        min: [-Math.max(4.6 * unit, sim.L0 + unit), -0.4, -unit],
+        max: [12.2 * unit, sim.topY + unit, 3.6 * unit]
+      }
+    };
+  });
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

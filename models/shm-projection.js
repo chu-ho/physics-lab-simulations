@@ -81,4 +81,17 @@
     },
     'models/shm-projection.js'
   );
+  M.helpers.near(
+    'shm-projection',
+    { yaw: -0.14, pitch: 0.12 },
+    (p, sim) => ({
+      bounds: {
+        min: [-1.3 * p.A, sim.centerY - 3.4 * p.A, -0.3 * p.A],
+        max: [4.6 * p.A, sim.centerY + 1.5 * p.A, 0.3 * p.A]
+      },
+      displayPoint: s => [s.q, sim.centerY - 1.32 * p.A, 0],
+      minimumSceneScale: 3
+    }),
+    '看下方與右方兩條拉出來的曲線：一條在最大值時，另一條在哪裡？差了幾分之幾週期？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

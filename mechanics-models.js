@@ -1120,7 +1120,7 @@
     'driven',
     '受迫振動與共振',
     '振動',
-    'spring',
+    'driven-motor',
     [
       ...oscillation,
       P('c', '阻尼係數', 0.2, 8, 0.2, 1, 'kg/s'),
@@ -1796,11 +1796,13 @@
   // 光滑面上 F(x) 就是合力（N 與 mg 互相抵消，不畫以免蓋過 F）。
   setParts('work', s => [{ at: [s.x + 0.9, 0.5], v: [s.fx, 0, 0], label: 'F(x) = ΣF', color: forceColor.F }]);
 
+  // question 是第三個探究題，要能從場景裡的證據回答。
   // 場景設定：各題的器材大小（unit）、把手、事件與預設視角。只影響畫面，不改變運動計算。
-  const near = (id, view, extras) => {
+  const near = (id, view, extras, question) => {
     const d = defs.find(q => q.id === id),
       build = d.build;
     d.initialView = view;
+    if (question) d.questions.push(question);
     d.build = p => {
       const sim = build(p),
         extra = extras ? extras(p, sim) : {};
@@ -1932,13 +1934,186 @@
     return { bounds: { min: [-edge, 0, -edge], max: [edge + 0.6 + 8.2 * u, 5.6 * u, edge] } };
   });
 
+  near(
+    'rolling',
+    { yaw: -0.22, pitch: 0.24 },
+    p => {
+      const a = rad(p.angle),
+        half = 1.5 * (0.9 + 1.25 * p.R);
+      return { bounds: { min: [-6, -0.8, -half], max: [9.6, 12 * Math.sin(a) + 2 * p.R + 4, half] } };
+    },
+    '把慣量係數設成 0.4、0.5、1 各跑一次：你的滾動體和兩旁的滑塊、薄環各差多少時間到底？'
+  );
+  near(
+    'lever',
+    { yaw: -0.16, pitch: 0.14 },
+    p => ({
+      bounds: { min: [-5.1, -0.4, -0.8], max: [5.1, 8, 0.8] },
+      dragHandles: [
+        { hit: [-p.L1, 2.1, 0.4], plane: upright, toParams: q => ({ L1: -q[0] }) },
+        { hit: [p.L2, 2.1, 0.4], plane: upright, toParams: q => ({ L2: q[0] }) }
+      ]
+    }),
+    '左右拖曳砝碼，讓兩塊力矩面積一樣大：有幾種不同的質量與力臂組合都能平衡？'
+  );
+  near(
+    'collision-2d',
+    { yaw: 0, pitch: 0.95 },
+    (p, sim) => {
+      let x0 = 0,
+        x1 = 0,
+        z = 2;
+      for (let i = 0; i <= 60; i++) {
+        const s = sim.sample((sim.duration * i) / 60);
+        x0 = Math.min(x0, s.x, s.x2);
+        x1 = Math.max(x1, s.x, s.x2);
+        z = Math.max(z, Math.abs(s.z), Math.abs(s.z2));
+      }
+      return {
+        bounds: {
+          min: [x0 - 1.5, 0, -z - 1.5],
+          max: [x1 + 2.5 + Math.max(5.2, z + 1.1, 0.25 * (x1 - x0)), 1.5, z + 1.5]
+        }
+      };
+    },
+    '右側的紫色箭頭（總動量）在碰撞前後有沒有改變？恢復係數改成 0 再看一次。'
+  );
+  near(
+    'center-of-mass',
+    { yaw: -0.14, pitch: 0.16 },
+    (p, sim) => {
+      const wide = span(sim, 'x', 'x2'),
+        unit = clamp((wide + 2) / 11, 0.8, 1.9),
+        end = sim.sample(sim.duration).com;
+      return {
+        ...withUnit(sim, unit),
+        displayPoint: s => [s.x, 0.3 * s.unit, 0.6 * s.unit],
+        bounds: { min: [Math.min(0, end) - 5, -1.3 * unit, -0.6], max: [Math.max(0, end) + 5, 8.4 * unit, 0.6] }
+      };
+    },
+    '把質心初速設成 1 m/s：圖上紫色線的斜率代表什麼？兩車來回時它有沒有彎曲？'
+  );
+  near(
+    'angular-momentum',
+    { yaw: -0.18, pitch: 0.34 },
+    p => {
+      const r = Math.max(p.r0, p.r1) + 0.6;
+      return { bounds: { min: [-r, 0, -r], max: [r + 7, 4.8, r] } };
+    },
+    '兩手由 2 m 收到 0.6 m 時，I 變成原來的幾分之幾？ω 變成幾倍？兩者相乘是多少？'
+  );
+  near(
+    'massive-pulley',
+    { yaw: -0.18, pitch: 0.12 },
+    p => ({
+      bounds: { min: [-p.R - 3.6, -0.3, -1], max: [p.R + 9.4, Math.max(9.5, 8 + p.R) + p.R + 1, 1] },
+      displayPoint: s => [s.x, s.y, 0.6]
+    }),
+    '把滑輪質量降到 0.5 kg：兩側張力和紫色虛線的差距怎麼變？'
+  );
+  near(
+    'spring',
+    { yaw: -0.14, pitch: 0.16 },
+    p => {
+      const T = 2 * Math.PI * Math.sqrt(p.m / p.k);
+      return {
+        displayPoint: s => [s.x, 0.15, 0.6],
+        bounds: { min: [-6.2, -1.4, -0.6], max: [Math.max(1.15 * p.A, 2.6) + 1, 6.4, 0.6] },
+        events: [
+          { t: T / 4, label: '通過平衡位置：速率最大、位能為零' },
+          { t: T / 2, label: '另一側端點：速率為零、位能最大' },
+          { t: T, label: '回到起點，完成一個週期' }
+        ]
+      };
+    },
+    '暫停在位移為振幅一半的位置：位能占總能量幾分之幾？和位能曲線對照。'
+  );
+  near(
+    'damped',
+    { yaw: -0.16, pitch: 0.12 },
+    (p, sim) => {
+      const unit = Math.max(0.75, sim.pivotY / 9.5);
+      return {
+        ...withUnit(sim, unit),
+        displayPoint: s => [0, s.y, 0.7 * unit],
+        bounds: { min: [-4.2 * unit, -0.4 * unit, -unit], max: [12.8 * unit, sim.pivotY + unit, unit] }
+      };
+    },
+    '把阻尼係數調到比臨界值更大：橘線比綠虛線更早還是更晚停在平衡位置？'
+  );
+  near(
+    'driven',
+    { yaw: -0.14, pitch: 0.16 },
+    (p, sim) => {
+      const unit = Math.max(1, span(sim, 'x') / 8);
+      return {
+        ...withUnit(sim, unit),
+        displayPoint: s => [s.x, 0.15 * unit, 0.7 * unit],
+        bounds: { min: [-4 * unit, -1.3 * unit, -0.6], max: [3 * unit, 7.8 * unit, 0.6] }
+      };
+    },
+    '把阻尼係數由 0.2 加到 4：曲線的峰變高還是變矮？峰的位置有沒有移動？'
+  );
+  near(
+    'pendulum',
+    { yaw: -0.16, pitch: 0.1 },
+    p => {
+      const u = Math.max(0.45, p.L / 4),
+        A = rad(p.angle),
+        x = p.angle > 90 ? p.L : p.L * Math.sin(A);
+      return {
+        bounds: {
+          min: [-x - u, 1 - u, -1.5 * u],
+          max: [x + 10.4 * u, 1 + p.L * Math.max(1.42, 1 - Math.cos(A)) + u * 0.3, u]
+        },
+        dragHandles: [
+          {
+            hit: [p.L * Math.sin(A), 1 + p.L * (1 - Math.cos(A)), 0],
+            plane: upright,
+            toParams: q => ({ angle: (Math.atan2(Math.abs(q[0]), 1 + p.L - q[1]) * 180) / Math.PI })
+          }
+        ]
+      };
+    },
+    '初角設成 10° 和 90°：量到的週期和 2π√(L/g) 各差百分之幾？'
+  );
+  near(
+    'orbit',
+    { yaw: -0.1, pitch: 0.62 },
+    (p, sim) => {
+      let x0 = 0,
+        x1 = 0,
+        z0 = 0,
+        z1 = 0;
+      for (let i = 0; i <= 120; i++) {
+        const s = sim.sample((sim.duration * i) / 120);
+        x0 = Math.min(x0, s.x);
+        x1 = Math.max(x1, s.x);
+        z0 = Math.min(z0, s.z);
+        z1 = Math.max(z1, s.z);
+      }
+      const unit = Math.max(0.6, Math.max(x1 - x0, z1 - z0) / 13);
+      return {
+        ...withUnit(sim, unit),
+        bounds: { min: [x0 - unit, 0, z0 - unit], max: [x1 + 9 * unit, 5 * unit, z1 + unit] }
+      };
+    },
+    '初速比例設成 1.2：最近和最遠時，同樣時間掃出的扇形形狀差很多，面積差多少？'
+  );
+  near(
+    'bungee',
+    { yaw: -0.2, pitch: 0.12 },
+    null,
+    '速率最大的時刻，兩條力的長條有什麼關係？最低點時繩拉力又是重力的幾倍？'
+  );
+
   const api = {
     defs,
     G,
     defaults: d => Object.fromEntries(d.params.map(p => [p.id, p.value])),
     integrated,
     register: add,
-    helpers: { P, M, trajectory, integrated, rad, clamp, G }
+    helpers: { P, M, trajectory, integrated, rad, clamp, G, near, span, withUnit, upright }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Mechanics = api;

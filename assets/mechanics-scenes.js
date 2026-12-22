@@ -42,18 +42,6 @@ function coil(a, b, color = '#607a82', radius = 0.18) {
     prev = next;
   }
 }
-// 路程很長時，物體照原尺寸會小到看不清：依整段運動的跨度放大示意圖形（1 到 3 倍），不影響計算。
-let actorScaleCache = null;
-function actorScale() {
-  if (actorScaleCache?.simulation !== simulation) {
-    const xs = plotSamples.map(s => s.x);
-    actorScaleCache = {
-      simulation,
-      value: Math.max(1, Math.min(3, (Math.max(...xs) - Math.min(...xs)) / 13))
-    };
-  }
-  return actorScaleCache.value;
-}
 function disc(center, R, angle) {
   const [x, y, z] = center;
   // 色塊跟著轉角一起轉，才看得出盤子在轉動（原本色塊固定，只有半徑線在動）。
@@ -72,31 +60,6 @@ function disc(center, R, angle) {
   }
   segment([x, y + 0.04, z], [x + R * Math.cos(angle), y + 0.04, z + R * Math.sin(angle)], '#a64f20', 4);
   sphere([x, y + 0.1, z], 0.13);
-}
-function inclineTrack() {
-  const a = (params.angle * Math.PI) / 180,
-    c = Math.cos(a),
-    h = 12 * Math.sin(a),
-    end = 12 * c - 5;
-  polygon(
-    [
-      [-5, h, -2],
-      [end, 0, -2],
-      [end, 0, 2],
-      [-5, h, 2]
-    ],
-    '#b7c7c4',
-    '#607a82'
-  );
-  polygon(
-    [
-      [-5, 0, 2],
-      [end, 0, 2],
-      [-5, h, 2]
-    ],
-    '#738c90',
-    '#607a82'
-  );
 }
 let opticsCache = null;
 function spectralColor(lambda) {
@@ -763,67 +726,12 @@ function apparatus(s) {
     case 'work-track':
       drawWorkTrack(s);
       break;
-    case 'massive-spring': {
-      box([-4.3, 1, 0], [0.3, 2, 2]);
-      const n = s.nodes.length - 1;
-      let previous = [-4, 0.5, 0];
-      for (let j = 0; j < n; j++)
-        for (let h = 1; h <= 12; h++) {
-          const f = h / 12,
-            x = -4 + (4 * (j + f)) / n + s.nodes[j] * (1 - f) + s.nodes[j + 1] * f,
-            a = (j + f) * TAU,
-            next = [x, 0.5 + 0.16 * Math.sin(a), 0.16 * Math.cos(a)];
-          segment(previous, next, '#577b81', 2);
-          previous = next;
-        }
-      for (let j = 1; j < n; j++) sphere([-4 + (4 * j) / n + s.nodes[j], 0.5, 0], 0.045);
-      box([s.x, 0.5, 0], [0.8, 1, 1]);
-      label([-2, 1.5, 0], '分布彈簧質量 ' + p.ms + ' kg');
-      label([s.x, 1.4, 0], '末端 ' + p.m + ' kg');
+    case 'massive-spring':
+      drawMassiveSpring(s);
       break;
-    }
-    case 'bicycle': {
-      const rear = [s.x - 0.8, p.R, 0],
-        front = [s.x + 0.8, p.R, 0];
-      for (const wheel of [rear, front]) {
-        ring(wheel, p.R, 'xy', '#35525d', 3);
-        for (let j = 0; j < 4; j++) {
-          const a = -s.theta + (j * Math.PI) / 2;
-          segment(wheel, [wheel[0] + p.R * Math.sin(a), wheel[1] - p.R * Math.cos(a), 0], '#657e85', 1);
-        }
-        sphere(wheel, 0.04);
-      }
-      const seat = [s.x - 0.25, p.R + 0.65, 0],
-        pedal = [s.x - 0.1, p.R - 0.05, 0],
-        steer = [s.x + 0.65, p.R + 0.65, 0];
-      for (const [a, b] of [
-        [rear, seat],
-        [seat, pedal],
-        [pedal, rear],
-        [seat, steer],
-        [steer, pedal],
-        [front, steer]
-      ])
-        segment(a, b, '#168579', 3);
-      segment([seat[0] - 0.2, seat[1], 0], [seat[0] + 0.15, seat[1], 0], '#35525d', 4);
-      segment(steer, [steer[0] + 0.15, steer[1] + 0.1, 0], '#35525d', 3);
-      sphere([s.x - 0.05, p.R + 1.35, 0], 0.12);
-      segment([s.x - 0.15, p.R + 1.12, 0], seat, '#b76b26', 4);
-      segment([s.x - 0.15, p.R + 1.12, 0], steer, '#b76b26', 3);
-      segment(seat, pedal, '#46616a', 3);
-      // 摩擦力畫在各輪觸地點，長度與大小成正比（本次觀察最大摩擦力對應 1.5 m）。
-      const maxFriction = Math.max(1e-9, ...plotSamples.map(q => Math.max(Math.abs(q.rearF), Math.abs(q.frontF))));
-      for (const [wheel, F, name, color, z] of [
-        [rear, s.rearF, '後輪', '#8b5ac4', 0.12],
-        [front, s.frontF, '前輪', '#b25842', -0.12]
-      ]) {
-        const pos = [wheel[0], 0.03, z],
-          len = (1.5 * F) / maxFriction;
-        if (Math.abs(len) > 0.02) arrow(pos, [pos[0] + len, pos[1], pos[2]], color, '');
-        label([pos[0] + len / 2, -0.12, z * 6], name + ' f ' + format(F) + ' N', color, 10);
-      }
+    case 'bicycle':
+      drawBicycleRide(s);
       break;
-    }
     case 'double-slit': {
       const color = spectralColor(p.lambda).map(c => Math.round(c * 255)),
         beam = 'rgb(' + color.join(',') + ')',
@@ -880,66 +788,9 @@ function apparatus(s) {
     case 'fall':
       drawTerminalFall(s);
       break;
-    case 'bungee': {
-      const anchor = [0, p.h, 0],
-        size = Math.max(1.5, Math.min(5, scale * 0.045)),
-        py = s.y + size;
-      box([-4, p.h - 0.25, 0], [8, 0.5, 4]);
-      box([-6, p.h / 2, -1.5], [0.6, p.h, 0.6]);
-      box([-6, p.h / 2, 1.5], [0.6, p.h, 0.6]);
-      segment([-7, p.h + 0.8, -2], [-0.5, p.h + 0.8, -2], '#526c77', 3);
-      segment([-7, p.h + 0.8, 2], [-0.5, p.h + 0.8, 2], '#526c77', 3);
-      if (s.drop < p.L) {
-        const side = Math.min(1.5, (p.L - s.drop) / 4);
-        let lo = Math.max(0, s.drop),
-          hi = p.L;
-        for (let i = 0; i < 30; i++) {
-          const mid = (lo + hi) / 2;
-          if (Math.hypot(side, mid) + Math.hypot(side, mid - s.drop) > p.L) hi = mid;
-          else lo = mid;
-        }
-        const bottom = [side, p.h - (lo + hi) / 2, 0];
-        segment(anchor, bottom, '#607a82', 2);
-        segment(bottom, point(s), '#607a82', 2);
-      } else segment(anchor, point(s), s.tension > 0 ? '#168579' : '#607a82', 3);
-      sphere([s.x, py + size * 0.65, s.z], size * 0.22);
-      segment([0, py + size * 0.35, 0], [0, py - size * 0.45, 0], '#c8793b', 5);
-      segment([-size * 0.5, py + size * 0.1, 0], [size * 0.5, py + size * 0.1, 0], '#c8793b', 3);
-      segment([0, py - size * 0.45, 0], [-size * 0.25, s.y, 0], '#46616a', 3);
-      segment([0, py - size * 0.45, 0], [size * 0.25, s.y, 0], '#46616a', 3);
-      label([-3, p.h + size, 0], '跳台 ' + p.h + ' m');
-      label([0, 0, 2], '地面');
-      label(
-        [size * 4, s.y + size, 0],
-        s.drop < p.L
-          ? s.vy > 0
-            ? '向上運動 · 繩索鬆弛'
-            : '自由落下 · 繩索鬆弛'
-          : s.vy > 0
-            ? '向上反彈'
-            : s.tension > p.m * p.g
-              ? '繩索拉緊 · 減速下落'
-              : '繩索伸長'
-      );
-      const ruler = Math.max(5, size * 2);
-      segment([ruler, 0, 0], [ruler, p.h, 0], '#607a8290', 1);
-      const tick = nice(p.h / 8);
-      for (let y = 0; y <= p.h; y += tick) {
-        segment([ruler - 0.5, y, 0], [ruler + 0.5, y, 0], '#607a82', 1);
-        label([ruler + 2, y, 0], y.toFixed(0) + ' m', '#355461', 10);
-      }
-      if (!simulation.markers.some(e => e.key === 'elastic') && simulation.elasticHeight >= 0) {
-        segment([-1, simulation.elasticHeight, 0], [ruler + 3, simulation.elasticHeight, 0], '#16857980', 1, true);
-        label(
-          [ruler + 8, simulation.elasticHeight, 0],
-          '純彈力平衡高度 ' + simulation.elasticHeight.toFixed(2) + ' m（參考）',
-          '#168579',
-          10
-        );
-      }
-      bungeeMarkers(ruler);
+    case 'bungee':
+      drawBungeeBridge(s);
       break;
-    }
     case 'river':
       drawRiverCrossing(s);
       break;
@@ -947,9 +798,7 @@ function apparatus(s) {
       drawInclineBoard(s);
       break;
     case 'rolling':
-      inclineTrack();
-      sphere(point(s), p.R);
-      segment(point(s), [s.x + p.R * Math.cos(s.theta), s.y + p.R * Math.sin(s.theta), s.z], '#a64f20', 3);
+      drawRollingRace(s);
       break;
     case 'pulley':
       drawAtwoodMachine(s);
@@ -967,68 +816,17 @@ function apparatus(s) {
       drawCollisionRail(s);
       break;
     case 'collision2d':
-      sphere([s.x + 0.45 * Math.cos(s.theta1), 1.2, s.z - 0.45 * Math.sin(s.theta1)], 0.07, '#467bb3');
-      sphere([s.x2 + 0.45 * Math.cos(s.theta2), 1.2, s.z2 - 0.45 * Math.sin(s.theta2)], 0.07, '#468d72');
-      sphere(point(s), 0.5);
-      sphere([s.x2, 1, s.z2], 0.5);
-      label([s.x, 1.9, s.z], 'm₁ ' + p.m1 + ' kg');
-      label([s.x2, 1.9, s.z2], 'm₂ ' + p.m2 + ' kg');
-      if ($('vectors').checked)
-        arrow(
-          [s.x2, 1, s.z2],
-          [s.x2 + s.vx2 * velocityScale, 1, s.z2 + s.vz2 * velocityScale],
-          quantityColors.velocity,
-          'v₂'
-        );
+      drawBilliards(s);
       break;
     case 'pair-spring':
-      box(point(s), [0.8, 1, 1]);
-      box([s.x2, 0.5, 0], [0.8, 1, 1]);
-      coil([s.x + 0.4, 0.5, 0], [s.x2 - 0.4, 0.5, 0]);
-      segment([s.com, 0, -1.4], [s.com, 0, 1.4], '#a64f20', 2);
-      label([s.com, 0.1, 1.5], '質心');
-      if ($('vectors').checked)
-        arrow([s.x2, 0.5, 0], [s.x2 + s.v2 * velocityScale, 0.5, 0], quantityColors.velocity, 'v₂');
-      if ($('forces').checked) arrow([s.x2, 0.5, 0], [s.x2 - s.fx * forceScale, 0.5, 0], colors.purple, '內力₂');
+      drawMassCenter(s);
       break;
-    case 'skater': {
-      const c = Math.cos(s.theta),
-        sn = Math.sin(s.theta),
-        x = s.radius * c,
-        z = s.radius * sn,
-        vx = s.rdot * c - s.radius * s.omega * sn,
-        vz = s.rdot * sn + s.radius * s.omega * c;
-      disc([0, 0.2, 0], Math.max(p.r0, p.r1) + 0.4, s.theta);
-      segment([-x, 1, -z], [x, 1, z], '#526c77', 4);
-      // 手持物半徑 0.18、身體寬 0.36：最短臂長 0.5 m 時手持物也不會嵌進身體。
-      sphere([x, 1, z], 0.18);
-      sphere([-x, 1, -z], 0.18);
-      box([0, 0.7, 0], [0.36, 1.2, 0.36]);
-      arrow([0, 1.35, 0], [0, 2.6, 0], colors.purple, '');
-      label([0, 2.8, 0], 'L = ' + format(s.angular) + '（守恆，方向沿轉軸）');
-      if ($('vectors').checked) {
-        arrow([x, 1, z], [x + vx * velocityScale, 1, z + vz * velocityScale], quantityColors.velocity, 'v₁');
-        arrow([-x, 1, -z], [-x - vx * velocityScale, 1, -z - vz * velocityScale], quantityColors.velocity, 'v₂');
-      }
+    case 'skater':
+      drawSpinningStool(s);
       break;
-    }
-    case 'massive-pulley': {
-      // 輪心高於重物最高點（y = 7，頂面 7.6）至少一個半徑加餘裕，重物不會撞進輪緣。
-      const R = p.R,
-        cy = Math.max(9.5, 8 + R);
-      ring([0, cy, 0], R, 'xy', '#526c77', 4);
-      segment([0, cy, 0], [R * Math.sin(s.theta), cy - R * Math.cos(s.theta), 0], '#a64f20', 3);
-      segment([0, cy, 0], [0, cy + R + 0.6, 0], '#46616a', 4);
-      box([0, cy + R + 0.75, 0], [Math.max(4, 2 * R + 1.5), 0.3, 1]);
-      segment([-R, s.y, 0], [-R, cy, 0], '#506e78', 2);
-      segment([R, cy, 0], [R, s.y2, 0], '#506e78', 2);
-      box([-R, s.y, 0], [1, 1.2, 1]);
-      box([R, s.y2, 0], [1, 1.2, 1]);
-      label([-R, s.y + 0.9, 0], p.m1 + ' kg');
-      label([R, s.y2 + 0.9, 0], p.m2 + ' kg');
-      sphere([0, cy, 0], 0.12);
+    case 'massive-pulley':
+      drawMassivePulley(s);
       break;
-    }
     case 'ballistic':
       drawBallisticRig(s);
       break;
@@ -1050,50 +848,20 @@ function apparatus(s) {
     case 'rotor':
       drawTorqueDisc(s);
       break;
-    case 'lever': {
-      box([(p.L2 - p.L1) / 2, 3, 0], [p.L1 + p.L2 + 0.4, 0.2, 0.4]);
-      polygon(
-        [
-          [-0.7, 0, 0],
-          [0.7, 0, 0],
-          [0, 2.9, 0]
-        ],
-        '#738c90',
-        '#46616a'
-      );
-      box([-p.L1, 2.5, 0], [0.7, 0.8, 0.8]);
-      box([p.L2, 2.5, 0], [0.7, 0.8, 0.8]);
-      label([-p.L1, 3.7, 0], p.m1 + ' kg × ' + p.L1 + ' m');
-      label([p.L2, 3.7, 0], p.m2 + ' kg × ' + p.L2 + ' m');
-      if ($('forces').checked) {
-        arrow([-p.L1, 2.5, 0], [-p.L1, 2.5 - p.m1 * p.g * forceScale, 0], colors.purple, 'm₁g');
-        arrow([p.L2, 2.5, 0], [p.L2, 2.5 - p.m2 * p.g * forceScale, 0], colors.purple, 'm₂g');
-      }
-      label([0, 4.4, 0], Math.abs(s.net) < 1e-8 ? '平衡' : '保持水平需外加 ' + format(-s.net) + ' N·m');
+    case 'lever':
+      drawLeverRig(s);
       break;
-    }
-    case 'spring': {
-      const left = Math.min(-5, ...plotSamples.map(s => s.x - 2));
-      box([left - 0.3, 1, 0], [0.3, 2, 2]);
-      coil([left, 0.5, 0], [s.x - 0.5, 0.5, 0]);
-      box([s.x, 0.5, 0], [1, 1, 1]);
-      segment([0, 0, -2], [0, 0, 2], '#607a8270', 1, true);
-      label([0, 0.1, -2], '平衡位置');
+    case 'spring':
+      drawSpringTrack(s);
       break;
-    }
-    case 'pendulum': {
-      const pivot = [0, 1 + p.L, 0];
-      segment(pivot, point(s), '#506e78', 3);
-      sphere(pivot, 0.15);
-      sphere(point(s), 0.3);
-      segment(pivot, [0, 1, 0], '#607a8260', 1, true);
+    case 'driven-motor':
+      drawDrivenMotor(s);
       break;
-    }
+    case 'pendulum':
+      drawPendulumClock(s);
+      break;
     case 'orbit':
-      sphere([0, 1, 0], 0.6);
-      sphere(point(s), 0.22);
-      segment([0, 1, 0], point(s), '#607a8260', 1, true);
-      label([0, 2, 0], '中心天體 · N=' + p.N.toFixed(1));
+      drawKeplerSectors(s);
       break;
   }
 }

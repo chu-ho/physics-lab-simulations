@@ -672,7 +672,7 @@ function setup(fit, preserveAudio = false) {
   if (simulation.scaleNote) $('scaleNote').textContent = simulation.scaleNote;
   if (def.kind === 'bicycle')
     $('scaleNote').textContent +=
-      ' 輪下前後輪摩擦箭頭畫在觸地點，長度與大小成正比（本次最大摩擦力對應 1.5 m）；ΣF 箭頭仍採上列比例。';
+      ' 前後輪摩擦箭頭畫在觸地點，長度與大小成正比（本次最大摩擦力對應 0.75 m）；v 箭頭只比較快慢。';
   if (def.kind === 'double-slit')
     $('scaleNote').textContent =
       '狹縫孔徑放大 4000 倍，屏幕橫向／縱向另採示意尺度；屏距與光學計算使用參數中的真實數值。圖表為相對光強對位置，不是光飛行時間。';
@@ -690,8 +690,6 @@ function framePositions() {
   if (['pendulum', 'conical', 'ballistic'].includes(def.kind)) positions.push([0, (params.L || 4) + 2, 0]);
   if (def.kind === 'ballistic') positions.push([-3, 1, 0]);
   if (def.kind === 'bungee') positions.push([-8, 0, -2], [22, params.h + 10, 2], [0, params.h - params.L / 2, 0]);
-  if (def.kind === 'spring') positions.push([Math.min(-5, ...plotSamples.map(s => s.x - 2)) - 0.5, 2, 0]);
-  if (def.kind === 'massive-spring') positions.push([-4.6, 0, -1], [1.5, 2, 1]);
   if (def.kind === 'bicycle')
     for (const s of plotSamples) positions.push([s.x - 1.3, 0, -0.6], [s.x + 1.3, params.R + 1.7, 0.6]);
   if (def.kind === 'double-slit') positions.push([-6.5, 1, -4], [simulation.screenX, 8, 4]);
@@ -743,12 +741,6 @@ function framePositions() {
   if (def.kind === 'elevator') for (const s of plotSamples) positions.push([-2, s.floor, 0], [2, s.floor + 7, 0]);
   if (def.kind === 'table-pulley') positions.push([-7.5, 5.4, -2.5], [3.6, 6, 2.5], [3.1, -0.45, 0]);
   if (def.kind === 'pulley') positions.push([-3, 12.5, 0], [3, 0, 0]);
-  if (def.kind === 'massive-pulley') positions.push([-3, Math.max(9.5, 8 + params.R) + params.R + 1, 0], [3, 0, 0]);
-  if (def.kind === 'skater') {
-    const r = Math.max(params.r0, params.r1) + 0.4;
-    positions.push([-r, 0, -r], [r, 2, r]);
-  }
-  if (def.kind === 'lever') positions.push([-params.L1, 3, 0], [params.L2, 3, 0]);
   if (def.kind === 'torque' || def.kind === 'rotor') positions.push([-params.R, 1, -params.R], [params.R, 1, params.R]);
   return positions;
 }

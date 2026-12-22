@@ -128,4 +128,13 @@
     metric('E', '彈簧組機械能', 'J'),
     metric('wireEnergy', '細線組機械能', 'J')
   ];
+  M.helpers.near(
+    'spring-wire-cut',
+    { yaw: -0.16, pitch: 0.12 },
+    (p, sim) => ({
+      displayPoint: s => [-2.5, s.y, 0.45],
+      bounds: { min: [-4.4, -0.2, -0.8], max: [12.6, sim.ceiling + 0.8, 0.8] }
+    }),
+    '剪線後，看連接兩組質心的紫色虛線：它一直保持水平嗎？這代表什麼？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);
