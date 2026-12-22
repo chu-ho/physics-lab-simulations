@@ -1,6 +1,6 @@
 'use strict';
 // 用真實 Chrome 開啟要發布的網站（tools/build-site.cjs 的輸出），逐一檢查全部實驗：
-// 沒有例外、console 錯誤或載入失敗；畫布有內容；播放後時間會前進；手機寬度沒有橫向捲動。
+// 沒有例外、console 錯誤或載入失敗；畫布有內容；播放後時間會前進；手機寬度（375、320 px）沒有內容超出螢幕。
 // 不比對像素，也不判斷標籤是否重疊或教學是否清楚，那些仍需人工查看。
 // 用法：node tests/browser-check.cjs [實驗 id…]；Chrome 不在常見位置時設定 CHROME_PATH。
 const { spawn } = require('node:child_process');
@@ -83,13 +83,27 @@ async function openTab({ send, listeners }) {
     tab.errors.length = 0;
     tab.loaded = false;
     await tab.send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/' + page });
-    await until(() => tab.loaded, page + ' 載入');
+    // 電腦忙碌時幾個分頁會一起卡住十幾秒，等久一點避免誤報。
+    await until(() => tab.loaded, page + ' 載入', 45000);
   };
   return tab;
 }
 
-// 和固定寬度比較：行動模擬下內容過寬時 innerWidth 也會跟著變大。
-const overflow = 'document.documentElement.scrollWidth - 375';
+// 列出手機版右緣超出螢幕的元素。body 是 overflow: hidden，超出的部分不會出現捲軸，只看 scrollWidth 抓不到；
+// 一律和固定寬度比較，因為行動模擬下內容過寬時 innerWidth 也會跟著變大。可橫向捲動的列（視角鈕、課本標籤）不算。
+const PHONE_WIDTHS = [375, 320];
+const cutOff = width => `(() => {
+  const scrolls = element => {
+    for (let p = element.parentElement; p && p.id !== 'sidebar'; p = p.parentElement)
+      if (/auto|scroll/.test(getComputedStyle(p).overflowX)) return true;
+    return false;
+  };
+  return [...document.querySelectorAll('header, header *, .viewport, .bottom *, .sidebar *')]
+    .filter(e => e.getClientRects().length && e.getBoundingClientRect().right > ${width} + 1 && !scrolls(e))
+    .map(e => e.id || e.className || e.tagName)
+    .slice(0, 5)
+    .join('、');
+})()`;
 const canvasColors = `(() => {
   const source = document.querySelector('canvas'), copy = document.createElement('canvas');
   copy.width = 64; copy.height = 48;
@@ -108,9 +122,12 @@ async function checkExperiment(tab, id) {
   if ((await tab.evaluate(canvasColors)) < 8) problems.push('畫布幾乎空白');
   await tab.evaluate(`document.getElementById('play').click()`);
   await until(() => tab.evaluate('t > 0'), '播放後時間沒有前進', 5000).catch(error => problems.push(error.message));
-  await tab.size(375, 812);
-  await sleep(100);
-  if ((await tab.evaluate(overflow)) > 0) problems.push('375 px 寬出現橫向捲動');
+  for (const width of PHONE_WIDTHS) {
+    await tab.size(width, 812);
+    await sleep(100);
+    const cut = await tab.evaluate(cutOff(width));
+    if (cut) problems.push(width + ' px 寬時超出螢幕：' + cut);
+  }
   return [...problems, ...tab.errors];
 }
 
@@ -193,13 +210,18 @@ async function main() {
     else chrome.kill();
     await Promise.race([closed, sleep(5000)]);
     server.kill();
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    // Windows 上 Chrome 偶爾晚一步放開檔案；暫存資料夾刪不掉不代表網站有問題，只提醒。
+    try {
+      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    } catch (error) {
+      console.warn('暫存資料夾未刪除：' + error.message);
+    }
   }
   if (failures.length) {
     console.error('FAIL: ' + failures.length + ' of ' + total + ' pages\n' + failures.sort().join('\n'));
     process.exit(1);
   }
-  console.log('PASS: ' + total + ' pages in real Chrome; no errors, drawn canvas, playback and 375 px layout.');
+  console.log('PASS: ' + total + ' pages in real Chrome; no errors, drawn canvas, playback and phone layout.');
   process.exit(0);
 }
 function spawnTool(file, ...args) {
