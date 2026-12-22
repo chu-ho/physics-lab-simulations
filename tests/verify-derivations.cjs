@@ -11,7 +11,7 @@ const snap = (p, v) => Math.min(p.max, Math.max(p.min, p.min + Math.round((v - p
 let configurations = 0,
   checks = 0;
 const ids = Object.keys(Derivations);
-assert.ok(ids.length >= 5, 'at least five derivations');
+assert.ok(ids.length >= 20, 'at least twenty derivations');
 for (const id of ids) {
   const def = Mechanics.defs.find(d => d.id === id);
   assert.ok(def, 'derivation for missing experiment ' + id);
