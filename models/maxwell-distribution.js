@@ -36,18 +36,17 @@
         theta = ((kb * p.T) / ev) * 1000,
         emax = Math.max(15 * theta, ((0.5 * gas.particleMass * maxSpeed * maxSpeed) / ev) * 1000 * 1.01),
         velocityScale = (p.L * 0.42) / maxSpeed;
-      const sample = t => {
-        const s = gas.sample(t);
+      const summary = (t, s = gas.plotSample(t)) => {
         let sum = 0,
           x = 0,
           y = 0,
           z = 0;
-        for (const a of s.atoms) {
-          sum += Math.hypot(a.vx, a.vy, a.vz);
-          x += 0.5 * gas.particleMass * a.vx * a.vx;
-          y += 0.5 * gas.particleMass * a.vy * a.vy;
-          z += 0.5 * gas.particleMass * a.vz * a.vz;
-        }
+        gas.eachVelocity(t, (vx, vy, vz) => {
+          sum += Math.sqrt(vx * vx + vy * vy + vz * vz);
+          x += 0.5 * gas.particleMass * vx * vx;
+          y += 0.5 * gas.particleMass * vy * vy;
+          z += 0.5 * gas.particleMass * vz * vz;
+        });
         return {
           ...s,
           mostProbable: Math.SQRT2 * sigma,
@@ -59,6 +58,7 @@
           KzMeV: (z / p.N / ev) * 1000
         };
       };
+      const sample = t => summary(t, gas.sample(t));
       const gaussian = v => Math.exp((-v * v) / (2 * sigma * sigma)) / (Math.sqrt(2 * Math.PI) * sigma),
         maxwell = v =>
           v < 0
@@ -111,6 +111,7 @@
       return {
         ...gas,
         sample,
+        plotSample: summary,
         hidePrimary: true,
         hideGrid: parameters => !!parameters.velocitySpace,
         displayPoint: (s, parameters) =>

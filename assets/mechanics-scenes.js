@@ -1373,6 +1373,25 @@ function render() {
     syncDisplayOptions();
   }
 }
+// 軌跡：取樣間隔以 2 的次方隨目前時間放大，線段維持在 240 到 480 段。間隔加倍時舊的取樣時刻仍完全相同，
+// 算過的位置直接重用，播放時每張畫面只需補算新的一兩點（多粒子模型算一次狀態很貴）。
+let trailCache = { key: '', simulation: null, points: new Map() };
+function trailPoints() {
+  const key = JSON.stringify([params, $('referenceFrame').value, W, H]);
+  if (trailCache.simulation !== simulation || trailCache.key !== key)
+    trailCache = { key, simulation, points: new Map() };
+  const cached = trailCache.points,
+    out = [];
+  let step = simulation.duration / 480;
+  while (t / step < 240) step /= 2;
+  for (let k = 0; k * step < t; k++) {
+    const time = k * step;
+    if (!cached.has(time)) cached.set(time, point(plotState(time)));
+    out.push(cached.get(time));
+  }
+  out.push(point(stateAt(t)));
+  return out;
+}
 function renderScene() {
   dirty = false;
   if (following) camera.target = point(stateAt(t));
@@ -1430,12 +1449,8 @@ function renderScene() {
   const hidePrimary =
     simulation.hidePrimary || def.kind === 'belt-wheels' || (def.kind === 'shm-projection' && !params.showX);
   if (!hidePrimary && !['rotor', 'lever', 'skater'].includes(def.kind) && $('trail').checked && t > 0) {
-    const count = 240;
-    for (let i = 0; i < count; i++) {
-      const a = stateAt((t * i) / count),
-        b = stateAt((t * (i + 1)) / count);
-      segment(point(a), point(b), colors.orange, 2.5);
-    }
+    const pts = trailPoints();
+    for (let i = 1; i < pts.length; i++) segment(pts[i - 1], pts[i], colors.orange, 2.5);
   }
   const s = stateAt(t);
   apparatus(s);

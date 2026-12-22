@@ -22,10 +22,14 @@ const camera = { yaw: -0.65, pitch: 0.48, zoom: 1, target: [0, 3, 0] };
 function stateAt(time) {
   return simulation.inFrame ? simulation.inFrame(time, $('referenceFrame').value || 'ground') : simulation.sample(time);
 }
+// 圖表取樣與軌跡用的狀態：多粒子模型可提供 plotSample(t)，數值與 sample(t) 相同但不建立每顆粒子的資料。
+function plotState(time) {
+  return simulation.plotSample ? simulation.plotSample(time) : stateAt(time);
+}
 function collectPlotSamples() {
   plotSamples = Array.from({ length: 481 }, (_, i) => ({
     time: (i / 480) * simulation.duration,
-    ...stateAt((i / 480) * simulation.duration)
+    ...plotState((i / 480) * simulation.duration)
   }));
 }
 // 迷你能量條：狀態同時有動能 K 與位能 U 的實驗才顯示。位能零點本可任選，這裡一律以本次運動的最低點為零

@@ -69,38 +69,50 @@
             tangent = cross(axis, n);
           return { n, tangent, speed, energy: 0.5 * I * speed * speed };
         });
-      const sample = t => {
-        const s = gas.sample(t);
+      const stretchScale = Math.sqrt((kb * p.T) / k),
+        stretchSpeedScale = Math.sqrt((kb * p.T) / mu),
+        rotational = p.type ? rotors.reduce((sum, r) => sum + r.energy, 0) : 0;
+      // 每個分子的方向與伸縮只有畫場景時才需要；圖表取樣只用 summary() 的總和。
+      const molecules = (atoms, t) => {
+        const cos = Math.cos(w * t),
+          sin = Math.sin(w * t);
+        return atoms.map((a, i) => {
+          if (!p.type) return { ...a, director: [0, 0, 1], bondLength: 0 };
+          const r = rotors[i],
+            th = r.speed * t,
+            n = r.n.map((v, j) => v * Math.cos(th) + r.tangent[j] * Math.sin(th));
+          let q = 0,
+            dq = 0;
+          if (p.type === 2) {
+            q = stretchScale * (qa[i] * cos + va[i] * sin);
+            dq = stretchSpeedScale * (-qa[i] * sin + va[i] * cos);
+          }
+          return { ...a, director: n, bondLength: r0 + q, stretch: q, stretchSpeed: dq, rotationalSpeed: r.speed };
+        });
+      };
+      const summary = (t, s = gas.plotSample(t)) => {
+        const cos = Math.cos(w * t),
+          sin = Math.sin(w * t),
+          rot = rotational;
         let x = 0,
           y = 0,
           z = 0,
-          rot = 0,
           vk = 0,
           vu = 0;
-        const atoms = s.atoms.map((a, i) => {
-            x += 0.5 * gas.particleMass * a.vx * a.vx;
-            y += 0.5 * gas.particleMass * a.vy * a.vy;
-            z += 0.5 * gas.particleMass * a.vz * a.vz;
-            if (!p.type) return { ...a, director: [0, 0, 1], bondLength: 0 };
-            const r = rotors[i],
-              th = r.speed * t,
-              n = r.n.map((v, j) => v * Math.cos(th) + r.tangent[j] * Math.sin(th));
-            rot += r.energy;
-            let q = 0,
-              dq = 0;
-            if (p.type === 2) {
-              q = Math.sqrt((kb * p.T) / k) * (qa[i] * Math.cos(w * t) + va[i] * Math.sin(w * t));
-              dq = Math.sqrt((kb * p.T) / mu) * (-qa[i] * Math.sin(w * t) + va[i] * Math.cos(w * t));
-              vk += 0.5 * mu * dq * dq;
-              vu += 0.5 * k * q * q;
-            }
-            return { ...a, director: n, bondLength: r0 + q, stretch: q, stretchSpeed: dq, rotationalSpeed: r.speed };
-          }),
-          factor = 1000 / (ev * p.N),
+        gas.eachVelocity(t, (vx, vy, vz, i) => {
+          x += 0.5 * gas.particleMass * vx * vx;
+          y += 0.5 * gas.particleMass * vy * vy;
+          z += 0.5 * gas.particleMass * vz * vz;
+          if (p.type !== 2) return;
+          const q = stretchScale * (qa[i] * cos + va[i] * sin),
+            dq = stretchSpeedScale * (-qa[i] * sin + va[i] * cos);
+          vk += 0.5 * mu * dq * dq;
+          vu += 0.5 * k * q * q;
+        });
+        const factor = 1000 / (ev * p.N),
           E = s.K + rot + vk + vu;
         return {
           ...s,
-          atoms,
           KxMeV: x * factor,
           KyMeV: y * factor,
           KzMeV: z * factor,
@@ -115,9 +127,14 @@
           heatCapacityOverKB: p.type === 0 ? 1.5 : p.type === 1 ? 2.5 : 3.5
         };
       };
+      const sample = t => {
+        const s = gas.sample(t);
+        return { ...summary(t, s), atoms: molecules(s.atoms, t) };
+      };
       return {
         ...gas,
         sample,
+        plotSample: summary,
         hidePrimary: true,
         hideGrid: parameters => !!parameters.one,
         displayPoint: (s, parameters) => (parameters.one ? [0, 2, 0] : [s.x * 1e9, s.y * 1e9, s.z * 1e9]),

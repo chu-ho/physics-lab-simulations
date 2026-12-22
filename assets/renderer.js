@@ -168,11 +168,42 @@ function label(pos, text, color = '#355461', size = 11, minor = false) {
     }
   });
 }
+const sphereLight = norm([-0.4, 0.9, 0.5]);
+// 畫面上半徑不到 16 px 的球只畫一個有明暗的圓：完整的球要約 80 個面，幾百顆小球就會讓畫面卡頓，肉眼卻看不出差別。
+const SMALL_SPHERE = 16;
+function smallSphere(p, depth, r, rgb) {
+  const shade = k => `rgb(${rgb.map(v => Math.round(v * k)).join()})`;
+  // 亮點位置：光源方向換到鏡頭座標；光在球背面時沒有亮點。
+  const facing = Math.max(0, -dot(sphereLight, forward)),
+    lx = p.x + dot(sphereLight, right) * r * 0.75,
+    ly = p.y - dot(sphereLight, up) * r * 0.75;
+  primitives.push({
+    depth,
+    paint: () => {
+      let fill = shade(0.82);
+      if (r > 2.5) {
+        fill = ctx.createRadialGradient(lx, ly, 0, lx, ly, r * 1.7);
+        fill.addColorStop(0, shade(0.9 + 0.1 * facing));
+        fill.addColorStop(1, shade(0.5));
+      }
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, TAU);
+      ctx.fill();
+    }
+  });
+}
 function sphere(center, radius, color = '#ffa04c') {
   const rgb = /^#[0-9a-f]{6}$/i.test(color) ? [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16)) : [255, 160, 76];
+  const p = project(center),
+    pixels = p && (radius * focal) / p.d;
+  if (p && pixels < SMALL_SPHERE) {
+    smallSphere(p, p.d - radius, pixels, rgb);
+    return;
+  }
   const lat = 10,
     lon = 16,
-    light = norm([-0.4, 0.9, 0.5]);
+    light = sphereLight;
   function vertex(i, j) {
     const a = (Math.PI * i) / lat,
       b = (TAU * j) / lon;

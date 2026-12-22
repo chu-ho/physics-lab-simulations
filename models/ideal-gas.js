@@ -205,40 +205,49 @@
         }
         return rows[lo];
       };
-      const sample = t => {
+      const atomAt = (rows, tau) => {
+        const a = lookup(rows, tau),
+          dt = tau - a.t,
+          q = a.p.map((v, j) => v + a.v[j] * dt),
+          v = a.v.map(v => v * 1000);
+        return {
+          x: (q[0] - L / 2) * 1e-9,
+          y: q[1] * 1e-9,
+          z: (q[2] - L / 2) * 1e-9,
+          vx: v[0],
+          vy: v[1],
+          vz: v[2],
+          lastHitAge: a.type ? (tau - a.t) * 1e-12 : -1,
+          collisionType: a.type
+        };
+      };
+      // each(a)：逐一取得該時刻每顆粒子的速度分量（m/s），不建立物件；衍生模型的圖表取樣也用它。
+      const eachVelocity = (t, each) => {
+        const tau = t * 1e12;
+        for (let i = 0; i < N; i++) {
+          const v = lookup(tracks[i], tau).v;
+          each(v[0] * 1000, v[1] * 1000, v[2] * 1000, i);
+        }
+      };
+      const summary = t => {
         const tau = t * 1e12;
         let v2 = 0,
           px = 0,
           py = 0,
           pz = 0;
-        const atoms = tracks.map(rows => {
-            const a = lookup(rows, tau),
-              dt = tau - a.t,
-              q = a.p.map((v, j) => v + a.v[j] * dt),
-              v = a.v.map(v => v * 1000);
-            v2 += v.reduce((s, x) => s + x * x, 0);
-            px += m * v[0];
-            py += m * v[1];
-            pz += m * v[2];
-            return {
-              x: (q[0] - L / 2) * 1e-9,
-              y: q[1] * 1e-9,
-              z: (q[2] - L / 2) * 1e-9,
-              vx: v[0],
-              vy: v[1],
-              vz: v[2],
-              lastHitAge: a.type ? (tau - a.t) * 1e-12 : -1,
-              collisionType: a.type
-            };
-          }),
-          entry = lookup(wallLog, tau),
+        eachVelocity(t, (vx, vy, vz) => {
+          v2 += vx * vx + vy * vy + vz * vz;
+          px += m * vx;
+          py += m * vy;
+          pz += m * vz;
+        });
+        const entry = lookup(wallLog, tau),
           temperature = (m * v2) / (3 * N * kB),
           K = 0.5 * m * v2,
           V = (L * 1e-9) ** 3,
           pressure = t > 0 ? entry.impulse / (6 * (L * 1e-9) ** 2 * t) : 0;
         return {
-          ...atoms[0],
-          atoms,
+          ...atomAt(tracks[0], tau),
           temperature,
           pressure,
           idealPressure: (N * kB * temperature) / V,
@@ -253,8 +262,11 @@
           momentumZ: pz
         };
       };
+      const sample = t => ({ ...summary(t), atoms: tracks.map(rows => atomAt(rows, t * 1e12)) });
       return trajectory(duration * 1e-12, sample, {
         particleMass: m,
+        plotSample: summary,
+        eachVelocity,
         radius: R * 1e-9,
         collisionLog: log,
         displayScale: 1e9,
