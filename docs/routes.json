@@ -242,8 +242,7 @@
       ],
       "sources": [
         "research/haha90-audit/implementation-plan.json",
-        "research/haha90-audit/IMPLEMENTATION.md",
-        "research/haha90-audit/REPORT.md"
+        "research/haha90-audit/IMPLEMENTATION.md"
       ],
       "symbols": [],
       "checks": [

@@ -42,7 +42,7 @@ ${rows}
 |---|---|---|
 ${inventory}
 
-機器可讀的需求、證據與下一步見 [implementation-plan.json](implementation-plan.json)。原站說明及截圖見 [index.html](index.html)。先更新 JSON 的 existingComparison 欄位，再執行 node tools/build-replication-tracker.cjs 產生本表。
+機器可讀的需求、證據與下一步見 [implementation-plan.json](implementation-plan.json)。原站說明與截圖因授權未確認，不放在公開 repo。先更新 JSON 的 existingComparison 欄位，再執行 node tools/build-replication-tracker.cjs 產生本表。
 `;
 fs.writeFileSync(path.join(dir,'IMPLEMENTATION.md'),text);
 console.log('Existing source coverage: '+JSON.stringify(counts)+'; local inventory: '+allModels.length);

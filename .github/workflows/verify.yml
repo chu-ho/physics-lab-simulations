@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 
-# 同一個 PR 有新 commit 時取消舊的檢查；main 的檢查不取消。
+# 同一個 PR 有新 commit 時取消舊的檢查；main 的檢查與發布不取消。
 concurrency:
   group: verify-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -28,3 +28,39 @@ jobs:
         run: npm run format:check
       - name: Full verification suite
         run: npm test
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Every experiment in real Chrome
+        run: npm run test:browser
+
+  # 兩項檢查都通過才發布，而且只發布 tools/build-site.cjs 列出的網站檔案。
+  deploy:
+    needs: [verify, browser]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build-site.cjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: artifacts/site
+      - id: deployment
+        uses: actions/deploy-pages@v4

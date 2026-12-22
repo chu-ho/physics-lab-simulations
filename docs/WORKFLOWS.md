@@ -35,16 +35,16 @@ node tools/context.cjs --task legacy-stairs
    | `tests/verify-<id>.cjs` | 獨立物理驗證，不只驗證函式能執行 |
    | `docs/EXPERIMENTS.md`、`docs/CURRICULUM.md`、README 的模型數 | 索引、範圍與數量 |
 
-4. 執行 `npm run build`，重新產生 catalog、版本參數與原站對照表。漏掉的檔案由 `npm run check` 與 `npm test` 指出。
+4. 執行 `npm run build`，重新產生 catalog、版本參數、原站對照表與公開名稱清單。漏掉的檔案由 `npm run check` 與 `npm test` 指出。
 5. 有獨立入口例外時，同步更新 `assets/library.js`；不要只改文件。
 6. 完成必要的視覺預覽。若新增場景未可視或模型有錯，不能只以總覽存在宣告完成。
 
 ## 分支、PR 與合併
 
 1. 從最新的 `origin/main` 開分支：`feat/`、`fix/`、`chore/` 加簡短名稱。平行工作使用各自的 worktree。
-2. 推送前執行 `npm run format`、`npm run build`、`npm run check`、`npm test`。
+2. 推送前執行 `npm run format`、`npm run build`、`npm run check`、`npm test`；畫面有變動時加跑 `npm run test:browser`（可指定實驗 id）。
 3. PR 依範本寫明改了什麼、決策與未做、驗證結果。影響後續工作的取捨另記入 [決策紀錄](DECISIONS.md)。
-4. **等 `verify` 通過才合併。** main 一更新，GitHub Pages 就會發布，不會等測試結果。
+4. `verify` 與 `browser` 通過才能合併。合併後 main 會重跑兩項檢查，通過才發布網站；發布內容由 `tools/build-site.cjs` 決定。
 5. `assets/catalog.js` 或 HTML 的 `?v=` 發生衝突時，不要手動合併：先解決其他檔案，再執行 `npm run build`。
 6. 合併後刪除遠端與本機分支，並移除用完的 worktree。
 

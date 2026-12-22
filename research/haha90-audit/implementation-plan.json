@@ -10,9 +10,7 @@
       "title": "飛機投彈",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/airplaneBoom2024/airplaneBoom2024.html",
-      "sourceScreenshot": "screenshots/001-airplaneBoom2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "飛機投彈\n動畫全螢幕\n\n飛機投彈\n\n說明影片：",
       "relatedModelIds": [
         "airplane-drop"
       ],
@@ -55,9 +53,7 @@
       "title": "安全拋物線",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/safeParabola2023/safeParabola2023.html",
-      "sourceScreenshot": "screenshots/002-safeParabola2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "安全拋物線\n動畫全螢幕\n\n↑安全拋物線，同時圓，頂點橢圓\n\n說明影片：",
       "relatedModelIds": [
         "safe-parabola"
       ],
@@ -100,9 +96,7 @@
       "title": "相對運動",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/relativeMotion2023/relativeMotion2023.html",
-      "sourceScreenshot": "screenshots/003-relativeMotion2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "相對運動\n動畫全螢幕\n\n↑相對運動，當攝影機對準紅球時，藍球是作什麼運動呢？\n\n說明影片：",
       "relatedModelIds": [
         "river",
         "pursuit",
@@ -147,9 +141,7 @@
       "title": "射猴子",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/shootMonkey2023/shootMonkey2023.html",
-      "sourceScreenshot": "screenshots/004-shootMonkey2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "射猴子\n動畫全螢幕\n\n↑獵槍射猴子，應該瞄準哪裡呢？\n\n說明影片：",
       "relatedModelIds": [
         "shoot-monkey"
       ],
@@ -193,9 +185,7 @@
       "title": "斜面上的斜拋",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/projectileOnBevel2023/projectileOnBevel2023.html",
-      "sourceScreenshot": "screenshots/005-projectileOnBevel2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "斜面上的斜拋\n動畫全螢幕\n\n↑斜面上的斜拋，換個角度，你可以用不同的方式來分析。\n\n說明影片：",
       "relatedModelIds": [
         "inclined-projectile"
       ],
@@ -234,9 +224,7 @@
       "title": "斜面上的投影",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/shadowOnBevel2023/shadowOnBevel2023.html",
-      "sourceScreenshot": "screenshots/006-shadowOnBevel2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "斜面上的投影\n動畫全螢幕\n\n↑斜面上的投影，光照射，影子做甚麼運動？\n\n說明影片：",
       "relatedModelIds": [
         "incline-shadow"
       ],
@@ -279,9 +267,7 @@
       "title": "斜拋幾度拋最遠",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/howToProjectleFar2026/howToProjectleFar2026.html",
-      "sourceScreenshot": "screenshots/007-howToProjectleFar2026.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "斜拋幾度拋最遠\n動畫全螢幕\n\n說明影片：\n\n計算證明：",
       "relatedModelIds": [
         "projectile",
         "inclined-projectile",
@@ -326,9 +312,7 @@
       "title": "簡諧運動",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/SHM2022/SHM2022.html",
-      "sourceScreenshot": "screenshots/008-SHM2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "簡諧運動\n動畫全螢幕\n\n↑簡諧運動是等速率圓周運動在直徑的投影",
       "relatedModelIds": [
         "spring",
         "circular",
@@ -373,9 +357,7 @@
       "title": "鉛直彈簧SHM",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/vSHM2024/vSHM2024.html",
-      "sourceScreenshot": "screenshots/009-vSHM2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "鉛直彈簧SHM\n動畫全螢幕\n\n分析鉛直彈簧簡諧運動，比水平彈簧簡諧運動複雜一些，因為鉛直的同時牽涉重力位能與彈力位能。\n不過，我們可以把重力位能與彈力位能合在一起看成是〝神奇的彈力位能〞。\n觀察動畫，想一想，彈力位能 與神奇的彈力位能，相同點是什麼？不同點又是什麼？\n\n說明影片：",
       "relatedModelIds": [
         "spring",
         "bungee",
@@ -420,9 +402,7 @@
       "title": "彈簧力學能守恆",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/springEnergy/springEnergy.html",
-      "sourceScreenshot": "screenshots/010-springEnergy.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "彈簧力學能守恆\n[這個動畫需要 FlashPlayer]\n\n這是水平彈簧的簡諧運動，你可以看出振盪物體在各位置的\n動能與彈力位能之關係，雖然每個地方的動能與位能不同，\n但是相加後的總力學能卻是保持不變的。\n\n想一想：\n動能最大的地方在哪裡？位能最大的地方在哪裡？\n動能與位能相等的地方距離平衡點有多遠？\n是什麼條件讓力學能保持不變？\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [
         "spring"
       ],
@@ -462,9 +442,7 @@
       "title": "飛輪組",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/rotationWheel/rotationWheel.html",
-      "sourceScreenshot": "screenshots/011-rotationWheel.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "飛輪組\n[這個動畫需要 FlashPlayer]\n\n在學習轉動的單元裡，這是一個常常出現的題目：\n畫面中A、B輪用黃色皮帶相連，C、D輪用藍色皮帶相連，B、C輪則固定在同一個軸心上，\n已知各輪的半徑比，且皮帶與輪之間不會滑動，如果A轉一圈，D會轉幾圈？\n\n提示：仔細觀察，用皮帶相連的輪子，什麼會相同？\n            同一軸心的輪子，又是什麼會相同？(角速度？輪邊的速率？)\n\n你可以改變各輪的半徑，也可以調整轉動的速率。\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [
         "belt-wheels"
       ],
@@ -507,9 +485,7 @@
       "title": "終端速度",
       "category": "運動學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/terminalVelocity2023/terminalVelocity2023.html",
-      "sourceScreenshot": "screenshots/012-terminalVelocity2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "終端速度\n動畫全螢幕\n\n↑自由落下的物體，若受到空氣阻力，且阻力大小與速度成正比(f=kv)\n 物體落下速度越快，阻力就越大，物體就越難以加速。\n 物體能達到的最大速度，就稱為終端速度(terminal velocity)。\n\n說明影片：",
       "relatedModelIds": [
         "drag"
       ],
@@ -548,9 +524,7 @@
       "title": "滑下或倒下",
       "category": "靜力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/slipOrFall2023/slipOrFall2023.html",
-      "sourceScreenshot": "screenshots/013-slipOrFall2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "滑下或倒下\n動畫全螢幕\n\n↑先滑下或先倒下呢？\n\n說明影片：",
       "relatedModelIds": [
         "incline",
         "slip-or-tip"
@@ -594,9 +568,7 @@
       "title": "堆木塊",
       "category": "靜力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/stackBlock2023/stackBlock2023.html",
-      "sourceScreenshot": "screenshots/014-stackBlock2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "堆木塊\n動畫全螢幕\n\n↑堆木塊，推木塊，你能把木塊推多遠呢？\n\n說明影片：",
       "relatedModelIds": [
         "block-stack"
       ],
@@ -639,9 +611,7 @@
       "title": "把自己拉起來",
       "category": "靜力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/pullSelf2024/pullSelf2024.html",
-      "sourceScreenshot": "screenshots/015-pullSelf2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "小明能把自己拉上去嗎？\n動畫全螢幕\n\n小明能把自己拉上去嗎？\n\n說明影片(1/2)：\n\n說明影片(2/2)：",
       "relatedModelIds": [
         "self-pull"
       ],
@@ -684,9 +654,7 @@
       "title": "阿特伍機",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/atwoodMachine2024/atwoodMachine2024.html",
-      "sourceScreenshot": "screenshots/016-atwoodMachine2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "會動的阿特伍機\n動畫全螢幕\n\n會動的阿特伍機，你會算嗎？\n\n說明影片：",
       "relatedModelIds": [
         "atwood",
         "massive-pulley",
@@ -731,9 +699,7 @@
       "title": "輸送帶與摩擦力",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/conveyorFriction2023/conveyorFriction2023.html",
-      "sourceScreenshot": "screenshots/017-conveyorFriction2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "輸送帶與摩擦力\n動畫全螢幕\n\n↑輸送帶與摩擦力\n\n說明影片：",
       "relatedModelIds": [
         "conveyor-friction"
       ],
@@ -776,9 +742,7 @@
       "title": "過彎摔車",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/bikeAndDriver2023/bikeAndDriver2023.html",
-      "sourceScreenshot": "screenshots/018-bikeAndDriver2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "過彎摔車\n動畫全螢幕\n\n車輛轉彎時，怎樣會摔車呢？\n\n說明影片：",
       "relatedModelIds": [
         "banked",
         "bicycle-friction",
@@ -823,9 +787,7 @@
       "title": "斜拋空中爆",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/projectileAndExplode2024/projectileAndExplode2024.html",
-      "sourceScreenshot": "screenshots/019-projectileAndExplode2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "斜拋空中爆\n動畫全螢幕\n\n斜拋空中爆\n\n說明影片：",
       "relatedModelIds": [
         "projectile-explosion"
       ],
@@ -868,9 +830,7 @@
       "title": "光滑斜面向後滑",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/bevelSlideBack2024/bevelSlideBack2024.html",
-      "sourceScreenshot": "screenshots/020-bevelSlideBack2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "光滑斜面向後滑\n動畫全螢幕\n\n小球向前滾下來，光滑斜面向後滑\n\n說明影片：",
       "relatedModelIds": [
         "recoiling-wedge"
       ],
@@ -913,9 +873,7 @@
       "title": "雙體運動",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/twoBodyMotion2024/twoBodyMotion2024.html",
-      "sourceScreenshot": "screenshots/021-twoBodyMotion2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "雙體運動\n動畫全螢幕\n\n人在船上向前走，船在腳下向後退，質心維持不移動，輕者多去重少回。\n\n說明影片：",
       "relatedModelIds": [
         "center-of-mass",
         "person-boat"
@@ -959,9 +917,7 @@
       "title": "錐動擺的角動量",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/angularMomentumOfCircle2023/angularMomentumOfCircle2023.html",
-      "sourceScreenshot": "screenshots/022-angularMomentumOfCircle2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "錐動擺的角動量守恆嗎\n動畫全螢幕\n\n錐動擺的角動量守恆嗎？\n\n說明影片：",
       "relatedModelIds": [
         "conical"
       ],
@@ -1003,9 +959,7 @@
       "title": "鉛直半圓軌道運動",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/verticalHalfCircle2023/verticalHalfCircle2023.html",
-      "sourceScreenshot": "screenshots/023-verticalHalfCircle2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "鉛直半圓軌道運動\n動畫全螢幕\n\n↑鉛直半圓軌道運動，初速Vo至少應為多少，才能讓質點走完半圓軌道而不在途中落下？\n\n說明影片：",
       "relatedModelIds": [
         "vertical-circle"
       ],
@@ -1047,9 +1001,7 @@
       "title": "環球碰撞",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/ringBall2024/ringBall2024.html",
-      "sourceScreenshot": "screenshots/024-ringBall2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "環球碰撞\n動畫全螢幕\n\n環與球碰撞\n\n說明影片：",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -1089,9 +1041,7 @@
       "title": "向左滾？向右滾？",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/theAxis/theAxis.html",
-      "sourceScreenshot": "screenshots/025-theAxis.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "向左滾？向右滾？\n[這個動畫需要 FlashPlayer]\n\n這是一個拉線軸的動畫，線軸的外圈只能在地上純滾動，你的手拉著纏在內圈的繩子，\n\n試試看，當繩子向右拉時，線軸往哪邊滾？當繩子向上拉時，線軸又往哪邊滾？\n\n當繩子向某個角度拉時，線軸既不向右也不像左滾？\n\n想一想，這個特殊的角度符合怎樣的條件？\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [
         "rolling",
         "torque"
@@ -1134,9 +1084,7 @@
       "title": "離心力與柯氏力",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/centrifugalForce2022/centrifugalForce2022.html",
-      "sourceScreenshot": "screenshots/026-centrifugalForce2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "離心力與柯氏力\n動畫全螢幕\n\n↑假想力、離心力、柯氏力\n\n1.加速座標看見假想力\n2.旋轉座標看見離心力\n3.旋轉座標看有速度的物體，看見柯氏力。\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -1176,9 +1124,7 @@
       "title": "桌子上有洞",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/holeOnTable2024/holeOnTable2024.html",
-      "sourceScreenshot": "screenshots/027-holeOnTable2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "桌子上有洞\n動畫全螢幕\n\n桌子上有洞，下一句你會嗎？\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -1218,9 +1164,7 @@
       "title": "轉動的Y形桿",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/rotatingY2024/rotatingY2024.html",
-      "sourceScreenshot": "screenshots/028-rotatingY2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "轉動的Y形桿\n動畫全螢幕\n\n轉動的Y形桿，穩定平衡嗎？\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -1251,9 +1195,7 @@
       "title": "直線碰撞",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/linearCollision2023/linearCollision2023.html",
-      "sourceScreenshot": "screenshots/029-linearCollision2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "直線碰撞\n動畫全螢幕\n\n↑直線碰撞\n\n說明影片：",
       "relatedModelIds": [
         "collision"
       ],
@@ -1295,9 +1237,7 @@
       "title": "平面彈性碰撞",
       "category": "動力學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/collision2D2023/collision2D2023.html",
-      "sourceScreenshot": "screenshots/030-collision2D2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "平面彈性碰撞\n動畫全螢幕\n\n↑平面彈性碰撞\n\n說明影片：\n\n深度講解：有摩擦力的平面彈性碰撞",
       "relatedModelIds": [
         "collision-2d"
       ],
@@ -1339,9 +1279,7 @@
       "title": "行星軌道N次方",
       "category": "萬有引力",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/orbitalGravityN2024/orbitalGravityN2024.html",
-      "sourceScreenshot": "screenshots/031-orbitalGravityN2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "行星軌道N次方\n動畫全螢幕\n\n如果萬有引力不是距離平方反比，軌道仍是橢圓形嗎？\n\n說明影片：",
       "relatedModelIds": [
         "orbit"
       ],
@@ -1383,9 +1321,7 @@
       "title": "洲際斜拋",
       "category": "萬有引力",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/intercontinentalProjectile2024/intercontinentalProjectile2024.html",
-      "sourceScreenshot": "screenshots/032-intercontinentalProjectile2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "洲際斜拋\n動畫全螢幕\n\n洲際斜拋\n\n說明影片：",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -1425,9 +1361,7 @@
       "title": "雙星互繞",
       "category": "萬有引力",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/twoStar2024/twoStar2024.html",
-      "sourceScreenshot": "screenshots/033-twoStar2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "雙星互繞\n動畫全螢幕\n\n↑雙星互繞，總力學能是多少呢？\n\n說明影片：",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -1467,9 +1401,7 @@
       "title": "平拋與圓錐",
       "category": "萬有引力",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/projectileCone2025/projectileCone2025.html",
-      "sourceScreenshot": "screenshots/034-projectileCone2025.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "平拋與圓錐曲線\n動畫全螢幕\n\n平拋與圓錐曲線\n\n說明影片：",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -1509,9 +1441,7 @@
       "title": "水平彈簧雙振子",
       "category": "彈簧與木塊",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/springBlockAH/springBlockAH.html",
-      "sourceScreenshot": "screenshots/035-springBlockAH.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "水平彈簧雙振子\n動畫全螢幕\n\n↑水平彈簧雙振子",
       "relatedModelIds": [
         "center-of-mass"
       ],
@@ -1553,9 +1483,7 @@
       "title": "彈簧木塊細線",
       "category": "彈簧與木塊",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/springBlockAndWire2024/springBlockAndWire2024.html",
-      "sourceScreenshot": "screenshots/036-springBlockAndWire2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "彈簧木塊與細線\n動畫全螢幕\n\n彈簧與細線，有何不同？\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -1595,9 +1523,7 @@
       "title": "落下物體壓彈簧",
       "category": "彈簧與木塊",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/springBlockCV/springBlockCV.html",
-      "sourceScreenshot": "screenshots/037-springBlockCV.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "落下物體壓彈簧\n動畫全螢幕\n\n↑落下物體壓彈簧",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -1637,9 +1563,7 @@
       "title": "鉛直雙振子壓放",
       "category": "彈簧與木塊",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/springBlockDVPress/springBlockDVPress.html",
-      "sourceScreenshot": "screenshots/038-springBlockDVPress.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "鉛直雙振子壓放\n動畫全螢幕\n\n↑鉛直雙振子壓放\n\n說明影片：",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -1679,9 +1603,7 @@
       "title": "阻尼振盪",
       "category": "彈簧與木塊",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/dampingOscillation2022/dampingOscillation2022.html",
-      "sourceScreenshot": "screenshots/039-dampingOscillation2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "阻尼振盪\n動畫全螢幕\n\n↑阻尼振盪",
       "relatedModelIds": [
         "damped"
       ],
@@ -1723,9 +1645,7 @@
       "title": "受迫振盪",
       "category": "彈簧與木塊",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/forcedOscillation2022/forcedOscillation2022.html",
-      "sourceScreenshot": "screenshots/040-forcedOscillation2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "受迫振盪\n動畫全螢幕\n\n↑受迫振盪",
       "relatedModelIds": [
         "driven"
       ],
@@ -1767,9 +1687,7 @@
       "title": "耦合振盪",
       "category": "彈簧與木塊",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/couplingOscillation2022/couplingOscillation2022.html",
-      "sourceScreenshot": "screenshots/041-couplingOscillation2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "耦合振盪\n動畫全螢幕\n\n↑耦合振盪",
       "relatedModelIds": [
         "center-of-mass",
         "massive-spring"
@@ -1812,9 +1730,7 @@
       "title": "彈簧阿特伍機",
       "category": "彈簧與木塊",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/springAtwood2023/springAtwood2023.html",
-      "sourceScreenshot": "screenshots/042-springAtwood2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "彈簧阿特伍機\n動畫全螢幕\n\n↑彈簧阿特伍機",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -1854,9 +1770,7 @@
       "title": "質點撞棒",
       "category": "剛體碰撞",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/ballHitRod/ballHitRod.html",
-      "sourceScreenshot": "screenshots/043-ballHitRod.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "質點撞棒\n動畫全螢幕\n\n↑質點撞棒",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -1896,9 +1810,7 @@
       "title": "彈跳球",
       "category": "剛體碰撞",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/superBall2022/superBall2022.html",
-      "sourceScreenshot": "screenshots/044-superBall2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "彈跳球\n動畫全螢幕\n\n↑彈跳球\n\n關鍵字：Ball bouncing under a table 、 ultra elastic rough ball",
       "relatedModelIds": [
         "stairs"
       ],
@@ -1940,9 +1852,7 @@
       "title": "焦耳實驗",
       "category": "熱學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/JouleExperiment/JouleExperiment.html",
-      "sourceScreenshot": "screenshots/045-JouleExperiment.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "焦耳實驗\n[這個動畫需要 FlashPlayer]\n\n焦耳的實驗，當兩旁重錘落下時，釋放出重力位能(重力作功)，帶動桶內攪拌器克服水的\n阻力而攪拌水，水溫因此升高(水吸熱)，這說明了功與熱其實是相當的東西，稱為 熱功當量。\n\n請問：1卡 = _____ 焦耳。\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -1982,9 +1892,7 @@
       "title": "熱運動",
       "category": "熱學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/thermal3D/thermal3D.html",
-      "sourceScreenshot": "screenshots/046-thermal3D.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "熱運動\n[這個動畫需要 FlashPlayer]\n\n什麼是熱，熱就是分子的振動，讓我們來看看是不是這樣。\n\n太陽靠近時(溫度高)，分子振動快或慢？\n\n冰棒靠近時(溫度低)，分子振動快或慢？\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -2024,9 +1932,7 @@
       "title": "理想氣體模型",
       "category": "熱學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/airDynamics2024/airDynamics2024.html",
-      "sourceScreenshot": "screenshots/047-airDynamics2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "理想氣體模型\n動畫全螢幕\n\n氣體動力論的理想氣體模型\n\n說明影片：",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -2066,9 +1972,7 @@
       "title": "氣體分子速率分布",
       "category": "熱學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/MaxwellBoltzmannDistribution2024/MaxwellBoltzmannDistribution2024.html",
-      "sourceScreenshot": "screenshots/048-MaxwellBoltzmannDistribution2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "氣體分子速率分布(Maxwell–Boltzmann distribution)\n動畫全螢幕\n\n氣體分子速率分布(Maxwell–Boltzmann distribution)\n\n說明影片：",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -2108,9 +2012,7 @@
       "title": "能量均分定理",
       "category": "熱學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/equipartitionTheorem2024/equipartitionTheorem2024.html",
-      "sourceScreenshot": "screenshots/049-equipartitionTheorem2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "能量均分定理\n動畫全螢幕\n\n能量均分定理(Equipartition Theorem)\n\n說明影片：",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -2150,9 +2052,7 @@
       "title": "鉛直汽缸壓縮",
       "category": "熱學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/verticalPiston2025/verticalPiston2025.html",
-      "sourceScreenshot": "screenshots/050-verticalPiston2025.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "鉛直絕熱汽缸壓縮\n動畫全螢幕\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -2192,9 +2092,7 @@
       "title": "基礎波動",
       "category": "波動",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/wave2DBasic/wave2DBasic.html",
-      "sourceScreenshot": "screenshots/051-wave2DBasic.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "基礎波動\n動畫全螢幕\n\n↑各種基本的波動",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -2235,9 +2133,7 @@
       "title": "駐波的產生",
       "category": "波動",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/wave2DStandingWave/wave2DStandingWave.html",
-      "sourceScreenshot": "screenshots/052-wave2DStandingWave.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "駐波的產生\n動畫全螢幕\n\n↑駐波是由兩個反向的週期波疊加而成的",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -2276,9 +2172,7 @@
       "title": "管內縱波",
       "category": "波動",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/wave2DLongitudinal/wave2DLongitudinal.html",
-      "sourceScreenshot": "screenshots/053-wave2DLongitudinal.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "管內的縱波\n動畫全螢幕\n\n↑各種在管內傳遞的縱波",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -2317,9 +2211,7 @@
       "title": "A繩入B繩",
       "category": "波動",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/wave2DAtoB/wave2DAtoB.html",
-      "sourceScreenshot": "screenshots/054-wave2DAtoB.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "A繩入B繩\n動畫全螢幕\n\n↑A繩入B繩，B繩密度可調\n\n說明影片：\n\n透射波與反射波振幅能量計算",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -2358,9 +2250,7 @@
       "title": "橫波變縱波",
       "category": "波動",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/waveT2WaveL/waveT2WaveL.html",
-      "sourceScreenshot": "screenshots/055-waveT2WaveL.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "橫波變縱波\n動畫全螢幕\n\n↑橫波變縱波",
       "relatedModelIds": [
         "basic-waves",
         "longitudinal-tube"
@@ -2402,9 +2292,7 @@
       "title": "橫波波函數",
       "category": "波動",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/waveFunction/waveFunction.html",
-      "sourceScreenshot": "screenshots/056-waveFunction.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "橫波的波函數\n動畫全螢幕\n\n↑橫波的波函數",
       "relatedModelIds": [
         "basic-waves"
       ],
@@ -2445,9 +2333,7 @@
       "title": "橫波的力學能",
       "category": "波動",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/waveEnergyOnString/waveEnergyOnString.html",
-      "sourceScreenshot": "screenshots/057-waveEnergyOnString.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "橫波的力學能\n動畫全螢幕\n\n↑行進波與駐波傳遞時，動能與彈力位能是如何分佈的呢？\n\n說明影片：",
       "relatedModelIds": [
         "standing-waves",
         "wave-function"
@@ -2490,9 +2376,7 @@
       "title": "雙點波源干涉",
       "category": "波動",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/interferenceTwoSource2023/interferenceTwoSource2023.html",
-      "sourceScreenshot": "screenshots/058-interferenceTwoSource2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "雙點波源干涉\n動畫全螢幕\n\n↑雙點波源，藉由建設性干涉與破壞性干涉形成腹線與節線\n\n說明影片：",
       "relatedModelIds": [
         "double-slit"
       ],
@@ -2533,9 +2417,7 @@
       "title": "共鳴氣柱實驗",
       "category": "聲音",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/resonanceExperiment/resonanceExperiment.html",
-      "sourceScreenshot": "screenshots/059-resonanceExperiment.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "共鳴氣柱實驗\n[這個動畫需要 FlashPlayer]\n\n這是實驗室裡找聲波波長實驗的模擬動畫，動畫中，調整水杯的高低可改變空氣柱的長度，\n\n當空氣駐的長度符合某些條件時，音叉發出的聲波就會在空氣柱中形成駐波，決定聲音是否共鳴。\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [
         "longitudinal-tube"
       ],
@@ -2578,9 +2460,7 @@
       "title": "波以耳實驗",
       "category": "聲音",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/bell/bell.html",
-      "sourceScreenshot": "screenshots/060-bell.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "波以耳實驗\n[這個動畫需要 FlashPlayer]\n\n波以耳的實驗，玻璃罩內的空氣經由幫浦抽掉後，鈴聲就傳不出來了。\n\n證明了聲波是需要介質傳遞的。記的開喇叭。\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -2621,9 +2501,7 @@
       "title": "聲速",
       "category": "聲音",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/speedSound/speedSound.html",
-      "sourceScreenshot": "screenshots/061-speedSound.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "聲速\n[這個動畫需要 FlashPlayer]\n\n小明和姊姊出去玩，結果和姊姊走丟了，原來他和姊姊在山中的岔路分開，各自登上了一座山，\n小明哭著要找姊姊，請問姊姊何時會聽到小明的哭聲？\n\n調整動畫中北風與太陽的大小可決定環境的溫度，而決定聲音的速度。\n\n想一想，溫度越高，聲速越快還是越慢？\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -2663,9 +2541,7 @@
       "title": "回聲",
       "category": "聲音",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/backSound/backSound.html",
-      "sourceScreenshot": "screenshots/062-backSound.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "回聲\n[這個動畫需要 FlashPlayer]\n\n接續前一個小明和姊姊走失的故事(聲速的動畫)......\n姊姊聽到哭聲後立刻下山要來找小明，這時小明的哭聲藉由山壁反射回來，\n小明聽到自己的回聲就開始思考，如果山壁靠的太近，會不會就分不出原聲與回聲？\n\n請你用滑鼠移動山壁，幫小明解決疑惑吧。\n\n山壁靠多近時，會分不出原聲與回聲呢？\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [],
       "status": "implemented",
       "modelIds": [
@@ -2706,9 +2582,7 @@
       "title": "都卜勒效應",
       "category": "聲音",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/DopplerEffect2024/DopplerEffect2024.html",
-      "sourceScreenshot": "screenshots/063-DopplerEffect2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "都卜勒效應\n動畫全螢幕\n\n聲源移動改變波長\n觀察者移動改變波速\n兩個人一起改變頻率\n就是都普勒效應\n\n說明影片：",
       "relatedModelIds": [
         "sound-speed"
       ],
@@ -2751,9 +2625,7 @@
       "title": "聲音三要素",
       "category": "聲音",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/soundCHCH/soundCHCH.html",
-      "sourceScreenshot": "screenshots/064-soundCHCH.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "聲音三要素\n[這個動畫需要 FlashPlayer]\n\n這個動畫在說明聲音三要素，利用右邊的按鈕，你可以選擇不同的聲音高低，也可以選擇\n不同的音色，或者聽聽噪音。按下播放鈕，聲音就會自動播放，還可以調整聲音大小喔。\n\n聲音的波形會顯示在中間的螢幕上，仔細觀察，想一想：\n聲音的響度由聲波的哪個性質決定？\n聲音的高低由聲波的哪個性質決定？\n聲音的品質由聲波的哪個性質決定？\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [
         "resonance-column",
         "vacuum-bell"
@@ -2797,9 +2669,7 @@
       "title": "頻譜與波形",
       "category": "聲音",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/soundWaveform/soundWaveform.html",
-      "sourceScreenshot": "screenshots/065-soundWaveform.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "頻譜與波形\n[這個動畫需要 FlashPlayer]\n\n頻譜與波形的動畫，其實就是新版的聲音三要素。\n\n你可以調整基音泛音的振幅比例、基音的頻率以及音量大小，觀察頻譜與波形的變化。\n\n想一想，利用這個動畫，你能說明什麼是「音調相同但音色不同」嗎？\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [
         "sound-elements"
       ],
@@ -2841,9 +2711,7 @@
       "title": "方波傅立葉",
       "category": "聲音",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/fourierSqareWave/fourierSqareWave.html",
-      "sourceScreenshot": "screenshots/066-fourierSqareWave.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "方波傅立葉\n\n↑不同頻率與振幅的簡諧運動疊加成方波",
       "relatedModelIds": [
         "sound-elements",
         "shm-projection"
@@ -2885,9 +2753,7 @@
       "title": "平面鏡成像",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/mirrorImage2021/mirrorImage2021.html",
-      "sourceScreenshot": "screenshots/067-mirrorImage2021.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "平面鏡成像\n動畫全螢幕\n\n平面鏡成像，鏡子可以調整位置和長度喔！眼睛也可以調整位置，\n試試看，哪些物體的像看得見，哪些看不見呢？\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -2926,9 +2792,7 @@
       "title": "兩人同鏡",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/twoPersonOneMirror2021/twoPersonOneMirror2021.html",
-      "sourceScreenshot": "screenshots/068-twoPersonOneMirror2021.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "兩人同鏡\n動畫全螢幕\n\n↑兩人同鏡。\n\n\n兩個人共用同一面鏡子，鏡子要多長，才能讓兩個人都看到自己全身的像呢？\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -2967,9 +2831,7 @@
       "title": "雙鏡成多像",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/doubleMirrorImage2021/doubleMirrorImage2021.html",
-      "sourceScreenshot": "screenshots/069-doubleMirrorImage2021.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "雙鏡成多像\n動畫全螢幕\n\n↑雙鏡成多像。\n\n\n兩個平面鏡夾90度，試問站在兩鏡中間的人可以看到幾個像？\n\n這是一個參考書裡常見的考題，每次說明時，都覺得講一百句話不如看一眼。\n\n上面的動畫中，你可以調整鏡子所夾的角度，物體與眼睛的位置，將滑鼠移到像的位置，還可看到光是如何打進眼睛的。\n\n　\n\n仔細觀察，你發現了嗎？\n\n反射奇數次的影像會左右相反，反射偶數次的則不會。\n\n試試看，你還能發現哪些以前不曾注意過的現象？\n\n　\n\n你也可以動動手，拿起兩面鏡子試一試，很有趣喔！\n\n↑兩鏡夾90度。\n\n↑兩鏡夾60度。\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -3008,9 +2870,7 @@
       "title": "曲面鏡反射",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/curveMirrorReflection2021/curveMirrorReflection2021.html",
-      "sourceScreenshot": "screenshots/070-curveMirrorReflection2021.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "曲面鏡反射\n動畫全螢幕\n\n↑曲面鏡反射\n\n\n試試看\n\n1.平行光平行對稱軸射向拋物面鏡。\n\n2.點光源由橢圓面鏡的其中一個焦點射出。\n\n3.點光源由雙曲面鏡的其中一個焦點射出。\n\n說明影片：\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -3051,9 +2911,7 @@
       "title": "成像作圖",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/imageDrawing2023/imageDrawing2023.html",
-      "sourceScreenshot": "screenshots/071-imageDrawing2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "成像作圖\n動畫全螢幕\n\n↑成像作圖\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -3096,9 +2954,7 @@
       "title": "折射的原因",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/deflection2023/deflection2023.html",
-      "sourceScreenshot": "screenshots/072-deflection2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "光的折射\n動畫全螢幕\n\n把光線想像成二輪車，可以看到：\n(1)光由快到慢，偏向法線\n(2)光由慢到快，偏離法線\n(3)光由慢到快，且入射角大於臨界角，不折射全反射。\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -3140,9 +2996,7 @@
       "title": "多層折射",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/mutiLayer/mutiLayer.html",
-      "sourceScreenshot": "screenshots/073-mutiLayer.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "多層折射\n[這個動畫需要 FlashPlayer]\n\n這個動畫演示光線經過多層平行介質的折射情形。\n\n你可以拖曳光線入設的位置，入設的角度，或改變四層介質的折射率，\n並觀察光線折射的情形。\n\n動畫中幫你預設好四種情形，你可以一一檢視。\n其中第4種情況如下圖：\n\n請你想一想：界面1有可能發生全反射嗎？界面2有可能發生全反射嗎？\n\n動手試試看吧！\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -3183,9 +3037,7 @@
       "title": "杯中吸管",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/strawInCup2026/strawInCup2026.html",
-      "sourceScreenshot": "screenshots/074-strawInCup2026.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "杯中吸管\n動畫全螢幕\n\n杯中的吸管，為何看起來折斷了呢？\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -3225,9 +3077,7 @@
       "title": "視深與實深",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/realAndApparentDepth2026/realAndApparentDepth2026.html",
-      "sourceScreenshot": "screenshots/075-realAndApparentDepth2026.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "視深與實深\n動畫全螢幕\n\n視深與實深\n\n說明影片：",
       "relatedModelIds": [
         "straw-cup"
       ],
@@ -3269,9 +3119,7 @@
       "title": "球形透鏡",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/sphereLens2026/sphereLens2026.html",
-      "sourceScreenshot": "screenshots/076-sphereLens2026.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "球形透鏡\n動畫全螢幕\n\n球形透鏡，裡面的魚看外面是否會有全反射呢？\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -3312,9 +3160,7 @@
       "title": "Fresnel Equation",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/FresnelEquation2024/FresnelEquation2024.html",
-      "sourceScreenshot": "screenshots/077-FresnelEquation2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "Fresnel Equation\n動畫全螢幕\n\n光在折射時，反射與透射強度如何分配呢？\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -3355,9 +3201,7 @@
       "title": "眼看透鏡成像",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/lensImage2026/lensImage2026.html",
-      "sourceScreenshot": "screenshots/078-lensImage2026.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "眼看透鏡成像\n動畫全螢幕\n\n眼看透鏡成像\n\n說明影片：",
       "relatedModelIds": [
         "image-drawing"
       ],
@@ -3401,9 +3245,7 @@
       "title": "成像之舞",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/dancingImage/dancingImage.html",
-      "sourceScreenshot": "screenshots/079-dancingImage.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "成像之舞\n動畫全螢幕\n\n成像之舞\n\n學生在參考書上看到的問題：\n\n透鏡成像中，將物體固定，透鏡向右運動，則成像會：\n(A) 向右移動 (B) 向左移動 (C) 先向右再向左 (D) 先向左再向右\n別再想了，用動畫試試看吧。\n動畫中，物距像距對調時，成像位置會不會改變呢？為什麼？\n\n關於透鏡成像，下列敘述何者正確？\n(A)凹透鏡成像時，像的速度必小於物的速度。\n(B)凸透鏡成像時，像的速度必小於物的速度。\n(C)凸透鏡成像時，除了物體在焦點外，物體與像的移動方向必相同。\n(D)凸透鏡成像時，若物體由焦點向透鏡移動，則像必做減速運動。\n(E)凹透鏡成像時，若物體遠離透鏡，則像必做加速運動。\n很多學生不會這個題目，就是因為沒看這個動畫，那，就看吧。\n本題的參考答案：A C D (反白看見)",
       "relatedModelIds": [
         "image-drawing",
         "eye-lens"
@@ -3448,9 +3290,7 @@
       "title": "透鏡遮一半",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/lensFilterHalf2021/lensFilterHalf2021.html",
-      "sourceScreenshot": "screenshots/080-lensFilterHalf2021.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "透鏡遮一半\n動畫全螢幕\n\n↑透鏡遮一半，成像怎麼半？\n\n\n說明影片：",
       "relatedModelIds": [
         "eye-lens",
         "image-drawing"
@@ -3494,9 +3334,7 @@
       "title": "視差法找成像位置",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/opticalParallax/opticalParallax.html",
-      "sourceScreenshot": "screenshots/081-opticalParallax.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "視差法找成像位置\n動畫全螢幕\n\n↑視差法，是光學實驗中尋找成像位置的方法，但常常實驗手冊寫得很清楚，同學們卻但不懂。\n所以我設計了這個動畫，希望方便老師們講解 ─ 視差法。\n\n想一想：\n(1) 當頭向右移動時，發現成像相對標示棒向右移動，這樣是像比較遠還是標示棒比較遠呢？\n(2) 只有虛像的位置可以用視差法找嗎？實像的位置可以用視差法找嗎？",
       "relatedModelIds": [
         "image-drawing"
       ],
@@ -3539,9 +3377,7 @@
       "title": "光學儀器",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/opticalInstruments2021/opticalInstruments2021.html",
-      "sourceScreenshot": "screenshots/082-opticalInstruments2021.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "光學儀器\n動畫全螢幕\n\n↑光學儀器",
       "relatedModelIds": [
         "image-drawing",
         "eye-lens"
@@ -3587,9 +3423,7 @@
       "title": "虹與霓",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/rainbow3D2022/rainbow3D2022.html",
-      "sourceScreenshot": "screenshots/083-rainbow3D2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "虹與霓\n動畫全螢幕\n\n↑虹與霓\n\n說明影片：",
       "relatedModelIds": [
         "sphere-lens",
         "fresnel"
@@ -3634,9 +3468,7 @@
       "title": "希區考克變焦",
       "category": "幾何光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/hitchcock2026/hitchcock2026.html",
-      "sourceScreenshot": "screenshots/084-hitchcock2026.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "希區考克變焦\n動畫全螢幕\n\n希區考克變焦\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -3676,9 +3508,7 @@
       "title": "雙狹縫繞射",
       "category": "波動光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/doubleSlit2016/doubleSlit2016.html",
-      "sourceScreenshot": "screenshots/085-doubleSlit2016.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "雙狹縫繞射\n動畫全螢幕\n\n↑雙狹縫繞射。\n  縫寬、縫距可調，狹縫、雷射可轉，可在狹縫填入折射率介質。\n\n檔案下載\n\n[離線網頁檔]",
       "relatedModelIds": [
         "double-slit"
       ],
@@ -3720,9 +3550,7 @@
       "title": "干涉繞射條紋",
       "category": "波動光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/diffractionPattern2023/diffractionPattern2023.html",
-      "sourceScreenshot": "screenshots/086-diffractionPattern2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "干涉繞射條紋\n動畫全螢幕\n\n↑干涉繞射條紋\n介紹如何計算光的干涉繞射的強度。\n\n說明影片1：\n\n說明影片2：",
       "relatedModelIds": [
         "double-slit"
       ],
@@ -3761,9 +3589,7 @@
       "title": "干涉繞射的強度",
       "category": "波動光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/diffractionIntensity2022/diffractionIntensity2022.html",
-      "sourceScreenshot": "screenshots/087-diffractionIntensity2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "干涉繞射的強度\n動畫全螢幕\n\n↑干涉繞射的強度\n介紹如何計算光的干涉繞射的強度。\n\n說明影片：",
       "relatedModelIds": [
         "double-slit"
       ],
@@ -3802,9 +3628,7 @@
       "title": "轉狹縫轉雷射",
       "category": "波動光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/rotateSlitLaserScreen/rotateSlitLaserScreen.html",
-      "sourceScreenshot": "screenshots/088-rotateSlitLaserScreen.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "轉狹縫轉雷射\n動畫全螢幕\n\n↑轉狹縫轉雷射\n\n說明影片：",
       "relatedModelIds": [
         "double-slit"
       ],
@@ -3844,9 +3668,7 @@
       "title": "光柵",
       "category": "波動光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/opticalGrating2026/opticalGrating2026.html",
-      "sourceScreenshot": "screenshots/089-opticalGrating2026.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "光柵\n動畫全螢幕\n\n光柵繞射，哪裡會有熱射條紋？\n\n說明影片：",
       "relatedModelIds": [
         "double-slit"
       ],
@@ -3886,9 +3708,7 @@
       "title": "光的三原色",
       "category": "波動光學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/color3Origin2022/color3Origin2022.html",
-      "sourceScreenshot": "screenshots/090-color3Origin2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "光的三原色\n動畫全螢幕\n\n↑光的三原色",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -3926,9 +3746,7 @@
       "title": "金箔驗電器",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/electroScope2024/electroScope2024.html",
-      "sourceScreenshot": "screenshots/091-electroScope2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "金箔驗電器\n動畫全螢幕\n\n金箔驗電器有兩個功能：\n1.檢驗待測棒是否帶電\n2.檢驗待測棒與驗電器電性同性或異性\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -3966,9 +3784,7 @@
       "title": "雙點電荷",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/twoCharge2025/twoCharge2025.html",
-      "sourceScreenshot": "screenshots/092-twoCharge2025.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "雙點電荷\n動畫全螢幕\n\n說明影片：",
       "relatedModelIds": [],
       "status": "in-progress",
       "modelIds": [
@@ -4006,9 +3822,7 @@
       "title": "ILB LvB",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/ILBLVB2022/ILBLVB2022.html",
-      "sourceScreenshot": "screenshots/093-ILBLVB2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "ILB LvB\n動畫全螢幕\n\n載流直導線在均勻場中，電流磁力線與環境磁力線互相排斥各自縮短。\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4039,9 +3853,7 @@
       "title": "電場單擺",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/electricPendulum/electricPendulum.html",
-      "sourceScreenshot": "screenshots/094-electricPendulum.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "電場單擺\n[這個動畫需要 FlashPlayer]\n\n有一個考題是這樣的，一個單擺的擺錘帶正電，放在一水平的向右電場中，\n\n將擺錘由鉛直釋放，會發生什麼事情?\n\n我喜歡用這樣的方式思考：\n\n        擺錘同時受到固定不變的重力mg↓，以及電力qE→，\n\n        可以合起來看成等效的重力mg'向右下方。\n\n動畫中，你可以調整電場的大小，選擇觀看的方式，還可以讓單擺晃動。\n\n想一想：等效的重力mg'的大小該如何計算呢？它與鉛直線的夾角是多少呢？\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [
         "pendulum"
       ],
@@ -4076,9 +3888,7 @@
       "title": "電荷在場中運動",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/qInEBFields2025/qInEBFields2025.html",
-      "sourceScreenshot": "screenshots/095-qInEBFields2025.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "電荷在電磁場中運動\n動畫全螢幕\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4109,9 +3919,7 @@
       "title": "電磁感應",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/electromagneticInduction2022/electromagneticInduction2022.html",
-      "sourceScreenshot": "screenshots/096-electromagneticInduction2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "電磁感應\n動畫全螢幕\n\n磁通量造成的電磁感應，就是切割磁力線造成的電磁感應。\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4142,9 +3950,7 @@
       "title": "旋轉感應",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/rotationalEMF2026/rotationalEMF2026.html",
-      "sourceScreenshot": "screenshots/097-rotationalEMF2026.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "旋轉感應\n115分科第8題\n動畫全螢幕\n\n半圓金屬環在不均勻磁場中旋轉，感應電動是該長什麼樣子呢？\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4175,9 +3981,7 @@
       "title": "電動機",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/dcMotor2022/dcMotor2022.html",
-      "sourceScreenshot": "screenshots/098-dcMotor2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "電動機\n動畫全螢幕\n\n↑電動機\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4208,9 +4012,7 @@
       "title": "發電機",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/acGenerator2022/acGenerator2022.html",
-      "sourceScreenshot": "screenshots/099-acGenerator2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "發電機\n動畫全螢幕\n\n↑發電機\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4241,9 +4043,7 @@
       "title": "法拉第悖論",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/FaradayParadox2024/FaradayParadox2024.html",
-      "sourceScreenshot": "screenshots/100-FaradayParadox2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "法拉第悖論(Faraday Paradox)\n動畫全螢幕\n\n法拉第悖論(Faraday Paradox)\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4274,9 +4074,7 @@
       "title": "電磁波與偏極柵",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/EMWandPolarization2023/EMWandPolarization2023.html",
-      "sourceScreenshot": "screenshots/101-EMWandPolarization2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "電磁波與偏極柵\n動畫全螢幕\n\n↑電磁波與偏極柵\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4307,9 +4105,7 @@
       "title": "電磁波的能量",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/energyEMWave2026/energyEMWave2026.html",
-      "sourceScreenshot": "screenshots/102-energyEMWave2026.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "電磁波的能量\n動畫全螢幕\n\n電磁波的能量",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4340,9 +4136,7 @@
       "title": "波的邊界條件",
       "category": "電磁學",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/waveBoundary2024/waveBoundary2024.html",
-      "sourceScreenshot": "screenshots/103-waveBoundary2024.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "波的邊界條件\n動畫全螢幕\n\n波的邊界條件\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4373,9 +4167,7 @@
       "title": "光電效應實驗",
       "category": "近代物理",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/photoelectricEffectExperiment/photoelectricEffectExperiment.html",
-      "sourceScreenshot": "screenshots/104-photoelectricEffectExperiment.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "光電效應\n[這個動畫需要 FlashPlayer]\n\n↑經典的光電效應實驗\n\n↑動畫截圖\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4406,9 +4198,7 @@
       "title": "原子模型的演進",
       "category": "近代物理",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/allAtoms2025/allAtoms2025.html",
-      "sourceScreenshot": "screenshots/105-allAtoms2025.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "原子模型的演進\n動畫全螢幕\n\n原子模型的演進\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4439,9 +4229,7 @@
       "title": "EPR實驗",
       "category": "近代物理",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/EPRexperimant2022/EPRexperimant2022.html",
-      "sourceScreenshot": "screenshots/106-EPRexperimant2022.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "EPR實驗\n動畫全螢幕\n\n↑EPR實驗\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4472,9 +4260,7 @@
       "title": "1s2s躍遷禁止",
       "category": "近代物理",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/forbidden1s2s/forbidden1s2s.html",
-      "sourceScreenshot": "screenshots/107-forbidden1s2s.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "1s2s躍遷禁止\n動畫全螢幕\n\n↑光的偏極與原子能階躍遷\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4505,9 +4291,7 @@
       "title": "混成軌域",
       "category": "近代物理",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/orbitalHybridization2023/orbitalHybridization2023.html",
-      "sourceScreenshot": "screenshots/108-orbitalHybridization2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "混成軌域\n動畫全螢幕\n\n混成軌域是怎麼混的呢？。\n\n說明影片：",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4538,9 +4322,7 @@
       "title": "永動機",
       "category": "其它",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/cork/cork.html",
-      "sourceScreenshot": "screenshots/109-cork.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "永動機\n[這個動畫需要 FlashPlayer]\n\n這是個靠著浮力不停轉動的機器，軟木塞半側在水裡，受到浮力向上，\n另一半不在水裡，只受重力向下，所以可以不停轉動。\n\n接上發電機，就能不斷的發電囉！\n\n根據能量守恆定律，這合理嗎？動畫中的機器有沒有什麼問題？\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4571,9 +4353,7 @@
       "title": "滾動摩擦",
       "category": "其它",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/tire/tire.html",
-      "sourceScreenshot": "screenshots/110-tire.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "滾動摩擦\n[這個動畫需要 FlashPlayer]\n\n在平坦道路上滾動而漸漸變慢的輪胎，受到地面的摩擦力是向前或向後？\n\n看看動畫，想一想：\n如果你選摩擦力向前，力與速度同向，輪胎不是會越跑越快嗎？\n如果你選摩擦力向後，力與轉動方向相同，輪胎不是會越轉越快嗎？\n\n好奇怪喔~\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [
         "rolling",
         "bicycle-friction"
@@ -4610,9 +4390,7 @@
       "title": "輪的純滾動",
       "category": "其它",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/IPHO2008/IPHO2008.html",
-      "sourceScreenshot": "screenshots/111-IPHO2008.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "輪在粗糙面上純滾動\n動畫全螢幕\n\n↑2008物奧初選試題",
       "relatedModelIds": [
         "rolling",
         "bicycle-friction"
@@ -4649,9 +4427,7 @@
       "title": "雷射冷卻",
       "category": "其它",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/ultraCold/ultraCold.html",
-      "sourceScreenshot": "screenshots/112-ultraCold.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "雷射冷卻\n[這個動畫需要 FlashPlayer]\n\n這個動畫是我讀研究所時，為了介紹我們實驗室做的研究而做的動畫。\n主要是介紹如何利用雷射將原子冷卻。\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4682,9 +4458,7 @@
       "title": "面截方體",
       "category": "其它",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/cubeAndPlane/cubeAndPlane.html",
-      "sourceScreenshot": "screenshots/113-cubeAndPlane.jpg",
       "sourceFormat": "page-only",
-      "sourceDescription": "面截方體\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4715,9 +4489,7 @@
       "title": "天空中的日行跡",
       "category": "其它",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/Analemma/Analemma.html",
-      "sourceScreenshot": "screenshots/114-Analemma.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "天空中的日行跡\n動畫全螢幕\n\n↑天空中的日行跡(Analemma)\n\n感謝師大附中地球科學王靖華老師、吳尚庭老師指導討論。\n\n檔案下載\n\n[離線網頁檔]",
       "relatedModelIds": [],
       "status": "planned",
       "modelIds": [],
@@ -4748,9 +4520,7 @@
       "title": "追蹤曲線",
       "category": "其它",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/pursuitCurves2023/pursuitCurves2023.html",
-      "sourceScreenshot": "screenshots/115-pursuitCurves2023.jpg",
       "sourceFormat": "html5-canvas",
-      "sourceDescription": "追蹤曲線\n動畫全螢幕\n\n↑有趣的追蹤曲線\n\n說明影片：\n\n複雜的數學推導1\nA等速直線B追蹤\n\n複雜的數學推導2\n互相追逐",
       "relatedModelIds": [
         "pursuit"
       ],
@@ -4785,9 +4555,7 @@
       "title": "彈簧質量SHM",
       "category": "計算模擬",
       "sourceUrl": "https://www.haha90.url.tw/content/TeachAnime/allTeachinfAnimation/springMassSHM/springMassSHM.html",
-      "sourceScreenshot": "screenshots/116-springMassSHM.jpg",
       "sourceFormat": "flash-screenshot",
-      "sourceDescription": "彈簧質量SHM\n[這個動畫需要 FlashPlayer]\n\n↑動畫截圖。\n\n檔案下載\n\n[PC exe]",
       "relatedModelIds": [
         "massive-spring"
       ],

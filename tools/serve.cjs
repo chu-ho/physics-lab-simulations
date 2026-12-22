@@ -2,14 +2,15 @@
 // 本機預覽用的靜態伺服器（無外部依賴）。只監聽 127.0.0.1。
 // 不用 python -m http.server：Chrome 同時要求多個程式檔時，它在 Windows 上會偶發掉檔，
 // 實驗頁就會缺少 mechanics-scenes.js 等檔案而空白（2026-11-25 試玩：8 次冷啟動失敗 3 次，本伺服器 0 次）。
-// 用法：node tools/serve.cjs [port]，預設 8765。
+// 用法：node tools/serve.cjs [port] [--root=資料夾]，預設 8765 與 repo 根目錄。
 // 產生入口頁縮圖：node tools/serve.cjs [port] --thumbs，開啟印出的 tools/capture-thumbs.html；
 // 只有加 --thumbs 時才接受 POST /save-thumb?id=<實驗 id>，把 WebP 寫到 assets/thumbs/<id>.webp。
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = path.resolve(__dirname, '..'),
+const rootOption = process.argv.find(arg => arg.startsWith('--root='));
+const root = path.resolve(__dirname, '..', rootOption ? rootOption.slice(7) : '.'),
   port = Number(process.argv[2]) || 8765,
   thumbs = process.argv.includes('--thumbs'),
   types = {
