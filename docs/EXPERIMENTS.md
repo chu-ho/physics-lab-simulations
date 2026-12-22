@@ -65,7 +65,7 @@
 
 ## 全站重建與新增實驗
 
-原站 116 個不重複題目已逐頁記錄（97 HTML5、18 Flash 截圖、1 圖片／EXE 入口）。[來源圖文索引](../research/haha90-audit/index.html)、[全部製作進度](../research/haha90-audit/IMPLEMENTATION.md)。清單記錄不代表復刻完成。
+原站 116 個不重複題目已逐頁記錄（97 HTML5、18 Flash 截圖、1 圖片／EXE 入口）。[全部製作進度](../research/haha90-audit/IMPLEMENTATION.md)。清單記錄不代表復刻完成。
 
 - [有質量彈簧](../massive-spring.html)：12 段分布質量、形變與模態週期；有效質量 mₛ/3 僅作近似比較。
 - [雙狹縫干涉](../double-slit.html)：屏距、波長、縫寬、縫距、縫長與二維遠場光強；下方圖表為線性光強，屏幕亮度另作對比增強。

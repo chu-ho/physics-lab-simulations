@@ -13,3 +13,7 @@
 | 5 | 三個獨立拋體頁保留自己的渲染器 | 合併風險高，收益小 | 需要同時修改這三頁的共用行為 | [過度工程盤點 #6](reviews/2026-12-10-ponytail-audit.md) |
 | 6 | 不抽出驗證檔的共用樣板 | 寫法與容差差異大，完全同型的只有 15 個 | 要全面改寫驗證檔 | [PR 35](https://github.com/chu-ho/physics-lab-simulations/pull/35) |
 | 7 | 共用 js／css 的 `?v=` 由工具依內容雜湊產生 | 手動版本號會漏改，新舊檔可能混用 | — | `tools/build-catalog.cjs` |
+| 8 | GitHub Pages 由 Actions 發布，`verify` 與 `browser` 通過後才上線，且只含網站檔案 | 原本 main 一更新就整包公開，不等測試 | — | `.github/workflows/verify.yml`、`tools/build-site.cjs` |
+| 9 | 原站截圖與頁面文字移出 repo，只留題目名稱與連結 | 原站授權無法確認 | 取得原站書面同意 | `research/haha90-audit/` |
+| 10 | 程式採 MIT，教材採 CC BY 4.0 | 讓其他老師可以使用與改作，並標示來源 | 已取得者的授權不可撤回，只能改變之後的版本 | [教材授權](../LICENSE-CONTENT.md) |
+| 11 | 頁面檔名、實驗 id 與參數 id 公開後不改名 | 已分享的連結由它們組成 | 有替代的轉址機制 | `tests/public-api.json` |

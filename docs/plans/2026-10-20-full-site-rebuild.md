@@ -12,8 +12,7 @@
 
 - `research/haha90-audit/implementation-plan.json`：每一項需求、狀態、模型 ID、證據與下一步的權威追蹤。
 - `research/haha90-audit/IMPLEMENTATION.md`：可快速掃描的完整清單。
-- `research/haha90-audit/index.html`：原站逐項內容與截圖。
-- 依項目 sourceId 讀 `results.json` 的單項，不全文讀所有原站記錄。
+- 原站截圖與頁面文字已移出公開 repo（授權未確認），需要時開啟各項的原站連結。
 - 既有相近實驗只是相關參考，不代表復刻完成；每項必須做功能對照。
 
 ## 階段

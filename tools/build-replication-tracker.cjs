@@ -1,9 +1,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
-const dir=path.resolve(__dirname,'../research/haha90-audit'),audit=require('../research/haha90-audit/results.json'),file=path.join(dir,'implementation-plan.json');
-const prior=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{items:[]},old=new Map(prior.items.map(x=>[x.id,x]));
-const related={'005':['inclined-projectile'],'008':['spring','circular'],'010':['spring'],'012':['drag'],'016':['atwood','massive-pulley'],'018':['banked'],'021':['center-of-mass'],'022':['conical'],'023':['vertical-circle'],'029':['collision'],'030':['collision-2d'],'031':['orbit'],'035':['center-of-mass'],'039':['damped'],'040':['driven'],'110':['rolling']};
-const items=audit.map(r=>old.get('site-'+r.id)||({id:'site-'+r.id,sourceId:r.id,title:r.title,category:r.category,sourceUrl:r.url,sourceScreenshot:r.screenshot,sourceFormat:r.status,sourceDescription:r.text,relatedModelIds:related[r.id]||[],status:'planned',modelIds:[],requirements:['依原站畫面及說明逐項建立功能對照','以本專案架構實作實際模型與對應互動','原站參數、顯示模式與教學概念均需對照，不能只比名稱','物理／邊界／操作驗證與可用入口'],evidence:[],nextAction:'讀取此項原站截圖及說明，列出功能差異與可驗證規格'}));
+const dir=path.resolve(__dirname,'../research/haha90-audit'),file=path.join(dir,'implementation-plan.json');
+const prior=JSON.parse(fs.readFileSync(file,'utf8')),old=new Map(prior.items.map(x=>[x.id,x]));
+const items=prior.items.filter(x=>x.sourceId);
 const user=[
  {id:'user-mass',title:'考慮滑輪或彈簧質量的運動學',category:'使用者新增',requirements:['有質量滑輪的轉動慣量及兩側不同張力','有質量彈簧的分布慣性、波形及振動週期','與忽略質量的模型比較'],relatedModelIds:['massive-pulley'],modelIds:[],status:'planned',evidence:[],nextAction:'保留既有有慣量滑輪，加入分布質量彈簧模型'},
  {id:'user-double-slit',title:'可調尺寸與屏距的雙狹縫干涉',category:'使用者新增',requirements:['螢幕與狹縫距離可調','狹縫寬度、長度與縫距可調','波長可調','二維干涉／繞射光強與橫截面圖','物理尺寸及示意放大比例清楚；近似條件明示'],relatedSourceIds:['085','086','087'],modelIds:[],status:'planned',evidence:[],nextAction:'實作有限矩形雙縫的遠場模型與二維屏幕'},
@@ -110,4 +109,4 @@ fs.writeFileSync(file,JSON.stringify(plan,null,2));
 const rows=items.map(i=>`| ${i.id} | ${i.category} | ${i.sourceUrl?'['+i.title+']('+i.sourceUrl+')':i.title} | ${i.status} | ${(i.modelIds||[]).join('、')||'—'} |`).join('\n');
 fs.writeFileSync(path.join(dir,'IMPLEMENTATION.md'),'# 全站重建追蹤\n\n'+plan.objective+'\n\n'+plan.completionRule+'\n\n狀態：planned 待規格／實作；in-progress 製作中；implemented 已有實作但未完整驗收；complete 驗收完成。\n\n| ID | 分類 | 題目 | 狀態 | 本專案模型 ID |\n|---|---|---|---|---|\n'+rows+'\n\n機器可讀的需求、證據與下一步見 [implementation-plan.json](implementation-plan.json)。\n');
 require('./render-replication-comparison.cjs');
-console.log('Wrote '+audit.length+' source topics and '+user.length+' user requests; existing progress preserved.');
+console.log('Wrote '+items.filter(x=>x.sourceId).length+' source topics and '+user.length+' user requests; existing progress preserved.');

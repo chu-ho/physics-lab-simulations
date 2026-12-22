@@ -42,6 +42,12 @@
 
 `node tools/render-previews.cjs` 可用 @napi-rs/canvas 產生共用場景的離線點陣預覽至 artifacts/（此目錄不納入版控）。這是繪圖程式輸出，不是瀏覽器截圖，也不能代替真實版面檢查。
 
+執行 `npm run test:browser` 可用本機 Chrome 開啟全部實驗，檢查錯誤、畫布、播放與手機寬度。
+
+## 授權
+
+程式碼採 [MIT](LICENSE)，教材內容採 [CC BY 4.0](LICENSE-CONTENT.md)，使用時請標示來源。
+
 ## 檔案結構
 
 - library.html、assets/library.js：入口頁與可搜尋的實驗總覽；assets/atlas.*、course-route.js、star-map.js、learning-map.js：學習地圖（見架構文件）。

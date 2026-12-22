@@ -344,4 +344,4 @@ core 表示核心題型已有實作，partial 表示部分功能，related 只�
 | [Melde 弦振動：張力與駐波](../../melde-string.html) | [models/melde-string.js](../../models/melde-string.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
 | [兩音叉共鳴：能量經空氣交換](../../tuning-fork-resonance.html) | [models/tuning-fork-resonance.js](../../models/tuning-fork-resonance.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
 
-機器可讀的需求、證據與下一步見 [implementation-plan.json](implementation-plan.json)。原站說明及截圖見 [index.html](index.html)。先更新 JSON 的 existingComparison 欄位，再執行 node tools/build-replication-tracker.cjs 產生本表。
+機器可讀的需求、證據與下一步見 [implementation-plan.json](implementation-plan.json)。原站說明與截圖因授權未確認，不放在公開 repo。先更新 JSON 的 existingComparison 欄位，再執行 node tools/build-replication-tracker.cjs 產生本表。

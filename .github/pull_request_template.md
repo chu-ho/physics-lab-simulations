@@ -9,4 +9,5 @@
 - [ ] `npm run check`
 - [ ] `npm run format:check`
 - [ ] `npm test`
+- [ ] `npm run test:browser`
 - [ ] 畫面有變動時，已在真實瀏覽器查看（寫明頁面與視窗大小）
