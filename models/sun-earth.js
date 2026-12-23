@@ -47,8 +47,9 @@
         r = 1.1,
         lat = p.latitude * D;
       function orbit(day) {
+        // +y 為北：由北俯視，公轉與自轉同為逆時針（x 轉向 −z），一年才會是 365.24 個太陽日。
         const l = Math.PI / 2 + (TAU * day) / YEAR;
-        return { center: [R * Math.cos(l), 0, R * Math.sin(l)], sun: [-Math.cos(l), 0, -Math.sin(l)] };
+        return { center: [R * Math.cos(l), 0, -R * Math.sin(l)], sun: [-Math.cos(l), 0, Math.sin(l)] };
       }
       const start = orbit(p.day),
         theta0 = Math.atan2(dot(start.sun, e2), dot(start.sun, e1)) + ((p.hour - 12) * Math.PI) / 12;
@@ -78,8 +79,8 @@
             x: q.center[0],
             y: 0,
             z: q.center[2],
-            vx: -q.center[2] * v,
-            vz: q.center[0] * v,
+            vx: q.center[2] * v,
+            vz: -q.center[0] * v,
             day: ((q.day % YEAR) + YEAR) % YEAR,
             elapsedDays: q.advance,
             declination: q.dec / D,

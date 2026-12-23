@@ -75,4 +75,10 @@
     },
     'models/nuclear-binding.js'
   );
+  M.helpers.near(
+    'nuclear-binding',
+    { yaw: 0, pitch: 0.08 },
+    () => ({ bounds: { min: [-5.5, -0.7, -0.8], max: [7.1, 6.3, 0.8] } }),
+    '在曲線上找出反應前後的點：融合和分裂的箭頭都往上還是往下？鐵的兩側各適合哪一種反應？'
+  );
 })(globalThis.Mechanics);

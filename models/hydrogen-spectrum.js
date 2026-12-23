@@ -46,4 +46,10 @@
     },
     'models/hydrogen-spectrum.js'
   );
+  M.helpers.near(
+    'hydrogen-spectrum',
+    { yaw: 0, pitch: 0.05 },
+    () => ({ bounds: { min: [-4.9, -0.9, -0.6], max: [5.2, 6.3, 0.4] } }),
+    '只有躍遷到哪一個低能階的譜線會落在可見光範圍？逐一改變低能階，看下方光譜的亮線位置。'
+  );
 })(globalThis.Mechanics);

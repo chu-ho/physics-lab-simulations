@@ -18,7 +18,7 @@ library.html + assets/library.js
 
 ## 共用頁的載入順序
 
-共用器材零件在 `assets/scenes-kit.js`（`kit` 開頭的函式：滑車、汽車、人、桌子、直尺、滑輪、槽碼、支架、彈簧、氣墊軌道、自行車、透明圓筒、溫度計、指針錶、繩子、蠟燭、眼睛、透鏡、光具座、光源、光線、平面小圖 `kitInset`，以及場景內的函數圖 `kitGraph`、長條 `kitBars` 與位置—時間板 `kitWorldline`），由目錄產生器自動判斷哪些實驗要載入。基礎力學、轉動與振動共 33 題的場景在 `assets/scenes-basic-{motion,force,energy,circular,rotation,vibration}.js`；器材大小、把手與預設視角由 `mechanics-models.js` 末段的 `near(id, view, extras, question)` 設定（`models/*.js` 透過 `M.helpers.near` 使用；`question` 是補上的探究題），不影響運動計算。新場景優先使用這些零件。
+共用器材零件在 `assets/scenes-kit.js`（`kit` 開頭的函式：滑車、汽車、人、桌子、直尺、滑輪、槽碼、支架、彈簧、氣墊軌道、自行車、透明圓筒、溫度計、指針錶、繩子、蠟燭、眼睛、透鏡、光具座、光源、光線、平面小圖 `kitInset`、磁鐵、線圈、電池、電阻、燈泡、電荷記號、球面貼圖 `kitGlobe`、光子、原子核，以及場景內的函數圖 `kitGraph`、長條 `kitBars` 與位置—時間板 `kitWorldline`），由目錄產生器自動判斷哪些實驗要載入。基礎力學、轉動與振動共 33 題的場景在 `assets/scenes-basic-{motion,force,energy,circular,rotation,vibration}.js`；器材大小、把手與預設視角由 `mechanics-models.js` 末段的 `near(id, view, extras, question)` 設定（`models/*.js` 透過 `M.helpers.near` 使用；`question` 是補上的探究題），不影響運動計算。新場景優先使用這些零件。
 
 原站運動學新題拆成 `models/airplane-drop.js`、`models/safe-parabola.js`、`models/relative-motion.js`、`models/shoot-monkey.js`。對應繪圖位於 `assets/scenes-<id>.js`，在通用場景之後、controls 初始化之前載入，通用場景的 case 負責轉呼叫。各題獨立物理驗證為 `tests/verify-<id>.cjs`，也由 verify-all 執行。`docs/routes.json` 的 sceneExtensions、modelVerifiers 讓上下文路由直接帶到小檔案。
 

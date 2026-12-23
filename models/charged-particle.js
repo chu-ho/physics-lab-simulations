@@ -69,4 +69,10 @@
     metric('forceX', '磁力 x 分量', 'N'),
     metric('forceZ', '磁力 z 分量', 'N')
   ];
+  M.helpers.near(
+    'charged-particle',
+    { yaw: -0.45, pitch: 0.35 },
+    () => ({ bounds: { min: [-4.6, -0.5, -4.6], max: [11.6, 5.5, 5.2] } }),
+    '粒子一直受到磁力，速率長條卻不變。看磁力和速度箭頭的夾角，說明磁力為什麼不做功。'
+  );
 })(globalThis.Mechanics);

@@ -138,7 +138,7 @@ function drawDollyFrame(q, s) {
   gradient.addColorStop(1, '#dce7d6');
   ctx.fillStyle = gradient;
   ctx.fillRect(left, top, frameW, frameH);
-  function point(x, y, z) {
+  function spot3(x, y, z) {
     const depth = x + q.d;
     if (depth <= 0.01) return null;
     return { x: cx + (F * z) / depth, y: cy - (F * (y - 2)) / depth };
@@ -150,7 +150,7 @@ function drawDollyFrame(q, s) {
         [x + 0.5, 0, z],
         [x + 0.5, 0, z + 1],
         [x, 0, z + 1]
-      ].map(a => point(...a));
+      ].map(a => spot3(...a));
       if (points.some(a => !a)) continue;
       ctx.fillStyle = (Math.floor(x * 2) + z) % 2 ? '#afc0b0' : '#ccd6c1';
       ctx.beginPath();
@@ -159,7 +159,7 @@ function drawDollyFrame(q, s) {
       ctx.fill();
     }
   const face = (a, b, rest, color) => {
-    const pts = [a, b, ...rest].map(v => point(...v));
+    const pts = [a, b, ...rest].map(v => spot3(...v));
     if (pts.some(v => !v)) return;
     ctx.fillStyle = color;
     ctx.beginPath();
@@ -197,7 +197,7 @@ function drawDollyFrame(q, s) {
     );
   body(0, 0.8, 0.15, 0.17, '#3e4d63');
   body(0.8, 1.38, 0.2, 0.24, '#b5566d');
-  const crown = point(0, 1.55, 0);
+  const crown = spot3(0, 1.55, 0);
   if (crown) {
     ctx.fillStyle = '#e0ac84';
     ctx.beginPath();

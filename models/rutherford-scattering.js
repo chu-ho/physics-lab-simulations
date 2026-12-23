@@ -83,4 +83,30 @@
     'models/rutherford-scattering.js'
   );
   M.defs.find(d => d.id === 'rutherford-scattering').initialView = { yaw: 0, pitch: 1.15 };
+  M.helpers.near(
+    'rutherford-scattering',
+    { yaw: 0, pitch: 1.12 },
+    (p, sim) => {
+      // 同能量、不同碰撞參數的點電荷軌跡（點庫侖場的解析雙曲線），以同一比例畫成淡線。
+      const c = (2 * 79 * 1.43996455) / (2 * p.energy),
+        path = b => {
+          const turn = 2 * Math.atan2(c, Math.abs(b)),
+            half = (Math.PI - turn) / 2,
+            e = 1 / Math.cos(half),
+            pts = [];
+          for (let i = 0; i <= 60; i++) {
+            const f = -half + 0.004 + ((2 * half - 0.008) * i) / 60,
+              r = (c * (e * e - 1)) / (e * Math.cos(f) - 1),
+              a = Math.PI - half - f;
+            if (r > 0 && r < 430) pts.push([(r * Math.cos(a)) / 100, 1.3, (Math.sign(b) * r * Math.sin(a)) / 100]);
+          }
+          return pts;
+        };
+      return {
+        fan: [-140, -100, -70, -45, -25, -10, 10, 25, 45, 70, 100, 140].map(path),
+        bounds: { min: [-5.7, 1.2, -4.6], max: [6.4, 1.4, 4.6] }
+      };
+    },
+    '看所有淡色軌跡：偏折超過 90° 的有幾條？它們的碰撞參數有什麼共同點，這說明原子核佔原子多大的空間？'
+  );
 })(globalThis.Mechanics);

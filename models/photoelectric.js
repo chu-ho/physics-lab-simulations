@@ -98,4 +98,7 @@
     metric('emittedRate', '光電子發射率', '10¹³/s'),
     metric('collectedRate', '光電子收集率', '10¹³/s')
   ];
+  M.helpers.near('photoelectric', { yaw: -0.16, pitch: 0.1 }, () => ({
+    bounds: { min: [-2.7, -1.8, -1.3], max: [8.3, 5.9, 1.6] }
+  }));
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

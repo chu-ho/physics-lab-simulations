@@ -992,13 +992,16 @@ function kitRay(pts, color, { width = 2, dashed = false, at = null, r = 0.06 } =
     '#f4c64e'
   );
 }
-// 貼在畫面右下角的平面小圖（不隨視角旋轉）；draw 收到 (0–1, 0–1) → 像素座標、寬、高。
+// 貼在畫面右下角的平面小圖（不隨視角旋轉，蓋在器材與標籤上層）；draw 收到 (0–1, 0–1) → 像素座標、寬、高。
 function kitInset(title, draw, { width = 300, ratio = 0.5 } = {}) {
   const b = sceneBounds(),
-    w = Math.min(width, W * 0.5),
+    w = Math.min(width, W * (W < 600 ? 0.45 : 0.5)),
     h = w * ratio,
     x = W - w - 14,
     y = b.bottom - h - 8;
+  primitives.push({ depth: -1, paint: () => kitInsetPaint(title, draw, x, y, w, h) });
+}
+function kitInsetPaint(title, draw, x, y, w, h) {
   ctx.save();
   ctx.fillStyle = 'rgba(251,252,248,.93)';
   ctx.strokeStyle = '#75868c';
@@ -1031,4 +1034,318 @@ function kitScreenScale(at, span, unit = 'mm') {
     segment(at(v / span), drop(at(v / span), 0.16), '#33464f', 1.6);
     label(drop(at(v / span), 0.42), v + (v + step > span ? ' ' + unit : ''), '#33464f', 10, true);
   }
+}
+
+// ── 電磁、近代物理與天文器材 ──
+// 電荷記號：永遠朝向鏡頭的圓片加 ＋／−；r 是場景長度。
+function kitCharge(c, q, r = 0.12) {
+  const p = project(c);
+  if (!p || !q) return;
+  const px = Math.max(3, (r * focal) / p.d);
+  primitives.push({
+    depth: p.d - 1.5 * r,
+    paint: () => {
+      ctx.fillStyle = q > 0 ? '#c8543f' : '#3f74ad';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, px, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = Math.max(1.2, px * 0.28);
+      ctx.beginPath();
+      ctx.moveTo(p.x - px * 0.6, p.y);
+      ctx.lineTo(p.x + px * 0.6, p.y);
+      if (q > 0) {
+        ctx.moveTo(p.x, p.y - px * 0.6);
+        ctx.lineTo(p.x, p.y + px * 0.6);
+      }
+      ctx.stroke();
+    }
+  });
+}
+// 光暈：rgb 為 'r,g,b'，alpha 為中心濃度。
+function kitGlow(c, r, rgb, alpha) {
+  const p = project(c);
+  if (!p || alpha < 0.01) return;
+  const px = (r * focal) / p.d;
+  primitives.push({
+    depth: p.d + 0.2 * r,
+    paint: () => {
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, px);
+      g.addColorStop?.(0, 'rgba(' + rgb + ',' + Math.min(1, alpha) + ')');
+      g.addColorStop?.(1, 'rgba(' + rgb + ',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, px, 0, TAU);
+      ctx.fill();
+    }
+  });
+}
+// 棒形磁鐵：沿區域座標 x，中心在原點；north 為 N 極所在側（±1）。
+function kitMagnet(at, half, thick, north = 1) {
+  kitGroup(at(0, 0, 0), () => {
+    kitBlock(at, [-half, 0], [-thick, thick], [-thick, thick], north > 0 ? kitPalette.blue : kitPalette.red);
+    kitBlock(at, [0, half], [-thick, thick], [-thick, thick], north > 0 ? kitPalette.red : kitPalette.blue);
+  });
+  label(at(-half / 2, -thick * 0.2, thick), north > 0 ? 'S' : 'N', '#ffffff', 13);
+  label(at(half / 2, -thick * 0.2, thick), north > 0 ? 'N' : 'S', '#ffffff', 13);
+}
+// 線圈：axis 為軸向單位向量，len 為繞線寬度；逐段依遠近排序，物體可以從中間穿過。
+function kitCoil(c, axis, r, len, turns, color, width = 2.4, sides = 28) {
+  const u = norm(cross(axis, Math.abs(axis[1]) < 0.9 ? [0, 1, 0] : [0, 0, 1])),
+    v = cross(axis, u),
+    spot = (i, k) =>
+      c.map(
+        (x, j) =>
+          x +
+          axis[j] * len * (turns > 1 ? (i + k / sides) / turns - 0.5 : 0) +
+          r * (u[j] * Math.cos((k * TAU) / sides) + v[j] * Math.sin((k * TAU) / sides))
+      );
+  for (let i = 0; i < turns; i++) for (let k = 0; k < sides; k++) segment(spot(i, k), spot(i, k + 1), color, width);
+}
+// 電池：沿 x 放置，正極在 +x 側（side = −1 時在 −x 側）。
+function kitBattery([x, y, z], half, r, side = 1) {
+  kitGroup([x, y, z], () => {
+    kitCylinder([x - side * half, y, z], [x + side * half * 0.35, y, z], r, '#4d5b63', { sides: 16 });
+    kitCylinder([x + side * half * 0.35, y, z], [x + side * half * 0.92, y, z], r, kitPalette.brass, { sides: 16 });
+    kitCylinder([x + side * half * 0.92, y, z], [x + side * half * 1.08, y, z], r * 0.4, kitPalette.steel, {
+      sides: 10
+    });
+  });
+  kitCharge([x + side * half * 0.62, y, z + r], 1, r * 0.38);
+  kitCharge([x - side * half * 0.62, y, z + r], -1, r * 0.38);
+}
+// 電阻：兩端 a、b，heat 為發熱比例（0–1）。
+function kitResistor(a, b, r = 0.17, heat = 0, bands = ['#7a4a2b', '#2f3a40', '#c8543f']) {
+  const mix = f => a.map((v, i) => v + (b[i] - v) * f);
+  kitGlow(mix(0.5), r * 5, '240,150,50', 0.75 * heat);
+  kitGroup(mix(0.5), () => {
+    kitCylinder(mix(0), mix(1), r, '#dcc39a', { sides: 14 });
+    bands.forEach((c, i) => kitCylinder(mix(0.25 + 0.2 * i), mix(0.33 + 0.2 * i), r * 1.06, c, { sides: 14 }));
+  });
+}
+// 燈泡：c 為玻璃球中心，glow 為亮度比例。
+function kitBulb(c, r, glow) {
+  const [x, y, z] = c;
+  kitGlow(c, r * 3.4, '255,206,92', 0.85 * glow);
+  kitGroup(c, () => {
+    kitCylinder([x, y - 1.7 * r, z], [x, y - 0.75 * r, z], r * 0.5, kitPalette.steel, { sides: 12 });
+    sphere(c, r, glow > 0.03 ? '#ffe08a' : '#d6dfe0');
+  });
+}
+// 沿導線移動的電荷點：offset 為已流過的距離，負值反向。
+function kitFlow(path, offset, { gap = 0.62, r = 0.065, color = '#e2b23c' } = {}) {
+  const len = path.slice(1).map((q, i) => Math.hypot(...vector(q, path[i]))),
+    total = len.reduce((a, b) => a + b, 0),
+    n = Math.max(1, Math.round(total / gap)),
+    step = total / n;
+  for (let k = 0; k < n; k++) {
+    let left = (((offset + k * step) % total) + total) % total,
+      i = 0;
+    while (i < len.length - 1 && left > len[i]) left -= len[i++];
+    const f = len[i] ? left / len[i] : 0;
+    sphere(
+      path[i].map((v, j) => v + (path[i + 1][j] - v) * f),
+      r,
+      color
+    );
+  }
+}
+// 球面貼圖：north、prime 為自轉軸與本初子午線方向；paint(緯度, 經度) 回傳 [r, g, b]；light 為日光方向。
+function kitGlobe(c, r, { north = [0, 1, 0], prime = [1, 0, 0], light, paint, shade, rows = 18, dim = 0.16 }) {
+  const e2 = cross(north, prime),
+    cols = rows * 2,
+    n = (a, b) => north.map((v, j) => v * Math.sin(a) + (prime[j] * Math.cos(b) + e2[j] * Math.sin(b)) * Math.cos(a)),
+    look = vector(eye, c),
+    far = Math.hypot(...look) || 1,
+    cut = r / far;
+  for (let i = 0; i < rows; i++)
+    for (let k = 0; k < cols; k++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / rows,
+        b = -Math.PI + (k * TAU) / cols,
+        d = Math.PI / rows,
+        mid = n(a + d / 2, b + d / 2);
+      if (dot(mid, look) / far < cut - 0.1) continue;
+      const sun = light ? Math.max(0, dot(mid, light)) * (shade ? shade(mid) : 1) : 1,
+        q = dim + (1 - dim) * Math.sqrt(sun),
+        fill =
+          'rgb(' +
+          paint(((a + d / 2) * 180) / Math.PI, ((b + d / 2) * 180) / Math.PI)
+            .map(v => Math.round(v * q))
+            .join() +
+          ')';
+      polygon(
+        [n(a, b), n(a, b + d), n(a + d, b + d), n(a + d, b)].map(v => c.map((x, j) => x + r * v[j])),
+        fill,
+        fill
+      );
+    }
+}
+// 每列 10° 緯度（由北到南）的陸地經度格，每格 10°，由西經 180° 起算。
+const kitLand = [
+  [[12, 14]],
+  [
+    [6, 10],
+    [12, 15],
+    [27, 28]
+  ],
+  [
+    [1, 8],
+    [10, 11],
+    [13, 13],
+    [16, 16],
+    [18, 35]
+  ],
+  [
+    [5, 11],
+    [17, 31],
+    [34, 34]
+  ],
+  [
+    [5, 11],
+    [17, 31]
+  ],
+  [
+    [6, 10],
+    [17, 18],
+    [21, 31]
+  ],
+  [
+    [7, 8],
+    [16, 23],
+    [25, 29]
+  ],
+  [
+    [8, 9],
+    [16, 22],
+    [25, 25],
+    [27, 28],
+    [30, 30]
+  ],
+  [
+    [10, 12],
+    [17, 22],
+    [28, 29]
+  ],
+  [
+    [10, 14],
+    [19, 21],
+    [28, 29],
+    [31, 32]
+  ],
+  [
+    [10, 14],
+    [19, 22],
+    [31, 32]
+  ],
+  [
+    [11, 13],
+    [19, 21],
+    [29, 33]
+  ],
+  [
+    [10, 12],
+    [19, 20],
+    [29, 29],
+    [31, 33]
+  ],
+  [
+    [10, 11],
+    [35, 35]
+  ],
+  [[11, 11]],
+  [[12, 12]],
+  [[0, 35]],
+  [[0, 35]]
+];
+function kitEarthColor(lat, lon) {
+  const row = Math.max(0, Math.min(17, Math.floor((90 - lat) / 10))),
+    col = Math.floor((lon + 180) / 10),
+    land = kitLand[row].some(([a, b]) => col >= a && col <= b);
+  if (Math.abs(lat) > 68 && land) return [236, 241, 243];
+  if (lat > 78) return [222, 233, 238];
+  return land ? (row >= 6 && row <= 7 && col < 24 ? [201, 176, 116] : [104, 156, 98]) : [62, 126, 176];
+}
+const kitMaria = [
+  [32, -16, 15],
+  [28, 18, 10],
+  [8, 31, 13],
+  [17, 59, 8],
+  [-5, -45, 17],
+  [20, -55, 15],
+  [-20, -17, 11],
+  [-8, 50, 11]
+];
+// 月面：經度 0 為正對地球的方向。
+function kitMoonColor(lat, lon) {
+  const dark = kitMaria.some(([a, b, r]) => Math.hypot(lat - a, (lon - b) * Math.cos((lat * Math.PI) / 180)) < r);
+  return dark ? [146, 145, 140] : [220, 216, 204];
+}
+// 光的顯示色：可見光用光譜色，紫外與紅外用固定的示意色。
+function kitLightColor(nm) {
+  if (nm < 380) return '#7b57b8';
+  if (nm > 750) return '#7d4038';
+  return (
+    '#' +
+    spectralColor(nm)
+      .map(v =>
+        Math.round(40 + 190 * Math.max(0, Math.min(1, v)))
+          .toString(16)
+          .padStart(2, '0')
+      )
+      .join('')
+  );
+}
+// 光子波包：head 為前端，dir 為行進方向。
+function kitPhoton(head, dir, len, color, waves = 4, amp = 0.1) {
+  const d = norm(dir),
+    n = waves * 8;
+  kitLine(
+    Array.from({ length: n + 1 }, (_, i) => {
+      const f = i / n,
+        q = amp * Math.sin(Math.PI * f) * Math.sin(f * waves * TAU);
+      return head.map((v, j) => v - d[j] * len * (1 - f) + up[j] * q);
+    }),
+    color,
+    2.2
+  );
+  arrow(
+    head.map((v, j) => v - 0.06 * d[j]),
+    head.map((v, j) => v + 0.1 * d[j]),
+    color,
+    ''
+  );
+}
+// 原子核：紅球質子、灰球中子；半徑與質量數的立方根成正比，只畫外層看得到的核子。
+function kitNucleus(c, a, z, unit = 0.16) {
+  const R = unit * Math.cbrt(a) * 0.95,
+    n = Math.min(a, Math.round(5 * Math.cbrt(a) ** 2));
+  let red = 0;
+  kitGroup(c, () => {
+    if (a > 8) sphere(c, R * 0.86, '#8f7f7a');
+    for (let i = 0; i < n; i++) {
+      const y = n === 1 ? 0 : 1 - (2 * (i + 0.5)) / n,
+        q = Math.sqrt(1 - y * y),
+        b = i * Math.PI * (3 - Math.sqrt(5)),
+        k = a === 1 ? 0 : a < 5 ? R * 0.72 : R,
+        proton =
+          a < 5
+            ? Math.floor(((i + 1) * z) / a + 1e-9) > red
+            : Math.abs((Math.sin(i * 12.9898) * 43758.5453) % 1) < z / a;
+      if (proton) red++;
+      sphere(
+        [c[0] + k * q * Math.cos(b), c[1] + k * y, c[2] + k * q * Math.sin(b)],
+        unit,
+        proton ? '#d2604a' : '#a9b3b6'
+      );
+    }
+  });
+}
+// 自動取景依實際畫出的內容計算；這裡把看不見的點也算進去，替會移動的物體或右下角小圖留空間。
+// ring 為 [半徑, 下緣 y, 上緣 y]；aside、below 為由 center 往畫面右側、下方多留的長度。
+function kitReserve(center, [r, y0, y1], aside = 0, below = 0) {
+  for (let i = 0; i < 16; i++)
+    for (const y of [y0, y1])
+      project([center[0] + r * Math.cos((i * TAU) / 16), y, center[2] + r * Math.sin((i * TAU) / 16)]);
+  if (aside) project(center.map((v, j) => v + right[j] * aside));
+  if (below) project(center.map((v, j) => v - up[j] * below));
 }

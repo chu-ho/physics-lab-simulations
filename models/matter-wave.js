@@ -75,4 +75,10 @@
   M.defs.find(d => d.id === 'matter-wave').defaultPlotMode = 'position';
   // 由電子槍斜後方看：同時看得到槍、雙縫與屏上的落點和直方圖。
   M.defs.find(d => d.id === 'matter-wave').initialView = { yaw: 2.6, pitch: 0.35 };
+  M.helpers.near(
+    'matter-wave',
+    { yaw: 0.55, pitch: 0.26 },
+    () => ({ bounds: { min: [-3.1, -0.1, -0.4], max: [3.1, 5.7, 5] } }),
+    '剛開始只有十幾個落點時看得出條紋嗎？播放到最後，條紋是由一顆一顆的點組成，還是每顆電子各自變成一片條紋？'
+  );
 })(globalThis.Mechanics);

@@ -68,4 +68,10 @@
     },
     'models/eddy-current.js'
   );
+  M.helpers.near(
+    'eddy-current',
+    { yaw: -0.12, pitch: 0.16 },
+    () => ({ bounds: { min: [-1.7, -0.2, -1.2], max: [9.9, 6, 1.2] } }),
+    '看磁鐵上方和下方的感應電流顏色：為什麼方向相反，卻都在阻止磁鐵下落？'
+  );
 })(globalThis.Mechanics);

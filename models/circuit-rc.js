@@ -119,4 +119,10 @@
     metric('dissipated', '電阻累積耗散', 'J'),
     metric('power', '電阻瞬時總功率', 'W')
   ];
+  M.helpers.near(
+    'circuit-rc',
+    { yaw: -0.12, pitch: 0.08 },
+    () => ({ hideFloor: true, bounds: { min: [-4.7, 0, -0.3], max: [10.1, 5.3, 0.6] } }),
+    '充電時小球越走越慢，最後停住。電容兩端的電壓變成多少時，電流會變成 0？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

@@ -39,4 +39,10 @@
     },
     'models/radioactive-decay.js'
   );
+  M.helpers.near(
+    'radioactive-decay',
+    { yaw: -0.25, pitch: 0.42 },
+    () => ({ bounds: { min: [-3.8, -0.4, -3.3], max: [3.8, 5.2, 3.4] } }),
+    '能不能指出下一顆會衰變的是哪一顆？為什麼單顆無法預測，整盤的曲線卻很接近虛線？'
+  );
 })(globalThis.Mechanics);

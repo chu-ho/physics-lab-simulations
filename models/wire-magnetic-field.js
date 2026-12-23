@@ -43,4 +43,10 @@
     },
     'models/wire-magnetic-field.js'
   );
+  M.helpers.near(
+    'wire-magnetic-field',
+    { yaw: -0.3, pitch: 0.58 },
+    () => ({ bounds: { min: [-2.9, 0, -2.8], max: [8, 5, 2.8] } }),
+    '把背景磁場調成 0，再慢慢加回來。哪一側的磁針會先轉向，哪一側的合磁場可能剛好變成 0？'
+  );
 })(globalThis.Mechanics);

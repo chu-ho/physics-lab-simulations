@@ -72,4 +72,10 @@
   const def = M.defs.at(-1);
   def.defaultPlotMetric = 'emfMilli';
   def.plotMetrics = [metric('fluxRateMilli', '每匝磁通變化率 dΦ/dt', 'mWb/s'), metric('vx', '軸向速度', 'm/s')];
+  M.helpers.near(
+    'magnetic-induction',
+    { yaw: -0.18, pitch: 0.14 },
+    () => ({ hidePrimary: true, hideFloor: true, bounds: { min: [-5.2, 0, -1.7], max: [5.2, 7.6, 2.4] } }),
+    '磁鐵在線圈正中央時，磁通最大，檢流計卻指在 0。從上圖藍線在這一點的斜率說明原因。'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);
