@@ -12,6 +12,6 @@ if(phase===180)for(const z of [-6,-2,0,3,6]){near(sim.field(0,z,.21).u,0);near(s
 const q=sim.field(1.3,2.7,0);let average=0;for(let j=0;j<128;j++){const u=sim.field(1.3,2.7,sim.period*j/128).u;average+=u*u/128;}near(average,q.envelope*q.envelope/2);
 }
 const cases=[];for(const lambda of [1,2])for(const sourceView of [0,1,2])for(const fronts of [0,1])cases.push({lambda,sourceView,fronts,nodes:1,antinodes:1});const {drawScene}=require('../tools/dom-harness.cjs');assert.ok(drawScene('two-source-interference',cases)>0);
-// 波長 1 m 要每波長六格：14 m 寬 84 格，每格四個頂點，五個時刻都畫。
-assert.ok(drawScene('two-source-interference',[{lambda:1,sourceView:0,fronts:0,nodes:0,antinodes:0}])>=5*4*84*84);
+// 波長 1 m 要每波長六格：14 m 寬 84 格，每格四個頂點；只數單一畫面。
+drawScene('two-source-interference',[{lambda:1,sourceView:0,fronts:0,nodes:0,antinodes:0}]);const seen=drawScene.leastPerFrame;assert.ok(seen>=4*84*84&&seen<2*4*84*84,'grid '+seen);
 console.log('PASS: two-source-interference '+count+' parameter sets; independent radial superposition, derivatives, periodicity, hyperbola phase/node/antinode conditions, symmetry, source finiteness, average-square envelope, visual invariance and twelve offline scene modes with at least six grid samples per shortest wavelength.');

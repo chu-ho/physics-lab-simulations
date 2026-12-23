@@ -16,10 +16,11 @@ function domHarness(html,width=1100,height=760){
 function drawScene(id,cases){
  const fs=require('node:fs'),html=fs.readFileSync('mechanics.html','utf8'),{sandbox}=domHarness(html);
  for(const m of html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g))vm.runInContext(fs.readFileSync(m[1],'utf8'),sandbox,{filename:m[1]});
- sandbox.__cases=cases;
- return vm.runInContext(`(()=>{selectExperiment(${JSON.stringify(id)},false);let n=0;
+ let report;sandbox.__cases=cases;sandbox.__report=r=>{report=r};
+ vm.runInContext(`(()=>{selectExperiment(${JSON.stringify(id)},false);let n=0,least=Infinity;
  const original=project;project=a=>{n++;if(a.length!==3||!a.every(Number.isFinite))throw Error('nonfinite point '+JSON.stringify(a));return original(a)};
- for(const c of __cases){Object.assign(params,c);setup(true);for(const at of [0,.25,.5,.75,1]){t=simulation.duration*at;updateUI();render()}}
- project=original;return n})()`,sandbox);
+ for(const c of __cases){Object.assign(params,c);setup(true);for(const at of [0,.25,.5,.75,1]){t=simulation.duration*at;updateUI();const before=n;render();least=Math.min(least,n-before)}}
+ project=original;__report({n,least})})()`,sandbox);
+ drawScene.leastPerFrame=report.least;return report.n;
 }
 module.exports={domHarness,drawScene};
