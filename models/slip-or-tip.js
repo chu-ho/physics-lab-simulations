@@ -170,4 +170,30 @@
     },
     'models/slip-or-tip.js'
   );
+  M.helpers.near(
+    'slip-or-tip',
+    { yaw: -0.22, pitch: 0.16 },
+    (p, sim) => {
+      const end = sim.sample(sim.duration),
+        r = Math.hypot(p.b, p.h),
+        field = [-Math.max(2, p.b * 1.2), Math.max(5, end.travel + p.b + 1.5)],
+        u = Math.max(1, (field[1] - field[0]) / 12),
+        a = sim.coord(field[0], 0),
+        b = sim.coord(field[1], 0),
+        x = Math.max(p.b / 2 + p.h + 0.8, b[0] + 0.9 * u),
+        base = b[1] - 1.1 * u,
+        board = [x, Math.max(base + 0.2, 5 + r - 5.2 * u), -1];
+      return {
+        u,
+        field,
+        board,
+        displayPoint: s => [s.x, s.y, 0.85],
+        bounds: {
+          min: [Math.min(a[0], -r), base, -1.7],
+          max: [x + 8.6 * u, Math.max(board[1] + 5.2 * u, a[1] + 0.6, 5 + r + 0.3), 1.7]
+        }
+      };
+    },
+    '看紅色鉛垂線：木箱開始翻倒時，它剛好越過底面的哪一邊？把塊高減半，再試同一個坡角。'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

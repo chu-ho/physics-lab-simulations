@@ -477,6 +477,10 @@ function kitBars(corner, w, h, o) {
     zero = signed ? 0.5 : 0.35,
     span = signed ? 0.3 : 0.44;
   kitBoard(corner, w, h, o.title, at => {
+    // 手機上列距太小時，擠不下的字直接省略；移到別列旁邊會被讀成別列的數值。
+    const p0 = project(at(0.5, 0.2)),
+      p1 = project(at(0.5, 0.2 + 0.73 / n)),
+      tight = W < 600 && p0 && p1 && Math.abs(p0.y - p1.y) < 22;
     o.rows.forEach((r, i) => {
       const top = 0.91 - ((i + 0.12) * 0.73) / n,
         low = 0.91 - ((i + 0.78) * 0.73) / n,
@@ -484,8 +488,8 @@ function kitBars(corner, w, h, o) {
       polygon([at(zero, low), at(zero + span, low), at(zero + span, top), at(zero, top)], '#e6ece9', '#d0dad6');
       if (Math.abs(end - zero) > 1e-4)
         polygon([at(zero, low), at(end, low), at(end, top), at(zero, top)], r.color, kitShade(r.color, 0.7));
-      label(at(signed ? 0.12 : 0.17, (top + low) / 2 - 0.02), r.name, r.color, 11);
-      label(at(0.92, (top + low) / 2 - 0.02), r.text, r.color, 11);
+      label(at(signed ? 0.12 : 0.17, (top + low) / 2 - 0.02), r.name, r.color, 11, tight && 'fixed');
+      label(at(0.92, (top + low) / 2 - 0.02), r.text, r.color, 11, tight && 'fixed');
     });
     kitLine([at(zero, 0.1), at(zero, 0.9)], '#33464f', 1.4);
     for (const m of o.marks || [])
@@ -622,7 +626,7 @@ function kitHistory(q, since = 0) {
 // 位置—時間板：橫軸和下方軌道的位置對齊，時間由下往上；只畫到目前時刻。
 function kitWorldline([x0, x1], y0, h, z, o) {
   const T = o.T || simulation.duration,
-    V = q => 0.05 + 0.86 * (q / T);
+    V = q => 0.13 + 0.78 * (q / T);
   kitBoard([x0, y0, z], x1 - x0, h, o.title, at => {
     const P = ([time, x]) => at((x - x0) / (x1 - x0), V(time));
     kitLine([at(0, V(0)), at(1, V(0))], '#33464f', 1.2);
@@ -715,5 +719,52 @@ function kitBicycle(at, unit, { R = 0.34, half = 0.55, wheel = 0, pedal = 0, col
     kitCylinder(at(...hip), at(...neck), 0.13 * unit, kitPalette.blue, { r2: 0.15 * unit, sides: 11 });
     sphere(at(0.25, 1.68, 0), 0.115 * unit, '#e0ac84');
     kitCylinder(at(0.24, 1.71, 0), at(0.22, 1.82, 0), 0.125 * unit, kitPalette.red, { r2: 0.06 * unit, sides: 11 });
+  });
+}
+// 水平地面或水面：先鋪好再放器材。長度切段，靠近鏡頭的一端超出視野時其餘仍會畫。
+function kitSlab([x0, x1], [z0, z1], y, color, edge = color, n = 12) {
+  for (let i = 0; i < n; i++) {
+    const a = x0 + ((x1 - x0) * i) / n,
+      b = x0 + ((x1 - x0) * (i + 1)) / n;
+    polygon(
+      [
+        [a, y, z0],
+        [b, y, z0],
+        [b, y, z1],
+        [a, y, z1]
+      ],
+      color,
+      color
+    );
+  }
+  for (const z of [z0, z1]) segment([x0, y, z], [x1, y, z], edge, 1.4);
+  for (const x of [x0, x1]) segment([x, y, z0], [x, y, z1], edge, 1.4);
+  kitFlush();
+}
+// 參數式曲線 f(q) → 場景座標，一筆畫完。
+function kitCurve(f, a, b, color, width = 2, dashed = false, n = 80) {
+  if (b > a)
+    kitLine(
+      Array.from({ length: n + 1 }, (_, i) => f(a + ((b - a) * i) / n)),
+      color,
+      width,
+      dashed
+    );
+}
+// 砲管：從 at 朝仰角 a 伸出，size 為長度。
+function kitCannon(at, a, size, color = kitPalette.dark) {
+  const tip = [at[0] + size * Math.cos(a), at[1] + size * Math.sin(a), at[2]],
+    back = [at[0] - 0.3 * size * Math.cos(a), at[1] - 0.3 * size * Math.sin(a), at[2]];
+  kitGroup(at, () => {
+    kitCylinder(back, tip, 0.17 * size, color, { r2: 0.13 * size, sides: 14 });
+    kitCylinder(
+      [at[0], at[1], at[2] - 0.24 * size],
+      [at[0], at[1], at[2] + 0.24 * size],
+      0.1 * size,
+      kitPalette.brass,
+      {
+        sides: 12
+      }
+    );
   });
 }

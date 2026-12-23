@@ -111,4 +111,25 @@
     metric('U', '單位質量位能', 'J/kg'),
     metric('coneResidual', '圓錐方程殘差', 'm²')
   ];
+  M.helpers.near(
+    'projectile-cone',
+    { yaw: -0.3, pitch: 0.24 },
+    (p, sim) => {
+      let hi = sim.coneRadius,
+        lo = -sim.coneRadius,
+        y1 = sim.apexY,
+        z = sim.coneRadius;
+      for (const q of sim.outline)
+        if (q) {
+          hi = Math.max(hi, q[0]);
+          lo = Math.min(lo, q[0]);
+          y1 = Math.max(y1, q[1]);
+          z = Math.max(z, Math.abs(q[2]));
+        }
+      const u = Math.max(p.R / 3, (hi - lo) / 15),
+        boardX = hi + 1.5 * u;
+      return { u, boardX, bounds: { min: [lo, 0, -z], max: [boardX + 9.6 * u, Math.max(y1, 7 * u), z] } };
+    },
+    '把顯示切換成星球，再把初速平方由 1.0 加到 1.9：右圖的最遠距離為什麼越接近 2 增加得越快？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

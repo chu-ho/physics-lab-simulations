@@ -11,5 +11,5 @@ for(const v of [4,12,24])for(const h of [0,.5,15])for(const g of [2,9.8,15])for(
  assert.deepEqual(s.sample(-2),s.sample(0));assert.deepEqual(s.sample(s.duration+2),s.sample(s.duration));
  for(const t of [0,s.duration*.4,s.duration]){const q=s.sample(t);for(const [k,n] of Object.entries(q))assert.ok(Number.isFinite(n),k);for(const [x,y] of [[q.x,q.y],[q.x2,q.y2]]){assert.ok(x>=s.bounds.xmin-1e-7&&x<=s.bounds.xmax+1e-7);assert.ok(y>=s.bounds.ymin-1e-7&&y<=s.bounds.ymax+1e-7)}}
 }
-for(const p of [M.defaults(d),{...M.defaults(d),h:0,slope:30,angle:-80},{...M.defaults(d),h:15,slope:-30,angle:170}]){const simulation=d.build(p),point=a=>assert.ok(a.length===3&&a.every(Number.isFinite)),c={params:p,simulation,$:()=>({checked:true}),segment(a,b){point(a);point(b)},sphere:point,label:point};vm.createContext(c);vm.runInContext(fs.readFileSync('assets/scenes-optimal-projectile.js','utf8'),c);for(const t of [0,simulation.duration/2,simulation.duration])c.drawOptimalProjectile(simulation.sample(t))}
+assert.ok(require('../tools/dom-harness.cjs').drawScene('optimal-projectile',[{},{h:0,slope:30,angle:-80},{h:15,slope:-30,angle:170}])>200);
 console.log(`最佳斜拋：${configurations} 組參數，獨立角度掃描、斜面落點、零飛行、負射程、狀態與場景通過。`);

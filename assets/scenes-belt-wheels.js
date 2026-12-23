@@ -21,7 +21,7 @@ function drawBeltWheels(s) {
   stand(centers.A, -0.5, -0.45);
   stand(centers.B, -0.5, 0.75);
   stand(centers.D, 1, 1.05);
-  function wheel(name) {
+  function beltWheel(name) {
     const c = centers[name],
       r = p['r' + name],
       th = s['theta' + name],
@@ -101,7 +101,7 @@ function drawBeltWheels(s) {
   }
   belt('A', 'B', s.beltAB, '#6b5a2a');
   belt('C', 'D', s.beltCD, '#2f5f86');
-  'ABCD'.split('').forEach(wheel);
+  'ABCD'.split('').forEach(beltWheel);
   const list = (key, unit, digits = 2) =>
       'ABCD'.split('').map(n => ({
         name: n + ' 輪',

@@ -222,6 +222,8 @@ function label(pos, text, color = '#355461', size = 11, minor = false) {
     paint: () => {
       const { x, y, box, crowded } = placeLabel(widest, a.x, a.y - 6, font, px, 'center', lines.length);
       if (minor && crowded) return;
+      // 'fixed'：只能待在原位，擠不下就省略（表格列的數值移走會對錯列）。
+      if (minor === 'fixed' && Math.hypot(x - a.x, y - (a.y - 6)) > px * 0.6) return;
       (minor ? minorLabels : keyLabels).push(box);
       // 移得較遠時畫細引線回到原錨點。
       const nearX = Math.max(box.l, Math.min(box.r, a.x)),

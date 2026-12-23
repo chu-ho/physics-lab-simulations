@@ -76,4 +76,19 @@
     },
     'models/airplane-drop.js'
   );
+  M.helpers.near(
+    'airplane-drop',
+    { yaw: -0.2, pitch: 0.16 },
+    (p, sim) => {
+      const reach = p.v * sim.duration,
+        u = Math.max(p.h / 12, reach / 24);
+      return {
+        u,
+        reach,
+        displayPoint: s => [s.x, s.y + 0.2 * u, 0],
+        bounds: { min: [-2.5 * u, 0, -1.9 * u], max: [reach + 13.6 * u, Math.max(p.h + 2 * u, 7.8 * u), 1.9 * u] }
+      };
+    },
+    '播放中按暫停：空中所有箱子和飛機排成什麼線？落地後的箱子為什麼就不在這條線上了？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

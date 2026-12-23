@@ -129,4 +129,26 @@
     },
     'models/block-stack.js'
   );
+  M.helpers.near(
+    'block-stack',
+    { yaw: -0.16, pitch: 0.14 },
+    (p, sim) => {
+      const { n, L, h, initial, requested } = sim,
+        lefts = initial.map((v, i) => v + (i === sim.chosen ? Math.min(0, requested) : 0) - L / 2),
+        out = Math.max(
+          sim.maxOverhang,
+          ...initial.map((v, i) => v + (i === sim.chosen ? Math.max(0, requested) : 0) + L / 2)
+        ),
+        left = Math.min(-1.6 * L, ...lefts) - 0.3,
+        w = Math.max(5, 0.75 * (out - left)),
+        x = out + 0.55 * L + 0.6,
+        high = 1 + n * h + 0.7;
+      return {
+        board: [x, 0, w, 0.64 * w],
+        displayPoint: s => [s.x, s.y, 0.5],
+        bounds: { min: [left, -0.9, -0.9], max: [x + w + 0.2, Math.max(high, 0.66 * w + 0.4), 0.9] }
+      };
+    },
+    '右圖每多一層，最大懸伸增加的量怎麼變？第幾層開始，最上面那塊可以整塊超出桌緣？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

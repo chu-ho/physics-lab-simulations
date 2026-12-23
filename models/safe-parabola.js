@@ -90,4 +90,19 @@
     },
     'models/safe-parabola.js'
   );
+  M.helpers.near(
+    'safe-parabola',
+    { yaw: -0.14, pitch: 0.14 },
+    (p, sim) => {
+      const u = Math.max((2 * sim.maxRange) / 17, (p.h + sim.A) / 11);
+      return {
+        u,
+        bounds: {
+          min: [-sim.maxRange - 3.2 * u, 0, -1.8 * u],
+          max: [sim.maxRange + 13.8 * u, Math.max(p.h + sim.A + u, 7 * u), 1.8 * u]
+        }
+      };
+    },
+    '人站在橘線外就淋不到水。把發射高度調高，橘線在地面的邊界往外移多少？右圖的最佳仰角又怎麼變？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

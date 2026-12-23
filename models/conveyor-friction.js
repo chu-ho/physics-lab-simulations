@@ -168,4 +168,35 @@
     metric('W', '驅動功', 'J'),
     metric('K', '動能', 'J')
   ];
+  M.helpers.near(
+    'conveyor-friction',
+    { yaw: -0.16, pitch: 0.18 },
+    (p, sim) => {
+      const xs = [],
+        vs = [1e-6],
+        fs = [1e-6];
+      for (let i = 0; i <= 160; i++) {
+        const s = sim.sample((8 * i) / 160);
+        xs.push(s.x);
+        vs.push(Math.abs(s.vB), Math.abs(s.vx));
+        fs.push(Math.abs(s.friction));
+      }
+      const lo = Math.min(0, ...xs),
+        hi = Math.max(0, ...xs),
+        u = Math.max(1, (hi - lo) / 13),
+        spare = Math.max(1.6 * u, (18 * u - (hi - lo)) / 2),
+        belt = [lo - spare, hi + spare],
+        top = 1.25;
+      return {
+        u,
+        belt,
+        top,
+        most: Math.max(...fs),
+        arrow: (2.4 * u) / Math.max(...vs),
+        displayPoint: s => [s.x, top + 0.4 * u, 0.5 * u],
+        bounds: { min: [belt[0] - 0.5 * u, top - 2.2 * u, -1.4 * u], max: [belt[1] + 0.5 * u, top + 8.4 * u, 1.4 * u] }
+      };
+    },
+    '右圖兩線合在一起時，摩擦力箭頭還在嗎？什麼情況下它會變成零？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

@@ -106,4 +106,26 @@
     metric('K', '水平總動能', 'J'),
     metric('internalWork', '內部致動器淨作功', 'J')
   ];
+  M.helpers.near(
+    'person-boat',
+    { yaw: -0.18, pitch: 0.2 },
+    (p, sim) => {
+      const xs = [];
+      for (let i = 0; i <= 80; i++) {
+        const s = sim.sample((sim.duration * i) / 80);
+        xs.push(s.x2 - p.d / 2, s.x2 + p.d / 2);
+      }
+      const lo = Math.min(...xs),
+        hi = Math.max(...xs),
+        u = Math.max(0.5, (hi - lo) / 9),
+        field = [lo - 1.7 * u, hi + 1.7 * u];
+      return {
+        u,
+        field,
+        displayPoint: s => [s.x, 1.45 * u, 0],
+        bounds: { min: [field[0], -0.2 * u, -2 * u], max: [field[1], 8.6 * u, 2 * u] }
+      };
+    },
+    '把船體質量調成和人一樣：人和船各移動多少？板下方的等式左右兩邊還相等嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

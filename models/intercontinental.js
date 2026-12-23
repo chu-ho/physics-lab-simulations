@@ -139,4 +139,29 @@
     metric('centralAngle', '與發射點夾角', '°'),
     metric('angular', '單位質量角動量', 'm²/s')
   ];
+  M.helpers.near(
+    'intercontinental',
+    { yaw: -0.12, pitch: 0.14 },
+    (p, sim) => {
+      let lo = -p.R,
+        hi = p.R,
+        y0 = 0,
+        y1 = 2 * p.R;
+      for (let i = 0; i <= 150; i++) {
+        const s = sim.sample((sim.duration * i) / 150);
+        lo = Math.min(lo, s.x);
+        hi = Math.max(hi, s.x);
+        y0 = Math.min(y0, s.y);
+        y1 = Math.max(y1, s.y);
+      }
+      const u = Math.max(p.R / 5.5, (hi - lo) / 16, (y1 - y0) / 13),
+        boardX = hi + 2 * u;
+      return {
+        u,
+        boardX,
+        bounds: { min: [lo - 0.5 * u, y0 - 0.5 * u, -p.R], max: [boardX + 9.6 * u, y1 + 1.8 * u, p.R] }
+      };
+    },
+    '初速比例由 0.2 加到 0.8：平地公式的旗子和實際落點差距怎麼變？什麼時候可以放心把地面當成平的？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

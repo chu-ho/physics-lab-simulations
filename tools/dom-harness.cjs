@@ -12,4 +12,14 @@ function domHarness(html,width=1100,height=760){
  sandbox.__loadScript=file=>vm.runInContext(require('node:fs').readFileSync(require('node:path').join(__dirname,'..',file),'utf8'),sandbox,{filename:file});
  return{sandbox,ids,downloads};
 }
-module.exports={domHarness};
+// 載入真實 mechanics.html 的全部腳本後畫指定實驗；每個投影的座標都必須是有限值。回傳投影次數。
+function drawScene(id,cases){
+ const fs=require('node:fs'),html=fs.readFileSync('mechanics.html','utf8'),{sandbox}=domHarness(html);
+ for(const m of html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g))vm.runInContext(fs.readFileSync(m[1],'utf8'),sandbox,{filename:m[1]});
+ sandbox.__cases=cases;
+ return vm.runInContext(`(()=>{selectExperiment(${JSON.stringify(id)},false);let n=0;
+ const original=project;project=a=>{n++;if(a.length!==3||!a.every(Number.isFinite))throw Error('nonfinite point '+JSON.stringify(a));return original(a)};
+ for(const c of __cases){Object.assign(params,c);setup(true);for(const at of [0,.25,.5,.75,1]){t=simulation.duration*at;updateUI();render()}}
+ project=original;return n})()`,sandbox);
+}
+module.exports={domHarness,drawScene};

@@ -29,7 +29,7 @@ if(main){
  const {sim:stuck}=build('friction',{m:2,g:10,F:5,mu:.2,mus:.4});near(stuck.sample(6).x,0);near(stuck.sample(6).friction,-5);
  const {sim:slide}=build('friction',{m:2,g:10,F:10,mu:.2,mus:.4});near(slide.sample(1).ax,3);
  // 拖曳把手：抓在原位時換回的參數值不變。
- for(const [id,key,value,i=0] of [['incline','angle',37],['energy-track','h',6.5],['lever','L1',2.5],['lever','L2',1.5,1],['pendulum','angle',60]]){const h=build(id,{[key]:value}).sim.dragHandles[i];near(h.toParams(h.hit)[key],value)}
+ for(const [id,key,value,i=0] of [['incline','angle',37],['energy-track','h',6.5],['lever','L1',2.5],['lever','L2',1.5,1],['pendulum','angle',60],['shoot-monkey','D',25],['shoot-monkey','H',12]]){const h=build(id,{[key]:value}).sim.dragHandles[i];near(h.toParams(h.hit)[key],value)}
  const {sim:flat}=build('incline',{angle:0,mu:0,mus:0});near(flat.sample(3).s,0);
  const {sim:incline}=build('incline',{angle:30,mu:0,mus:0,g:10});near(incline.sample(1).ax,5);near(incline.sample(incline.duration).s,12);
  const {sim:pulley}=build('atwood',{m1:2,m2:3,g:10});near(pulley.sample(1).a,2);near(pulley.sample(1).tension,24);near(pulley.sample(1).y+pulley.sample(1).y2,8);

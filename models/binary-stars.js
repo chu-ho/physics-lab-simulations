@@ -116,4 +116,31 @@
     metric('momentumX', '總 x 動量', 'kg·m/s'),
     metric('angularCOM', '相對質心角動量（平面正向）', 'kg·m²/s')
   ];
+  M.helpers.near(
+    'binary-stars',
+    { yaw: -0.1, pitch: 0.62 },
+    (p, sim) => {
+      let hi = 0,
+        lo = 0,
+        z = 0;
+      for (let i = 0; i <= 120; i++) {
+        const s = sim.sample((sim.duration * i) / 120);
+        hi = Math.max(hi, s.x, s.x2);
+        lo = Math.min(lo, s.x, s.x2);
+        z = Math.max(z, Math.abs(s.z), Math.abs(s.z2));
+      }
+      const u = Math.max(p.a / 6, (hi - lo) / 15),
+        near = (p.a * 2 * p.q) / (1 + p.q),
+        // 星體畫的半徑以質量立方根為準，並保證近日點時不會重疊
+        k = Math.min(0.75 * u, (0.4 * near) / (1 + Math.cbrt(sim.mass2 / sim.mass1))),
+        boardX = hi + 1.4 * u;
+      return {
+        u,
+        boardX,
+        radii: [k, Math.max(0.12 * u, k * Math.cbrt(sim.mass2 / sim.mass1))],
+        bounds: { min: [lo - u, 1 - 2.2 * u, -z - 0.6 * u], max: [boardX + 8.6 * u, 1 + 3.8 * u, z + 0.6 * u] }
+      };
+    },
+    '把質量比調成 1（指數 0）：質心在哪裡？右圖最下面兩條長條在近日點和遠日點還相等嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

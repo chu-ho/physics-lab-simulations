@@ -12,5 +12,5 @@ for(const angle of [15,45,75])for(const fraction of [.1,.5,.9])for(const progres
  const end=s.sample(s.duration);assert.equal(end.landed,2);near(end.fy,0);near(end.momentumX,0);near(end.momentumY,0);assert.deepEqual(s.sample(-1),s.sample(0));assert.deepEqual(s.sample(s.duration+1),end);n++;
 }
 for(const v of [4,24])for(const mass of [1,10])for(const h of [1,12])for(const g of [2,15])for(const relativeSpeed of [0,20]){const p={...M.defaults(d),v,mass,h,g,relativeSpeed},s=d.build(p);for(let i=0;i<=100;i++){const q=s.sample(s.duration*i/100);assert.ok(q.y>=0&&Number.isFinite(q.E))}n++}
-for(const mode of [0,1]){const p={...M.defaults(d),mode},simulation=d.build(p),point=a=>assert.ok(a.length===3&&a.every(Number.isFinite)),c={params:p,simulation,$:()=>({checked:true}),sphere:point,label:point,segment(a,b){point(a);point(b)}};vm.createContext(c);vm.runInContext(fs.readFileSync('assets/scenes-projectile-explosion.js','utf8'),c);for(const t of [0,simulation.explosionTime,simulation.explosionTime+.1,simulation.duration])c.drawProjectileExplosion(simulation.sample(t))}
+assert.ok(require('../tools/dom-harness.cjs').drawScene('projectile-explosion',[{mode:0},{mode:1}])>200);
 console.log(`斜拋空中爆：${n} 組參數，瞬時動量、內能轉換、位置連續、空中質心、精確落地與場景通過。`);

@@ -1,76 +1,86 @@
 'use strict';
+// 站在平台上拉繩：用虛線框住「人＋平台」，數有幾段繩子穿過框線往上拉。
 function drawSelfPull(s) {
-  const mode = params.mode,
-    h = s.h,
+  const main = params.mode === 0,
     top = 5.3,
     r = 0.3,
-    py = s.pulleyY,
-    platform = s.platformY;
-  box([0, platform, 0], [2.4, 0.3, 1.4], '#bb965a');
-  segment([-1.8, 0, -0.6], [-1.8, top + 0.3, -0.6], '#83979c', 7);
-  segment([-1.8, top + 0.3, -0.6], [1.8, top + 0.3, -0.6], '#83979c', 7);
-  segment([1.8, top + 0.3, -0.6], [1.8, 0, -0.6], '#83979c', 7);
-  const wheelX = mode === 0 ? -0.7 : 0.7,
-    z = 0.25;
-  ring([wheelX, py, z], r, 'xy', '#4d7a82', 4);
-  sphere([wheelX, py, z], 0.065, '#4d7a82');
-  if (mode === 0) {
-    segment([wheelX, platform + 0.15, z], [wheelX, py, z], '#6e8388', 5);
-    segment([wheelX - r, top, z], [wheelX - r, py, z], '#b78732', 3);
-    segment([wheelX + r, py, z], [wheelX + r, s.ropeEndY, z], '#b78732', 3);
-    for (let i = 0; i < 24; i++) {
-      const a = Math.PI + (i * Math.PI) / 24,
-        b = Math.PI + ((i + 1) * Math.PI) / 24;
-      segment(
-        [wheelX + r * Math.cos(a), py + r * Math.sin(a), z],
-        [wheelX + r * Math.cos(b), py + r * Math.sin(b), z],
-        '#b78732',
-        3
-      );
-    }
-    label([-1.1, top + 0.1, 0.4], '繩端固定天花板', '#46616a', 11);
+    z = 0.25,
+    floor = s.platformY,
+    feet = floor + 0.15,
+    at = kitFrame([0, 0, 0]),
+    wx = main ? -0.7 : 0.3,
+    size = 1.0,
+    px = main ? 0.02 : 1.0,
+    rope = '#b78732';
+  kitSlab([-2.6, 2.6], [-1.2, 1.2], 0, '#c3c9c4', '#8b979a');
+  kitRuler([-2.45, 0, 0.9], 'y', 0, 2, 0.5, { width: 0.3 });
+  for (const x of [-1.9, 1.9]) kitBlock(at, [x - 0.09, x + 0.09], [0, top + 0.35], [-0.75, -0.57], kitPalette.steel);
+  kitBlock(at, [-2.05, 2.05], [top, top + 0.35], [-0.85, 0.5], kitPalette.steel);
+  kitFlush();
+  kitBlock(at, [-1.3, 1.3], [floor - 0.15, feet], [-0.7, 0.7], kitPalette.wood);
+  kitFlush();
+  const spin = (main ? -1 : 1) * (s.h / r);
+  if (main) {
+    kitCylinder([wx, feet, z - 0.2], [wx, s.pulleyY, z - 0.2], 0.05, kitPalette.dark, { sides: 8 });
+    segment([wx - r, top, z], [wx - r, s.pulleyY, z], rope, 3.4);
   } else {
-    segment([wheelX - r, platform + 0.15, z], [wheelX - r, py, z], '#b78732', 3);
-    segment([wheelX + r, py, z], [wheelX + r, s.ropeEndY, z], '#b78732', 3);
-    for (let i = 0; i < 24; i++) {
-      const a = (i * Math.PI) / 24,
-        b = ((i + 1) * Math.PI) / 24;
-      segment(
-        [wheelX + r * Math.cos(a), py + r * Math.sin(a), z],
-        [wheelX + r * Math.cos(b), py + r * Math.sin(b), z],
-        '#b78732',
-        3
-      );
-    }
-    segment([wheelX, py, z], [wheelX, top + 0.3, z], '#6e8388', 5);
+    kitCylinder([wx, s.pulleyY, z - 0.2], [wx, top, z - 0.2], 0.05, kitPalette.dark, { sides: 8 });
+    segment([wx - r, feet, z], [wx - r, s.pulleyY, z], rope, 3.4);
   }
-  const x = 0.45,
-    feet = platform + 0.15,
-    waist = feet + 0.85,
-    head = feet + 1.65;
-  segment([x - 0.18, feet, 0], [x - 0.13, waist, 0], '#486a85', 9);
-  segment([x + 0.18, feet, 0], [x + 0.13, waist, 0], '#486a85', 9);
-  box([x, waist + 0.3, 0], [0.45, 0.65, 0.35], '#36a99a');
-  sphere([x, head, 0], 0.22, '#e6ba8f');
-  const hand = [mode === 0 ? -0.4 : 1, s.ropeEndY, z];
-  segment([x, waist + 0.5, 0], hand, '#d3a579', 7);
-  sphere(hand, 0.08, '#e6ba8f');
-  label([0, 5.9, 0], mode === 0 ? '腳邊動滑輪 · 手向上拉' : '比較裝置：天花板定滑輪', '#365e63', 13);
-  label([0, 0.1, 1], '離地門檻 T > ' + s.threshold.toFixed(1) + ' N', '#365e63', 11);
-  label([0, 4.8, 1], s.contactValid ? (s.h > 0 ? '平台已離地' : '平台接地') : '人台同動不適用：停止', '#a36536', 12);
+  kitPulley([wx, s.pulleyY, z], r * 0.93, spin, { width: 0.12, color: '#c9772f' });
+  kitArc([wx, s.pulleyY, z + 0.1], r, main ? Math.PI : 0, main ? TAU : Math.PI, rope, 3.4);
+  const hand = [wx + r, s.ropeEndY, z];
+  segment([wx + r, s.pulleyY, z], hand, rope, 3.4);
+  const shoulder = feet + 1.32 * size,
+    grip = [hand[0], Math.max(hand[1] - 0.7, Math.min(hand[1], shoulder + 0.36)), z];
+  // 手握在肩膀上方的繩段；繩尾的紅結標示拉出的長度
+  kitPerson([px, feet, 0], { size, hands: [[grip[0], grip[1] - 0.12, z - 0.05], grip] });
+  sphere(hand, 0.07, '#a8291f');
+  // 系統外框
+  const box = [
+    [-1.5, feet - 0.42],
+    [1.5, feet - 0.42],
+    [1.5, feet + 2.0],
+    [-1.5, feet + 2.0]
+  ];
+  kitLine(
+    [...box, box[0]].map(([x, y]) => [x, y, 0.8]),
+    '#7443ad',
+    2,
+    true
+  );
+  label([0.75, feet + 2.0, 0.8], '系統：人＋平台', '#7443ad', 11);
+  const T = params.pull,
+    segments = main
+      ? [[wx - r, 0]]
+      : [
+          [wx - r, 0],
+          [wx + r, 0]
+        ],
+    k = Math.min(1.4, 0.4 + T / 900);
+  for (const [x] of segments)
+    if (T > 0) arrow([x, feet + 2.0, z + 0.1], [x, feet + 2.0 + k, z + 0.1], '#a76d33', T.toFixed(0) + ' N');
   if ($('forces').checked) {
-    const scale = 0.0015;
-    arrow(
-      [x, waist + 0.4, 0.7],
-      [x, waist + 0.4 + s.personRopeForce * scale, 0.7],
-      '#a67334',
-      '人受繩力 ' + s.personRopeForce.toFixed(0) + ' N'
-    );
-    arrow(
-      [-0.7, platform, 0.7],
-      [-0.7, platform + s.platformRopeForce * scale, 0.7],
-      '#36877a',
-      '平台繩力 ' + s.platformRopeForce.toFixed(0) + ' N'
-    );
+    const q = 0.0015;
+    arrow([px, shoulder, 0.75], [px, shoulder + s.personRopeForce * q, 0.75], '#a76d33', '繩對人');
+    arrow([-1.1, floor, 0.75], [-1.1, floor + s.platformRopeForce * q, 0.75], '#36877a', '繩對平台');
   }
+  const W = (params.m + params.platformMass) * 9.81,
+    up = (main ? 1 : 2) * T,
+    f = v => v.toFixed(0) + ' N';
+  kitBars([3.2, 0.2, -0.5], 6.8, 4.7, {
+    title: '系統受到的外力：' + (main ? '一' : '兩') + '段繩子穿過框線',
+    max: Math.max(W, up) * 1.02,
+    rows: [
+      { name: '繩子往上', value: up, color: '#c98a35', text: f(up) },
+      { name: '地面往上', value: s.groundN, color: '#267b69', text: f(s.groundN) },
+      { name: '總重量', value: W, color: '#a44e62', text: f(W) }
+    ],
+    marks: [{ value: W, color: '#a44e62' }],
+    caption: !s.contactValid
+      ? '人會先離開平台，這個模型不適用'
+      : s.groundN > 0
+        ? '還差一點：手要拉超過 ' + s.threshold.toFixed(0) + ' N 才會離地'
+        : '手拉 ' + T + ' N > ' + s.threshold.toFixed(0) + ' N：離地，a = ' + s.ay.toFixed(2) + ' m/s²'
+  });
 }
