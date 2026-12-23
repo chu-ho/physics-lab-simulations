@@ -1,72 +1,54 @@
 'use strict';
+// 兩人各站一座山頭：量距離、量時間，就得到聲速；氣溫越高，聲音跑得越快。
 function drawSoundSpeed(s) {
   const sim = simulation,
-    height = 2.8,
-    // 兩座山的間距隨距離拉桿改變（100 m → 4 單位，1500 m → 13 單位），聲包長度仍按真實比例。
-    D = 2 + (4.5 * (params.distance - 100)) / 1400,
+    D = sim.half,
+    y = 3.1,
     map = x => -D + (2 * D * x) / params.distance;
+  kitSlab([-D - 1.8, D + 1.8], [-1.7, 1.7], 0, '#cfdccb', '#8fa38c');
   for (const x of [-D, D]) {
-    const peak = [x, height - 0.1, 0],
-      corners = [
-        [x - 1.4, 0, -1.3],
-        [x + 1.4, 0, -1.3],
-        [x + 1.4, 0, 1.3],
-        [x - 1.4, 0, 1.3]
-      ];
-    for (let i = 0; i < 4; i++)
-      polygon([corners[i], corners[(i + 1) % 4], peak], i % 2 ? '#839e91' : '#a4b3a1', '#7c978a');
-    const col = x < 0 ? '#bb9659' : '#a67d9c';
-    segment([x, height - 0.05, 0], [x, height + 0.45, 0], col, 3);
-    sphere([x, height + 0.6, 0], 0.12, col);
-    segment([x - 0.18, height + 0.25, 0], [x + 0.18, height + 0.25, 0], col, 2);
+    kitCylinder([x, 0, 0], [x, 2.3, 0], 1.55, x < 0 ? '#8fae93' : '#86a591', { r2: 0.5, sides: 9 });
+    kitPerson([x, 2.3, 0], {
+      size: 0.5,
+      yaw: x < 0 ? 0 : Math.PI,
+      color: x < 0 ? kitPalette.brass : '#8d5aa8',
+      arms: 0.9
+    });
   }
-  label([-D, height + 1, 0], s.sourceEnvelope > 0 ? '小明：發聲中' : '小明', '#a6854a', 11);
-  label(
-    [D, height + 1, 0],
-    s.receiverEnvelope > 0 ? '姊姊：收到聲音' : s.packetPassed ? '姊姊：聲包通過' : '姊姊：等待',
-    '#97708f',
-    11
-  );
-  if (params.path) segment([-D, height, 0], [D, height, 0], '#89a6a088', 1, true);
-  const left = Math.max(0, s.packetTailDistance),
-    right = Math.min(params.distance, s.wavefrontDistance);
-  if (right > left && t >= sim.emitTime) {
-    const a = map(left),
-      b = map(right);
-    polygon(
-      [
-        [a, height - 0.12, -0.25],
-        [b, height - 0.12, -0.25],
-        [b, height + 0.12, 0.25],
-        [a, height + 0.12, 0.25]
-      ],
-      '#70b8b75a',
-      '#6fa7a870'
-    );
-  }
+  if (s.sourceEnvelope > 0) label([-D, 4.25, 0], '小明：發聲中', '#8a6a35', 12);
+  else label([-D, 4.25, 0], '小明', '#8a6a35', 12);
+  if (params.path) segment([-D, y, 0], [D, y, 0], '#7f9a94', 1.4, true);
+  const tail = Math.max(0, s.packetTailDistance),
+    head = Math.min(params.distance, s.wavefrontDistance);
+  if (t >= sim.emitTime && head > tail)
+    kitCylinder([map(tail), y, 0], [map(head), y, 0], 0.3, '#5fb0b8', { sides: 16 });
   if (params.fronts && t >= sim.emitTime)
-    for (const [radius, col, title] of [
-      [s.wavefrontDistance, '#6ba7ba', '前緣'],
-      [s.packetTailDistance, '#baa265', '後緣']
+    for (const [d, color, name] of [
+      [s.wavefrontDistance, '#2f7f92', '前緣'],
+      [s.packetTailDistance, '#b3842f', '後緣']
     ]) {
-      if (radius < 0 || radius > params.distance) continue;
-      if (title === '後緣' && t < sim.emitTime + params.pulse) continue;
-      const x = map(radius);
-      for (let i = 0; i < 24; i++) {
-        const a = (i * TAU) / 24,
-          b = ((i + 1) * TAU) / 24;
-        segment(
-          [x, height + 0.45 * Math.cos(a), 0.45 * Math.sin(a)],
-          [x, height + 0.45 * Math.cos(b), 0.45 * Math.sin(b)],
-          col,
-          1.5
-        );
-      }
-      label([x, height - 0.7, 0], title, col, 10);
+      if (d < 0 || d > params.distance || (name === '後緣' && t < sim.emitTime + params.pulse)) continue;
+      kitCurve(a => [map(d), y + 0.5 * Math.cos(a), 0.5 * Math.sin(a)], 0, TAU, color, 2.6, false, 30);
+      label([map(d), y - 0.9, 0], name, color, 11);
     }
-  const heat = (params.temperature + 30) / 80;
-  sphere([2, 4.5, -0.7], 0.18 + 0.2 * heat, '#d9b75f');
-  for (let i = 0; i < 3; i++) sphere([-3.5 + i * 0.25, 4.5, -0.7], 0.17 + 0.12 * (1 - heat), '#b9cbd1');
-  label([0, 4.5, 0], params.temperature + ' °C · c=' + format(s.soundSpeed) + ' m/s', '#6c8d97', 11);
-  label([0, 0.5, 0], '實際距離 ' + params.distance + ' m · Δt=' + format(s.travelTime) + ' s', '#6c8d97', 11);
+  const passed = Math.max(0, Math.min(sim.travelTime, t - sim.emitTime));
+  kitGauge([D, 5, 0], 0.55, passed / sim.travelTime, passed.toFixed(3) + ' s');
+  label(
+    [D, 5.75, 0],
+    s.receiverEnvelope > 0 ? '姊姊的碼錶：聽到了' : s.frontArrived ? '姊姊的碼錶：已停' : '姊姊的碼錶',
+    '#7443ad',
+    12
+  );
+  kitThermometer([0, 0.25, 0.9], 1.5, (params.temperature + 30) / 80, params.temperature + ' °C');
+  kitDimension([-D, 0.1, 1.55], [D, 0.1, 1.55], [0, 0.15, 0], params.distance + ' m');
+  kitGraph([-3.6, 6.2, -0.4], 7.2, 3, {
+    title: '聲速隨氣溫升高',
+    x: [-30, 50],
+    y: [300, 365],
+    xLabel: '°C',
+    yLabel: '聲速 (m/s)',
+    curves: [{ f: v => Mechanics.Acoustics.soundSpeed(v), color: '#3f7fb5' }],
+    dots: [{ x: params.temperature, y: s.soundSpeed }],
+    caption: params.distance + ' m ÷ ' + sim.travelTime.toFixed(3) + ' s ＝ ' + s.soundSpeed.toFixed(1) + ' m/s'
+  });
 }

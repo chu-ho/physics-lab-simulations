@@ -113,4 +113,21 @@
     metric('compressionRatio', '粒子線密度／平衡值', ''),
     metric('phaseVelocity', '有號相速度（SHM為0）', 'm/s')
   ];
+  M.helpers.near(
+    'wave-polarization',
+    { yaw: -0.3, pitch: 0.24 },
+    (p, sim) => {
+      const stretch = Math.min(2.5, (0.8 * p.lambda) / (2 * Math.PI * p.A));
+      return {
+        stretch,
+        displayPoint: s => [
+          s.referenceX + sim.e[0] * s.displacement * stretch,
+          sim.base + sim.e[1] * s.displacement * stretch,
+          0
+        ],
+        bounds: { min: [-6.6, 0.6, -1.8], max: [6.6, 7.2, 1.8] }
+      };
+    },
+    '角度設成 90° 時，粒子排出疏與密。這時標記質點的位移—時間圖和 0° 時有沒有不同？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

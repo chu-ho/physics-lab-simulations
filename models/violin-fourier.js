@@ -197,4 +197,7 @@
   );
   M.defs.find(d => d.id === 'violin-fourier').defaultPlotMode = 'position';
   M.defs.find(d => d.id === 'violin-fourier').initialView = { yaw: -0.08, pitch: 0.1 };
+  M.helpers.near('violin-fourier', { yaw: -0.08, pitch: 0.08 }, () => ({
+    bounds: { min: [-14.8, -0.6, -0.5], max: [8.5, 15.2, 0.8] }
+  }));
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

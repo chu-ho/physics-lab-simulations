@@ -140,4 +140,10 @@
     metric('temperatureA', 'A 溫度', 'K'),
     metric('temperatureB', 'B 溫度', 'K')
   ];
+  Mechanics.helpers.near(
+    'pv-path',
+    { yaw: -0.2, pitch: 0.16 },
+    () => ({ bounds: { min: [-2.1, 0, -1], max: [7, 4.7, 1] } }),
+    '看長條：A、B 的功不同，ΔU 卻到終點時相同。兩者吸的熱相差多少？和 P–V 圖上哪一塊面積相等？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

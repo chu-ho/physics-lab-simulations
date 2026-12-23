@@ -140,4 +140,10 @@
     metric('KyMeV', '每粒子y方向動能', 'meV'),
     metric('KzMeV', '每粒子z方向動能', 'meV')
   ];
+  M.helpers.near(
+    'maxwell-distribution',
+    { yaw: -0.4, pitch: 0.22 },
+    p => ({ bounds: { min: [-p.L / 2, 0, -p.L / 2], max: [2.65 * p.L, 1.12 * p.L, p.L / 2] } }),
+    '找出直方圖上的三條虛線：為什麼最概然、平均、均方根速率的順序永遠相同？分布哪一側的尾巴比較長？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

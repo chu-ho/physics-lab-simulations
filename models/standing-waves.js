@@ -128,4 +128,18 @@
     metric('particleAcceleration', '質點加速度', 'm/s²'),
     metric('meanFlux', '週期平均能流（μ=1kg/m）', 'W')
   ];
+  M.helpers.near(
+    'standing-waves',
+    { yaw: -0.12, pitch: 0.1 },
+    (p, sim) => {
+      const stretch = Math.min(3, 0.95 / (p.A * (1 + p.ratio)));
+      return {
+        stretch,
+        displayPoint: s => [s.x, sim.base + stretch * (s.y - sim.base), s.z],
+        scaleNote: '上下位移統一放大顯示；讀值與 CSV 仍採 SI。',
+        bounds: { min: [-8.6, 0, -1], max: [7.6, sim.base + (p.components ? 6.2 : 2.1), 1] }
+      };
+    },
+    '把標記點拖到某個「節」：右行與左行的位移各是多少？為什麼加起來一直是 0？相鄰兩節相距幾分之幾個波長？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

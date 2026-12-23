@@ -145,4 +145,26 @@
     metric('nearestResonance', '最近理想共鳴氣柱長度', 'm'),
     metric('adjacentSpacing', '相鄰理想共鳴長度差', 'm')
   ];
+  M.helpers.near(
+    'resonance-column',
+    { yaw: -0.25, pitch: 0.14 },
+    (p, sim) => {
+      const gain = sim.positionPlot.series[0].value,
+        gainCurve = Array.from({ length: 276 }, (_, i) => [0.05 + 0.004 * i, gain(0.05 + 0.004 * i)]);
+      return {
+        tubeR: 0.42,
+        gainCurve,
+        peakGain: Math.max(sim.sample(0).responseGain, ...gainCurve.map(q => q[1]), 1e-9),
+        dragHandles: [
+          {
+            hit: [0, 6 * (1.2 - p.L), 0],
+            plane: { point: [0, 0, 0], normal: [0, 0, 1] },
+            toParams: q => ({ L: 1.2 - q[1] / 6 })
+          }
+        ],
+        bounds: { min: [-3.6, -0.2, -0.9], max: [9.4, 9.4, 0.9] }
+      };
+    },
+    '拖曳水面慢慢往下，記下前兩次最響的氣柱長度：兩者相差多少？乘 2 之後和圖下的波長一樣嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

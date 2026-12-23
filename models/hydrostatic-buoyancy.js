@@ -53,4 +53,24 @@
     metric('topPressure', '頂面表壓', 'Pa'),
     metric('submergedFraction', '浸沒比例', '%')
   ];
+  M.helpers.near(
+    'hydrostatic-buoyancy',
+    { yaw: -0.25, pitch: 0.14 },
+    p => {
+      const top = 3 - 1.7 * p.depth + 1.7 * p.height;
+      return {
+        bounds: { min: [-2, 0, -1.6], max: [9.7, p.equilibrium ? 5.4 : Math.max(5.4, top + 2.2), 1.6] },
+        dragHandles: p.equilibrium
+          ? []
+          : [
+              {
+                hit: [0, 3 - 1.7 * p.depth + 0.85 * p.height, 0],
+                plane: { point: [0, 0, 0], normal: [0, 0, 1] },
+                toParams: q => ({ depth: (3 + 0.85 * p.height - q[1]) / 1.7 })
+              }
+            ]
+      };
+    },
+    '把方塊慢慢壓進水裡：浮力和「溢出液體重」哪一個比較大？完全沉沒後再往下，浮力還會增加嗎？'
+  );
 })(globalThis.Mechanics);

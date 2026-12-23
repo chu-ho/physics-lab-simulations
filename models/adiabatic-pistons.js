@@ -202,4 +202,22 @@
     metric('leftEnergyResidual', '左能量帳殘差', 'J'),
     metric('rightEnergyResidual', '右能量帳殘差', 'J')
   ];
+  M.helpers.near(
+    'adiabatic-pistons',
+    { yaw: -0.25, pitch: 0.16 },
+    (p, sim) => {
+      // 汽缸畫寬 2.8 倍，體積比仍由活塞高度表示。
+      const u = p.h0 / 0.6,
+        wide = Math.max(0.2 * u, 2.8 * sim.radius),
+        gapX = 1.6 * wide;
+      return {
+        u,
+        wide,
+        gapX,
+        displayPoint: s => [-gapX, s.y, 0],
+        bounds: { min: [-gapX - 2.6 * wide, 0, -wide], max: [gapX + 2.6 * wide + 2.6 * u, 2.45 * u, wide] }
+      };
+    },
+    '選右側氣體，讓右邊瞬間加力：哪一側的活塞衝過平衡位置？這時外力作功的長條差多少？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

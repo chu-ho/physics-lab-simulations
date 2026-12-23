@@ -116,4 +116,10 @@
     metric('meanKineticMeV', '每粒子平均動能', 'meV'),
     metric('frequencyTHz', '諧振頻率', 'THz')
   ];
+  M.helpers.near(
+    'thermal-lattice',
+    { yaw: -0.5, pitch: 0.24 },
+    () => ({ bounds: { min: [-0.65, 0, -0.65], max: [2.95, 1.35, 0.65] } }),
+    '把溫度由 300 K 調到 600 K，圖上的點會沿直線移到幾倍高？原子的平均速率也是同樣倍數嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

@@ -213,4 +213,14 @@
     metric('reflectedEnergyFraction', '反射能量比例', ''),
     metric('transmittedEnergyFraction', '透射能量比例', '')
   ];
+  M.helpers.near(
+    'basic-waves',
+    { yaw: -0.18, pitch: 0.16 },
+    (p, sim) => {
+      const swell = p.mode === 5 ? 2 : p.mode === 6 ? 1.4 : 1,
+        boardY = p.mode === 3 ? 4.1 : sim.base + Math.max(p.mode === 0 ? 1.6 : 1.5, 5 * p.A * swell + 0.9);
+      return { boardY, bounds: { min: [sim.xmin - 0.9, 0, -1.1], max: [sim.xmax + 0.9, boardY + 3, 1.1] } };
+    },
+    '切到固定端與自由端各播放一次：反射回來的脈衝哪一個上下顛倒？長條的正負號和你看到的一致嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

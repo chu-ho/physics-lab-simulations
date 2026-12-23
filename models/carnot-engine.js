@@ -86,4 +86,10 @@
   ];
   // P–V 圖畫在 xy 平面，預設正對它看，循環才不會被透視壓扁。
   M.defs.at(-1).initialView = { yaw: 0, pitch: 0.12 };
+  M.helpers.near(
+    'carnot-engine',
+    { yaw: -0.12, pitch: 0.14 },
+    () => ({ bounds: { min: [-6.7, 0, -1.2], max: [6.7, 5.6, 1.2] } }),
+    '只看長條：循環結束時，吸熱減放熱等於哪一條？冷源溫度要降到幾 K，才會完全不必放熱？'
+  );
 })(globalThis.Mechanics);

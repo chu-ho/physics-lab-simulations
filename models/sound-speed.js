@@ -104,4 +104,18 @@
     metric('packetTailDistance', '後緣走過距離', 'm'),
     metric('arrivalTime', '前緣抵達時刻', 's')
   ];
+  M.helpers.near(
+    'sound-speed',
+    { yaw: -0.2, pitch: 0.16 },
+    p => {
+      const half = 2 + (4.5 * (p.distance - 100)) / 1400,
+        wide = Math.max(4, half + 2);
+      return {
+        half,
+        displayPoint: s => [-half + (2 * half * s.x) / p.distance, 3.1, 0],
+        bounds: { min: [-wide, 0, -1.7], max: [wide, 9.4, 1.7] }
+      };
+    },
+    '碼錶停下時，用距離除以時間算出聲速。把氣溫由 0 °C 調到 40 °C，碼錶少了幾秒？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

@@ -768,3 +768,115 @@ function kitCannon(at, a, size, color = kitPalette.dark) {
     );
   });
 }
+
+// 透明圓筒：後半筒壁 → 內容物 → 液面 → 前半筒壁。level 是液體（或氣體）高度，inside 畫筒內的東西。
+function kitVessel([x, y, z], r, h, { level = 0, liquid = '#6fb2d2', glass = '#8fb9c6', n = 28 } = {}, inside) {
+  const rim = (i, q, k = r) => [x + k * Math.cos((i * TAU) / n), y + q, z + k * Math.sin((i * TAU) / n)],
+    disc = (q, k = r) => Array.from({ length: n }, (_, i) => rim(i, q, k)),
+    loop = q => [...disc(q), rim(0, q)],
+    dx = eye[0] - x,
+    dz = eye[2] - z;
+  kitGroup(
+    [x, y + h / 2, z],
+    () => {
+      const side = near => {
+        for (let i = 0; i < n; i++) {
+          const a = ((i + 0.5) * TAU) / n;
+          if (Math.cos(a) * dx + Math.sin(a) * dz > 0 !== near) continue;
+          polygon([rim(i, 0), rim(i + 1, 0), rim(i + 1, h), rim(i, h)], glass + '26');
+          if (level > 0) polygon([rim(i, 0), rim(i + 1, 0), rim(i + 1, level), rim(i, level)], liquid + '3c');
+        }
+      };
+      polygon(disc(0), level > 0 ? liquid + '70' : glass + '50', '#6d8c98');
+      side(false);
+      if (inside) kitGroup([x, y + h / 2, z], inside);
+      if (level > 0) polygon(disc(level), liquid + '55', liquid);
+      side(true);
+      kitLine(loop(h), '#6d8c98', 1.8);
+      kitLine(loop(0), '#6d8c98', 1.8);
+    },
+    true
+  );
+}
+// 液柱溫度計：底部在 at，高 h，f 為液柱比例。
+function kitThermometer(at, h, f, text, color = '#c8543f') {
+  const [x, y, z] = at,
+    r = h * 0.035,
+    p = Math.max(0, Math.min(1, f));
+  kitGroup(
+    [x, y + h / 2, z],
+    () => {
+      kitCylinder([x, y, z], [x, y + h, z], r * 1.5, '#eef4f3', { sides: 12 });
+      segment([x, y, z + 2 * r], [x, y + h * (0.08 + 0.86 * p), z + 2 * r], color, 4);
+      for (let i = 0; i <= 5; i++)
+        segment(
+          [x + 0.5 * r, y + h * (0.08 + 0.172 * i), z + 2 * r],
+          [x + 1.5 * r, y + h * (0.08 + 0.172 * i), z + 2 * r],
+          '#46565e',
+          1.2
+        );
+      kitDot([x, y, z + 2 * r], r * 2.4, color);
+    },
+    true
+  );
+  if (text) label([x, y + h * 1.04, z], text, '#a8432f', 11);
+}
+// 繩子：深色襯底加一條亮線；pts 為場景座標。
+function kitRope(pts, color, width = 4) {
+  const m = pts[pts.length >> 1];
+  if (m)
+    kitGroup(
+      m,
+      () => {
+        kitLine(pts, kitShade(color, 0.62), width + 1.8);
+        kitLine(pts, color, width);
+      },
+      true
+    );
+}
+// 指針錶：正面朝 +z，f 為滿刻度比例。
+function kitGauge(c, r, f, text) {
+  const [x, y, z] = c,
+    spot = (k, q) => {
+      const a = ((225 - 270 * q) * Math.PI) / 180;
+      return [x + k * r * Math.cos(a), y + k * r * Math.sin(a), z + 0.02 * r];
+    },
+    p = Math.max(0, Math.min(1, f));
+  kitGroup(
+    c,
+    () => {
+      kitDot([x, y, z - 0.02 * r], r * 1.12, kitPalette.dark);
+      kitDot(c, r, kitPalette.board, '#5a6a70');
+      for (let i = 0; i <= 10; i++) segment(spot(i % 5 ? 0.82 : 0.72, i / 10), spot(0.93, i / 10), '#46565e', 1.3);
+      segment(spot(-0.15, p), spot(0.8, p), kitPalette.red, 2.6);
+      kitDot([x, y, z + 0.03 * r], r * 0.1, kitPalette.dark);
+    },
+    true
+  );
+  if (text) label([x, y - 1.5 * r, z], text, '#34525d', 11);
+}
+// 冷藍 → 琥珀 → 熱紅；f 由 0 到 1。
+function kitHeat(f) {
+  const q = Math.max(0, Math.min(1, f)) * 2,
+    [a, b] =
+      q < 1
+        ? [
+            [63, 127, 181],
+            [224, 168, 72]
+          ]
+        : [
+            [224, 168, 72],
+            [200, 72, 52]
+          ],
+    k = q % 1 || (q >= 2 ? 1 : 0);
+  return (
+    '#' +
+    a
+      .map((v, i) =>
+        Math.round(v + (b[i] - v) * k)
+          .toString(16)
+          .padStart(2, '0')
+      )
+      .join('')
+  );
+}

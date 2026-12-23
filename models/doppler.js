@@ -150,4 +150,12 @@
     metric('encounterSpeed', '沿波線遇到波面的相對速度', 'm/s'),
     metric('sourceX', '聲源對地位置', 'm')
   ];
+  M.helpers.near(
+    'doppler',
+    { yaw: -0.3, pitch: 0.5 },
+    (p, sim) => ({
+      bounds: { min: [-6, 1.8, -sim.sceneZLimit - 0.2], max: [6, 5.8, sim.sceneZLimit] }
+    }),
+    '比較救護車左右兩側的波面間距：哪一側擠、哪一側疏？把聲源速度改成 0，只讓聽者移動，間距還會改變嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

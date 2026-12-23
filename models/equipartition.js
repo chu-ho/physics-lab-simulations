@@ -170,4 +170,10 @@
     metric('internalEnergyMeV', '總內能／分子', 'meV'),
     metric('heatCapacityOverKB', '經典Cv／kB', '')
   ];
+  M.helpers.near(
+    'equipartition',
+    { yaw: -0.4, pitch: 0.22 },
+    () => ({ bounds: { min: [-2, 0, -2], max: [11.1, 4.7, 2] } }),
+    '把分子由單原子換成可伸縮雙原子，已有的長條會變短嗎？總能量為什麼增加？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

@@ -79,4 +79,13 @@
     'models/fourier-square.js'
   );
   M.defs.find(d => d.id === 'fourier-square').defaultPlotMode = 'position';
+  M.helpers.near(
+    'fourier-square',
+    { yaw: -0.08, pitch: 0.08 },
+    (p, sim) => ({
+      crest: Math.max(...Array.from({ length: 801 }, (_, i) => sim.sum(i / (1600 * p.frequency)))),
+      bounds: { min: [-9.2, 0.2, -0.4], max: [8.6, 15.8, 0.4] }
+    }),
+    '項數由 1 加到 6：平台變平了，跳起處的尖角也消失了嗎？比較「最高點」與理想方波的數值。'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);
