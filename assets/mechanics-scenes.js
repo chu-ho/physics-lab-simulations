@@ -42,6 +42,46 @@ function coil(a, b, color = '#607a82', radius = 0.18) {
     prev = next;
   }
 }
+// 路程很長時，物體照原尺寸會小到看不清：依整段運動的跨度放大示意圖形（1 到 3 倍），不影響計算。
+let actorScaleCache = null;
+function actorScale() {
+  if (actorScaleCache?.simulation !== simulation) {
+    const xs = plotSamples.map(s => s.x);
+    actorScaleCache = {
+      simulation,
+      value: Math.max(1, Math.min(3, (Math.max(...xs) - Math.min(...xs)) / 13))
+    };
+  }
+  return actorScaleCache.value;
+}
+// 橫放的火箭：圓柱箭身、錐形鼻錐、四片尾翼與噴焰；s.x 是箭身中心。
+function drawRocket(s, k) {
+  const sides = 14,
+    at = (x, r, a) => [s.x + x * k, s.y + r * k * Math.cos(a), r * k * Math.sin(a)],
+    shade = a => {
+      const v = Math.round(150 + 85 * Math.max(0, Math.cos(a - 0.6)));
+      return `rgb(${v},${v + 6},${v + 10})`;
+    };
+  for (let i = 0; i < sides; i++) {
+    const a = (i * TAU) / sides,
+      b = ((i + 1) * TAU) / sides;
+    polygon([at(-0.9, 0.32, a), at(0.6, 0.32, a), at(0.6, 0.32, b), at(-0.9, 0.32, b)], shade(a), '#526c7760');
+    polygon([at(0.6, 0.32, a), at(1.25, 0, 0), at(0.6, 0.32, b)], i % 2 ? '#b8483a' : '#c9584a');
+  }
+  for (let i = 0; i < 4; i++) {
+    const a = (i * TAU) / 4 + TAU / 8;
+    polygon([at(-0.9, 0.3, a), at(-0.35, 0.3, a), at(-0.8, 0.68, a), at(-1.05, 0.68, a)], '#b8483a', '#7d2f25');
+  }
+  if (t < params.burn) {
+    const tip = -1.7 - 0.5 * Math.sin(t * 40) ** 2;
+    for (const a of [0, TAU / 4])
+      for (const [r, end, color] of [
+        [0.24, tip, '#f08a3c'],
+        [0.13, (tip - 0.9) / 2, '#ffd98a']
+      ])
+        polygon([at(-0.9, r, a), at(end, 0, 0), at(-0.9, r, a + Math.PI)], color);
+  }
+}
 function disc(center, R, angle) {
   const [x, y, z] = center;
   // 色塊跟著轉角一起轉，才看得出盤子在轉動（原本色塊固定，只有半徑線在動）。
@@ -743,8 +783,11 @@ function apparatus(s) {
       drawRelativeMotion(s);
       break;
     case 'cart':
-      box([s.x, 0.5, 0], [1.8, 1, 1.1]);
-      label([s.x, 1.3, 0], '物塊');
+      {
+        const k = actorScale();
+        box([s.x, 0.5 * k, 0], [1.8 * k, k, 1.1 * k]);
+        label([s.x, 1.3 * k, 0], '物塊');
+      }
       break;
     case 'massive-spring': {
       box([-4.3, 1, 0], [0.3, 2, 2]);
@@ -1208,19 +1251,8 @@ function apparatus(s) {
       break;
     }
     case 'rocket':
-      box(point(s), [1.5, 0.7, 0.7]);
-      if (t < p.burn) {
-        const x = s.x - 1.5;
-        polygon(
-          [
-            [s.x - 0.75, s.y - 0.25, 0],
-            [x - 0.6 * Math.sin(t * 40) ** 2, s.y, 0],
-            [s.x - 0.75, s.y + 0.25, 0]
-          ],
-          '#ffb36b'
-        );
-      }
-      label([s.x, s.y + 0.9, 0], format(s.mass) + ' kg');
+      drawRocket(s, actorScale());
+      label([s.x, s.y + 0.8 * actorScale(), 0], format(s.mass) + ' kg');
       break;
     case 'circle':
       ring([0, 1, 0], p.R);
@@ -1373,6 +1405,25 @@ function render() {
     syncDisplayOptions();
   }
 }
+// 軌跡：取樣間隔以 2 的次方隨目前時間放大，線段維持在 240 到 480 段。間隔加倍時舊的取樣時刻仍完全相同，
+// 算過的位置直接重用，播放時每張畫面只需補算新的一兩點（多粒子模型算一次狀態很貴）。
+let trailCache = { key: '', simulation: null, points: new Map() };
+function trailPoints() {
+  const key = JSON.stringify([params, $('referenceFrame').value, W, H]);
+  if (trailCache.simulation !== simulation || trailCache.key !== key)
+    trailCache = { key, simulation, points: new Map() };
+  const cached = trailCache.points,
+    out = [];
+  let step = simulation.duration / 480;
+  while (t / step < 240) step /= 2;
+  for (let k = 0; k * step < t; k++) {
+    const time = k * step;
+    if (!cached.has(time)) cached.set(time, point(plotState(time)));
+    out.push(cached.get(time));
+  }
+  out.push(point(stateAt(t)));
+  return out;
+}
 function renderScene() {
   dirty = false;
   if (following) camera.target = point(stateAt(t));
@@ -1430,16 +1481,14 @@ function renderScene() {
   const hidePrimary =
     simulation.hidePrimary || def.kind === 'belt-wheels' || (def.kind === 'shm-projection' && !params.showX);
   if (!hidePrimary && !['rotor', 'lever', 'skater'].includes(def.kind) && $('trail').checked && t > 0) {
-    const count = 240;
-    for (let i = 0; i < count; i++) {
-      const a = stateAt((t * i) / count),
-        b = stateAt((t * (i + 1)) / count);
-      segment(point(a), point(b), colors.orange, 2.5);
-    }
+    const pts = trailPoints();
+    for (let i = 1; i < pts.length; i++) segment(pts[i - 1], pts[i], colors.orange, 2.5);
   }
   const s = stateAt(t);
   apparatus(s);
   if (typeof drawAnnotations === 'function') drawAnnotations();
+  // 主要物體的速度與受力箭頭從物體中心畫起，畫在物體之上才不會被遮住。
+  const beforeArrows = primitives.length;
   const pos = point(s);
   if (!hidePrimary && !['rotor', 'lever'].includes(def.kind) && primaryMotion().v && $('vectors').checked)
     arrow(
@@ -1467,10 +1516,11 @@ function renderScene() {
       quantityColors.force,
       'ΣF'
     );
+  for (const item of primitives.slice(beforeArrows)) if (item.depth > scale * 0.01) item.depth *= 1e-3;
   primitives.sort((a, b) => b.depth - a.depth);
   for (const item of primitives) item.paint();
   if (typeof drawMeasure === 'function') drawMeasure();
-  const base = [W - 42, Math.min(H - 210, W <= 580 ? 120 : 95)], // 手機：避開上方鏡頭列與狀態
+  const base = axisGizmoCenter(),
     r = 19;
   ctx.fillStyle = '#f1f6efbd';
   ctx.beginPath();

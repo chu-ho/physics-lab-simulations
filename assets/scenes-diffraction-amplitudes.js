@@ -33,7 +33,7 @@ function drawDiffractionAmplitudes(s) {
     if (p.overlay) segment(tip, next, colors[c.group], 1.7);
     tip = next;
   }
-  arrow([-4, 6, 0], tip, '#956222', 3);
+  arrow([-4, 6, 0], tip, '#956222', '');
   label([-2, 10, 0], '電場複數平面', '#36545c', 12);
   label([-2, 1.6, 0], '合振幅 ' + Math.hypot((tip[0] + 4) / 5, (tip[1] - 6) / 5).toFixed(3), '#956222', 11);
   let previous;

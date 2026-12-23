@@ -22,7 +22,10 @@
     ],
     'f(v)=√(2/π)(v²/σ³)e^(−v²/2σ²)，σ²=kBT/m；v最概然=√2σ、⟨v⟩=√(8/π)σ、v均方根=√3σ',
     '重用理想氣體箱壁核心，粒子間不互撞，箱壁完全彈性反射；初始Gaussian速度移除整體漂移後按總動能正規化，有限樣本與理論曲線不會完全相同。速率與動能直方圖在此無互撞模型中隨時間不變；速度分量會因壁面反射改變符號。分布圖是機率密度，柱高乘分箱寬度的總和為1，不把密度當作單一速率的機率。理論分量為Gaussian、速率為Maxwell、動能為3/2形狀Gamma分布。三方向平均動能另可在時間圖比較。3D速度空間把每粒子位置映成速度向量端點，以共同線性比例顯示，軸向標明m/s；不是粒子的實際位置。切換顯示不改物理時間或播放。位置、速度及時間採SI，能量分項meV依欄名／標籤標示；8ps以每播放秒1ps慢放。',
-    ['增加粒子數時，直方圖為什麼更接近理論曲線？', '升高溫度或增加粒子質量，最概然、平均與均方根速率如何改變？'],
+    [
+      '先預測：溫度由 200 K 加到 800 K，最概然速率變成幾倍？粒子質量變 4 倍呢？一次只改一項，比較三種速率。',
+      '增加粒子數時，直方圖為什麼更接近理論曲線？'
+    ],
     p => {
       const gas = M.defs
           .find(d => d.id === 'ideal-gas')
@@ -36,18 +39,17 @@
         theta = ((kb * p.T) / ev) * 1000,
         emax = Math.max(15 * theta, ((0.5 * gas.particleMass * maxSpeed * maxSpeed) / ev) * 1000 * 1.01),
         velocityScale = (p.L * 0.42) / maxSpeed;
-      const sample = t => {
-        const s = gas.sample(t);
+      const summary = (t, s = gas.plotSample(t)) => {
         let sum = 0,
           x = 0,
           y = 0,
           z = 0;
-        for (const a of s.atoms) {
-          sum += Math.hypot(a.vx, a.vy, a.vz);
-          x += 0.5 * gas.particleMass * a.vx * a.vx;
-          y += 0.5 * gas.particleMass * a.vy * a.vy;
-          z += 0.5 * gas.particleMass * a.vz * a.vz;
-        }
+        gas.eachVelocity(t, (vx, vy, vz) => {
+          sum += Math.sqrt(vx * vx + vy * vy + vz * vz);
+          x += 0.5 * gas.particleMass * vx * vx;
+          y += 0.5 * gas.particleMass * vy * vy;
+          z += 0.5 * gas.particleMass * vz * vz;
+        });
         return {
           ...s,
           mostProbable: Math.SQRT2 * sigma,
@@ -59,6 +61,7 @@
           KzMeV: (z / p.N / ev) * 1000
         };
       };
+      const sample = t => summary(t, gas.sample(t));
       const gaussian = v => Math.exp((-v * v) / (2 * sigma * sigma)) / (Math.sqrt(2 * Math.PI) * sigma),
         maxwell = v =>
           v < 0
@@ -111,6 +114,7 @@
       return {
         ...gas,
         sample,
+        plotSample: summary,
         hidePrimary: true,
         hideGrid: parameters => !!parameters.velocitySpace,
         displayPoint: (s, parameters) =>

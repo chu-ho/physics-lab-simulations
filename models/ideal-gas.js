@@ -22,7 +22,10 @@
     ],
     'T=2K/(3NkB)；P壁=Σ|J壁|/(6L²t)；P理想=NkBT/V',
     '立方箱內同質量粒子自由飛行，無重力；六面箱壁完全彈性反射。可開啟等質量光滑硬球互撞，無切向衝量、自轉或長程力。初始速度用固定亂數種子的三維Gaussian分量，移除整體漂移後正規化至指定溫度；有限樣本不會恰等同無限Maxwell分布。互撞開啟時半徑0.025nm，體積排除會使壓力略偏離理想值；關閉時質點可互穿、壁面採點粒子。壓力是從t=0到目前的六壁總衝量時間平均，不是瞬時連續值，短時間與有限粒子數有波動。位置／時間內部採nm、ps求事件，公開state與CSV仍為SI；1播放秒=1ps，觀察8ps。球大小為示意，標記粒子0可用共用跟隨視角追蹤。最多50000次事件，超限停於最後已解狀態。',
-    ['固定溫度與箱體，粒子數加倍如何影響平均壓力？', '相同溫度下改變粒子質量，速率與壓力各如何改變？'],
+    [
+      '先預測：粒子數加倍、溫度加倍、箱邊長加倍，壓力各變成幾倍？一次只改一項，比較壁面衝量平均壓力與理想壓力。',
+      '相同溫度下改變粒子質量，速率與壓力各如何改變？'
+    ],
     p => {
       const N = p.N,
         m = p.amu * 1.6605390666e-27,
@@ -205,40 +208,49 @@
         }
         return rows[lo];
       };
-      const sample = t => {
+      const atomAt = (rows, tau) => {
+        const a = lookup(rows, tau),
+          dt = tau - a.t,
+          q = a.p.map((v, j) => v + a.v[j] * dt),
+          v = a.v.map(v => v * 1000);
+        return {
+          x: (q[0] - L / 2) * 1e-9,
+          y: q[1] * 1e-9,
+          z: (q[2] - L / 2) * 1e-9,
+          vx: v[0],
+          vy: v[1],
+          vz: v[2],
+          lastHitAge: a.type ? (tau - a.t) * 1e-12 : -1,
+          collisionType: a.type
+        };
+      };
+      // each(a)：逐一取得該時刻每顆粒子的速度分量（m/s），不建立物件；衍生模型的圖表取樣也用它。
+      const eachVelocity = (t, each) => {
+        const tau = t * 1e12;
+        for (let i = 0; i < N; i++) {
+          const v = lookup(tracks[i], tau).v;
+          each(v[0] * 1000, v[1] * 1000, v[2] * 1000, i);
+        }
+      };
+      const summary = t => {
         const tau = t * 1e12;
         let v2 = 0,
           px = 0,
           py = 0,
           pz = 0;
-        const atoms = tracks.map(rows => {
-            const a = lookup(rows, tau),
-              dt = tau - a.t,
-              q = a.p.map((v, j) => v + a.v[j] * dt),
-              v = a.v.map(v => v * 1000);
-            v2 += v.reduce((s, x) => s + x * x, 0);
-            px += m * v[0];
-            py += m * v[1];
-            pz += m * v[2];
-            return {
-              x: (q[0] - L / 2) * 1e-9,
-              y: q[1] * 1e-9,
-              z: (q[2] - L / 2) * 1e-9,
-              vx: v[0],
-              vy: v[1],
-              vz: v[2],
-              lastHitAge: a.type ? (tau - a.t) * 1e-12 : -1,
-              collisionType: a.type
-            };
-          }),
-          entry = lookup(wallLog, tau),
+        eachVelocity(t, (vx, vy, vz) => {
+          v2 += vx * vx + vy * vy + vz * vz;
+          px += m * vx;
+          py += m * vy;
+          pz += m * vz;
+        });
+        const entry = lookup(wallLog, tau),
           temperature = (m * v2) / (3 * N * kB),
           K = 0.5 * m * v2,
           V = (L * 1e-9) ** 3,
           pressure = t > 0 ? entry.impulse / (6 * (L * 1e-9) ** 2 * t) : 0;
         return {
-          ...atoms[0],
-          atoms,
+          ...atomAt(tracks[0], tau),
           temperature,
           pressure,
           idealPressure: (N * kB * temperature) / V,
@@ -253,8 +265,11 @@
           momentumZ: pz
         };
       };
+      const sample = t => ({ ...summary(t), atoms: tracks.map(rows => atomAt(rows, t * 1e12)) });
       return trajectory(duration * 1e-12, sample, {
         particleMass: m,
+        plotSample: summary,
+        eachVelocity,
         radius: R * 1e-9,
         collisionLog: log,
         displayScale: 1e9,

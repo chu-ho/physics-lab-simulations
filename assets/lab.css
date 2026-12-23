@@ -1013,17 +1013,65 @@ dialog summary {
   .transport .primary {
     min-width: 64px;
   }
-  /* 讀值標籤不換行（省略號收尾），避免讀值列變高遮住場景；數值與單位照常顯示 */
+  /* 讀值標籤最多兩行，數值與單位照常顯示 */
   .metrics .metric {
     min-width: 0;
   }
   .metrics .metric small {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .metrics .metric small {
     font-size: 11px;
+    line-height: 1.2;
+  }
+  /* 抽屜第一眼就是參數拉桿；切換實驗、課本章節與分享排在後面 */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar > *,
+  .sidebar .intro > * {
+    flex: none;
+  }
+  .sidebar .intro {
+    order: 1;
+    padding-top: 10px;
+  }
+  .sidebar .intro ~ .panel-group:not([open]) {
+    order: 2;
+  }
+  .sidebar .intro ~ .panel-group:nth-of-type(n + 2) {
+    order: 2;
+  }
+  /* 標題最多兩行；按鈕改短字讓出寬度（原文字仍是無障礙名稱） */
+  header .overline {
+    display: none;
+  }
+  header h1 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.3;
+    white-space: normal;
+  }
+  #focus,
+  #help,
+  .header-actions .library-link {
+    font-size: 0;
+  }
+  #focus::before,
+  #help::before,
+  .library-link::before {
+    font-size: var(--fs-label);
+  }
+  #focus::before {
+    content: '放大';
+    content: '放大' / '';
+  }
+  #help::before {
+    content: '探究';
+    content: '探究' / '';
+  }
+  .library-link::before {
+    content: '全部 ↗';
+    content: '全部 ↗' / '';
   }
   .app {
     grid-template-rows: 50px minmax(0, 1fr);

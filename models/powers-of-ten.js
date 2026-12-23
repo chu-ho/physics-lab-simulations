@@ -60,7 +60,7 @@
   M.register(
     'powers-of-ten',
     '物質的尺度：10 的次方縮放',
-    '近代物理',
+    '測量與方法',
     'powers-of-ten',
     [
       P('startLog', '起始視野寬度 log₁₀(W/m)', LOG_MIN, LOG_MAX, 0.5, -15),

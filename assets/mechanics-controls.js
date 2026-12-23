@@ -124,6 +124,8 @@ $('togglePlot').onclick = () => setPlotVisible($('plotPanel').hidden);
 function view(yaw, pitch) {
   camera.yaw = yaw;
   camera.pitch = pitch;
+  // 換角度後裝置的寬高比例不同，重新取景；使用者自己縮放過或跟隨物體時不動。
+  if (!following && !userZoomed) fitCamera();
   dirty = true;
 }
 $('perspective').onclick = () => view(-0.65, 0.48);
@@ -138,6 +140,7 @@ $('follow').onclick = () => {
   dirty = true;
 };
 function zoom(factor) {
+  userZoomed = true;
   camera.zoom = Math.max(0.04, Math.min(6, camera.zoom * factor));
   dirty = true;
 }

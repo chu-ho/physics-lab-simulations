@@ -8,7 +8,7 @@
   M.register(
     'dimensional-analysis',
     '因次分析：由單位猜單擺週期',
-    '振動',
+    '測量與方法',
     'dimensional-analysis',
     [
       P('a', '質量 m 的指數 a', -2, 2, 0.5, 0, ''),

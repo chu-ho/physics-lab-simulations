@@ -92,9 +92,9 @@ function drawEyeLens(s) {
   ctx.textAlign = 'left';
   ctx.strokeStyle = '#edf3e9';
   ctx.lineWidth = 3;
-  ctx.strokeText(text, 20, textY);
+  ctx.strokeText(text, W <= 580 ? 64 : 20, textY);
   ctx.fillStyle = '#4f727c';
-  ctx.fillText(text, 20, textY);
+  ctx.fillText(text, W <= 580 ? 64 : 20, textY);
   if (sim.mirror && eye[0] > 0) ctx.fillText('目前在鏡背面；請轉到物體側或按立體視角。', 20, textY + 22);
   if (p.ghost && sim.image) {
     const im = sim.image,

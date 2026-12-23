@@ -21,7 +21,10 @@
     ],
     '每個獨立二次項平均能量=kBT/2；單原子U/N=3kBT/2，剛性雙原子=5kBT/2，含伸縮振動=7kBT/2',
     '以已達經典熱平衡的獨立模態系綜比較自由度：3個平動、線性分子2個轉動、1個伸縮振動（動能與位能共2項）。質心平動重用理想氣體點粒子壁面模型；無分子互撞，不模擬從非平衡經碰撞達到均分的過程。旋轉採固定平衡慣量I=μr₀²的線性剛轉子；振動採獨立諧振伸縮，r₀=0.16nm、k=40N/m。此為轉動／振動解耦近似，忽略離心伸長與慣量隨鍵長變化的高階耦合，分子圖形為該近似的構型示意。平動質量為單原子m或雙原子2m，約化質量μ=m/2。每個初始二次項以Gaussian樣本正規化到NkBT/2，圖表呈現已平衡系綜而非量子能階。低溫量子凍結、非諧性、解離、電子振動均不含。箱壁只反射分子質心，忽略有限分子尺寸。只看一個模式把構型放大8倍，SI資料不變。',
-    ['雙原子分子為什麼只有兩個線性轉動自由度？', '伸縮振動為什麼對內能貢獻kBT，而不是kBT/2？'],
+    [
+      '先預測：同溫度下，單原子、剛性雙原子、可振動雙原子分子的平均能量比是多少？切換分子，比較平動、轉動與振動能。',
+      '雙原子分子為什麼只有兩個線性轉動自由度？'
+    ],
     p => {
       const kb = 1.380649e-23,
         ev = 1.602176634e-19,
@@ -69,38 +72,50 @@
             tangent = cross(axis, n);
           return { n, tangent, speed, energy: 0.5 * I * speed * speed };
         });
-      const sample = t => {
-        const s = gas.sample(t);
+      const stretchScale = Math.sqrt((kb * p.T) / k),
+        stretchSpeedScale = Math.sqrt((kb * p.T) / mu),
+        rotational = p.type ? rotors.reduce((sum, r) => sum + r.energy, 0) : 0;
+      // 每個分子的方向與伸縮只有畫場景時才需要；圖表取樣只用 summary() 的總和。
+      const molecules = (atoms, t) => {
+        const cos = Math.cos(w * t),
+          sin = Math.sin(w * t);
+        return atoms.map((a, i) => {
+          if (!p.type) return { ...a, director: [0, 0, 1], bondLength: 0 };
+          const r = rotors[i],
+            th = r.speed * t,
+            n = r.n.map((v, j) => v * Math.cos(th) + r.tangent[j] * Math.sin(th));
+          let q = 0,
+            dq = 0;
+          if (p.type === 2) {
+            q = stretchScale * (qa[i] * cos + va[i] * sin);
+            dq = stretchSpeedScale * (-qa[i] * sin + va[i] * cos);
+          }
+          return { ...a, director: n, bondLength: r0 + q, stretch: q, stretchSpeed: dq, rotationalSpeed: r.speed };
+        });
+      };
+      const summary = (t, s = gas.plotSample(t)) => {
+        const cos = Math.cos(w * t),
+          sin = Math.sin(w * t),
+          rot = rotational;
         let x = 0,
           y = 0,
           z = 0,
-          rot = 0,
           vk = 0,
           vu = 0;
-        const atoms = s.atoms.map((a, i) => {
-            x += 0.5 * gas.particleMass * a.vx * a.vx;
-            y += 0.5 * gas.particleMass * a.vy * a.vy;
-            z += 0.5 * gas.particleMass * a.vz * a.vz;
-            if (!p.type) return { ...a, director: [0, 0, 1], bondLength: 0 };
-            const r = rotors[i],
-              th = r.speed * t,
-              n = r.n.map((v, j) => v * Math.cos(th) + r.tangent[j] * Math.sin(th));
-            rot += r.energy;
-            let q = 0,
-              dq = 0;
-            if (p.type === 2) {
-              q = Math.sqrt((kb * p.T) / k) * (qa[i] * Math.cos(w * t) + va[i] * Math.sin(w * t));
-              dq = Math.sqrt((kb * p.T) / mu) * (-qa[i] * Math.sin(w * t) + va[i] * Math.cos(w * t));
-              vk += 0.5 * mu * dq * dq;
-              vu += 0.5 * k * q * q;
-            }
-            return { ...a, director: n, bondLength: r0 + q, stretch: q, stretchSpeed: dq, rotationalSpeed: r.speed };
-          }),
-          factor = 1000 / (ev * p.N),
+        gas.eachVelocity(t, (vx, vy, vz, i) => {
+          x += 0.5 * gas.particleMass * vx * vx;
+          y += 0.5 * gas.particleMass * vy * vy;
+          z += 0.5 * gas.particleMass * vz * vz;
+          if (p.type !== 2) return;
+          const q = stretchScale * (qa[i] * cos + va[i] * sin),
+            dq = stretchSpeedScale * (-qa[i] * sin + va[i] * cos);
+          vk += 0.5 * mu * dq * dq;
+          vu += 0.5 * k * q * q;
+        });
+        const factor = 1000 / (ev * p.N),
           E = s.K + rot + vk + vu;
         return {
           ...s,
-          atoms,
           KxMeV: x * factor,
           KyMeV: y * factor,
           KzMeV: z * factor,
@@ -115,9 +130,14 @@
           heatCapacityOverKB: p.type === 0 ? 1.5 : p.type === 1 ? 2.5 : 3.5
         };
       };
+      const sample = t => {
+        const s = gas.sample(t);
+        return { ...summary(t, s), atoms: molecules(s.atoms, t) };
+      };
       return {
         ...gas,
         sample,
+        plotSample: summary,
         hidePrimary: true,
         hideGrid: parameters => !!parameters.one,
         displayPoint: (s, parameters) => (parameters.one ? [0, 2, 0] : [s.x * 1e9, s.y * 1e9, s.z * 1e9]),
