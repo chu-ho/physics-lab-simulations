@@ -66,4 +66,12 @@
     },
     'models/sphere-lens.js'
   );
+  M.helpers.near(
+    'sphere-lens',
+    { yaw: -0.16, pitch: 0.2 },
+    (p, sim) => ({
+      bounds: p.mode ? sim.bounds : { min: [-1.8, 0, -1.6], max: [6.7, 3.6, 1.6] }
+    }),
+    '看右邊的剖面圖：靠近球邊緣的紅光和靠近中央的綠光，會聚在同一點嗎？哪一種先越過主軸？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

@@ -672,7 +672,7 @@ function setup(fit, preserveAudio = false) {
   if (simulation.scaleNote) $('scaleNote').textContent = simulation.scaleNote;
   if (def.kind === 'bicycle')
     $('scaleNote').textContent +=
-      ' 輪下前後輪摩擦箭頭畫在觸地點，長度與大小成正比（本次最大摩擦力對應 1.5 m）；ΣF 箭頭仍採上列比例。';
+      ' 前後輪摩擦箭頭畫在觸地點，長度與大小成正比（本次最大摩擦力對應 0.75 m）；v 箭頭只比較快慢。';
   if (def.kind === 'double-slit')
     $('scaleNote').textContent =
       '狹縫孔徑放大 4000 倍，屏幕橫向／縱向另採示意尺度；屏距與光學計算使用參數中的真實數值。圖表為相對光強對位置，不是光飛行時間。';
@@ -690,21 +690,8 @@ function framePositions() {
   if (['pendulum', 'conical', 'ballistic'].includes(def.kind)) positions.push([0, (params.L || 4) + 2, 0]);
   if (def.kind === 'ballistic') positions.push([-3, 1, 0]);
   if (def.kind === 'bungee') positions.push([-8, 0, -2], [22, params.h + 10, 2], [0, params.h - params.L / 2, 0]);
-  if (def.kind === 'spring') positions.push([Math.min(-5, ...plotSamples.map(s => s.x - 2)) - 0.5, 2, 0]);
-  if (def.kind === 'massive-spring') positions.push([-4.6, 0, -1], [1.5, 2, 1]);
   if (def.kind === 'bicycle')
     for (const s of plotSamples) positions.push([s.x - 1.3, 0, -0.6], [s.x + 1.3, params.R + 1.7, 0.6]);
-  if (def.kind === 'double-slit') positions.push([-6.5, 1, -4], [simulation.screenX, 8, 4]);
-  if (def.kind === 'airplane-drop') {
-    const u = Math.max(0.8, Math.min(2.8, params.h * 0.06));
-    positions.push([-3 * u, 0, -3 * u], [params.v * simulation.duration + 3 * u, params.h + 3 * u, 3 * u]);
-  }
-  if (def.kind === 'shoot-monkey') positions.push([params.D, params.H + 2.5, 0], [-1, 0, -1]);
-  if (['optimal-projectile', 'projectile-explosion'].includes(def.kind)) {
-    const b = simulation.bounds;
-    for (const x of [b.xmin, b.xmax])
-      for (const y of [b.ymin, b.ymax]) for (const z of [b.zmin, b.zmax]) positions.push([x, y, z]);
-  }
   if (def.kind === 'shm-projection') positions.push([-params.A - 1, 0, -0.5], [params.A + 1, 2 * params.A + 2.5, 0.5]);
   // frameBounds()：場景版面會隨可用區長寬比改變時（例如矮寬視窗改橫排），由模型依目前版面給取景範圍。
   const box = typeof simulation.frameBounds === 'function' ? simulation.frameBounds() : simulation.bounds;
@@ -712,43 +699,9 @@ function framePositions() {
     for (const x of [box.min[0], box.max[0]])
       for (const y of [box.min[1], box.max[1]]) for (const z of [box.min[2], box.max[2]]) positions.push([x, y, z]);
   if (def.kind === 'belt-wheels') positions.push([-7, 0, -1], [7, 7, 2.2]);
-  if (def.kind === 'slip-or-tip') {
-    const end = simulation.sample(simulation.duration),
-      left = -Math.max(3, params.b * 2),
-      right = Math.max(5, end.travel + params.b + 2),
-      r = Math.hypot(params.b, params.h);
-    for (const u of [left, right])
-      for (const z of [-2, 2]) {
-        const q = simulation.coord(u, 0);
-        positions.push([q[0], q[1], z]);
-      }
-    for (const s of plotSamples) positions.push([s.x - r, s.y - r, -1], [s.x + r, s.y + r, 1]);
-  }
-  if (def.kind === 'incline-shadow') {
-    const xs = plotSamples.flatMap(s => [s.x, s.shadowX]),
-      zs = plotSamples.map(s => s.shadowZ),
-      left = Math.min(0, ...xs) - 2,
-      right = Math.max(0, ...xs) + 2,
-      z0 = Math.min(-2, ...zs) - 1,
-      z1 = Math.max(2, ...zs) + 1;
-    for (const x of [left, right])
-      for (const z of [z0, z1]) positions.push([x, x * Math.tan((params.slope * Math.PI) / 180), z]);
-    for (const s of plotSamples) positions.push([s.shadowX, s.shadowY, s.shadowZ]);
-  }
-  if (def.kind === 'safe-parabola')
-    for (const x of [-simulation.maxRange, simulation.maxRange])
-      for (const y of [0, params.h + simulation.A + 1]) positions.push([x, y, 0]);
-  if (def.kind === 'relative-motion')
-    for (const s of plotSamples) positions.push([s.cartX - 1.5, s.cartY - 0.5, -1], [s.cartX + 1.5, s.cartY + 1, 1]);
   if (def.kind === 'elevator') for (const s of plotSamples) positions.push([-2, s.floor, 0], [2, s.floor + 7, 0]);
   if (def.kind === 'table-pulley') positions.push([-7.5, 5.4, -2.5], [3.6, 6, 2.5], [3.1, -0.45, 0]);
   if (def.kind === 'pulley') positions.push([-3, 12.5, 0], [3, 0, 0]);
-  if (def.kind === 'massive-pulley') positions.push([-3, Math.max(9.5, 8 + params.R) + params.R + 1, 0], [3, 0, 0]);
-  if (def.kind === 'skater') {
-    const r = Math.max(params.r0, params.r1) + 0.4;
-    positions.push([-r, 0, -r], [r, 2, r]);
-  }
-  if (def.kind === 'lever') positions.push([-params.L1, 3, 0], [params.L2, 3, 0]);
   if (def.kind === 'torque' || def.kind === 'rotor') positions.push([-params.R, 1, -params.R], [params.R, 1, params.R]);
   return positions;
 }

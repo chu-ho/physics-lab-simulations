@@ -202,4 +202,15 @@
     metric('U', '重力位能', 'J'),
     metric('E', '機械能', 'J')
   ];
+  M.helpers.near('half-circle', { yaw: -0.16, pitch: 0.12 }, (p, sim) => {
+    const b = sim.bounds,
+      u = Math.max(0.5, p.R / 2.2);
+    return {
+      reach: Math.max(b.max[0] - 1, p.R),
+      bounds: {
+        min: [Math.min(b.min[0], -p.R - 0.4 * u), -0.6 * u, -u],
+        max: [Math.max(b.max[0], p.R) + 8.6 * u, Math.max(b.max[1], 5.6 * u), u]
+      }
+    };
+  });
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

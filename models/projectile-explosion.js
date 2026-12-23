@@ -153,4 +153,23 @@
     metric('U', '重力位能', 'J'),
     metric('E', '機械能', 'J')
   ];
+  M.helpers.near(
+    'projectile-explosion',
+    { yaw: -0.14, pitch: 0.14 },
+    (p, sim) => {
+      const b = sim.bounds,
+        u = Math.max(0.4, (b.xmax - b.xmin) / 17, b.ymax / 11),
+        field = [b.xmin + 2 - 1.5 * u, b.xmax - 2 + 1.5 * u];
+      return {
+        u,
+        field,
+        bounds: {
+          ...b,
+          min: [field[0], 0, -1.6 * u],
+          max: [field[1] + 10.6 * u, Math.max(b.ymax + u, 6.6 * u), 1.6 * u]
+        }
+      };
+    },
+    '看灰色連線上的紅點：質量比例改成 0.8 時，紅點靠近哪一塊碎片？它還在原拋物線上嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

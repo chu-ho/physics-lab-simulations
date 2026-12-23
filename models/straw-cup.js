@@ -153,4 +153,12 @@
     },
     'models/straw-cup.js'
   );
+  M.helpers.near(
+    'straw-cup',
+    { yaw: -0.16, pitch: 0.2 },
+    (p, sim) => ({
+      bounds: { min: [-1.7, 0, -1.2], max: [5.3, Math.max(sim.height + 0.8, sim.top[1] + 0.3, 2.8), 1.2] }
+    }),
+    '打開「吸管真實位置」，把視角轉到正上方往下看，再轉到側面：哪一種看法，吸管和虛線錯開得最多？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

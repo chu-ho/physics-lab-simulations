@@ -67,4 +67,13 @@
     'models/thin-film.js'
   );
   M.defs.find(d => d.id === 'thin-film').defaultPlotMode = 'position';
+  M.helpers.near(
+    'thin-film',
+    { yaw: -0.2, pitch: 0.26 },
+    (p, sim) => ({
+      spectrum: Array.from({ length: 81 }, (_, i) => [380 + 5 * i, sim.positionPlot.series[0].value(380 + 5 * i)]),
+      bounds: { min: [-3.2, 0, -1.2], max: [8.2, 5, 1.2] }
+    }),
+    '播放讓波長由紫掃到紅：反射率最低的那一刻，紅、藍兩道反射波是同步起伏，還是一上一下？'
+  );
 })(globalThis.Mechanics);

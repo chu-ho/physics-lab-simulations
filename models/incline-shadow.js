@@ -99,4 +99,37 @@
     },
     'models/incline-shadow.js'
   );
+  M.helpers.near(
+    'incline-shadow',
+    { yaw: -0.3, pitch: 0.3 },
+    (p, sim) => {
+      const xs = [0],
+        ys = [0],
+        zs = [0];
+      for (let i = 0; i <= 60; i++) {
+        const s = sim.sample((sim.duration * i) / 60);
+        xs.push(s.x, s.shadowX);
+        ys.push(s.y);
+        zs.push(s.shadowZ);
+      }
+      const tan = Math.tan(rad(p.slope)),
+        u = Math.max(
+          0.5,
+          (Math.max(...xs) - Math.min(...xs)) / 9,
+          (Math.max(...ys) - Math.min(0, ...ys)) / 9,
+          (Math.max(...zs) - Math.min(...zs)) / 7
+        ),
+        x = [Math.min(...xs) - 1.6 * u, Math.max(...xs) + 1.6 * u],
+        z = [Math.min(...zs) - 1.5 * u, Math.max(...zs) + 1.5 * u];
+      return {
+        u,
+        field: { x, z },
+        bounds: {
+          min: [x[0] - 10 * u, x[0] * tan - 0.6 * u, z[0]],
+          max: [x[1], Math.max(...ys, x[1] * tan) + 2.4 * u, z[1]]
+        }
+      };
+    },
+    '把光線調到垂直坡面（0°），再調到鉛直方向：右圖紫線由彎變直時，影子的加速度是多少？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

@@ -124,4 +124,13 @@
     metric('work', '底板輸入功', 'J'),
     metric('E', '機械能', 'J')
   ];
+  M.helpers.near(
+    'resonance-bank',
+    { yaw: -0.12, pitch: 0.12 },
+    (p, sim) => ({
+      displayPoint: s => [s.x, s.y, 0],
+      bounds: { min: [-10.8, -0.7, -1], max: [10.8, sim.bounds.max[1] + 5.4, 1] }
+    }),
+    '紫色虛線標出驅動頻率：哪一根長條最高？把阻尼比由 0.02 加到 0.4，長條的分布怎麼變？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

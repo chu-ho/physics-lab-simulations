@@ -1,80 +1,93 @@
 'use strict';
+// 斜板上的木箱：坡度 tanα 先超過哪一個門檻（μs 或 b/h），就決定先滑還是先倒。
 function drawSlipOrTip(s) {
   const C = simulation.coord,
-    b = params.b,
-    h = params.h,
-    T = s.theta,
-    c = Math.cos(T),
-    sn = Math.sin(T),
-    start = simulation.mode === 'slide' ? s.travel : 0;
-  const point = (u, v, z) => {
-    const q =
-        simulation.mode === 'tip' ? [b / 2 + (u - b / 2) * c + v * sn, -(u - b / 2) * sn + v * c] : [u + start, v],
-      xy = C(q[0], q[1]);
-    return [xy[0], xy[1], z];
-  };
-  const left = -Math.max(3, b * 2),
-    right = Math.max(5, s.travel + b + 2),
-    plane = (u, z) => {
-      const p = C(u, 0);
-      return [p[0], p[1], z];
+    { b, h, slope } = params,
+    a = (slope * Math.PI) / 180,
+    tan = Math.tan(a),
+    start = simulation.mode === 'slide' ? s.travel : 0,
+    [left, right] = simulation.field,
+    base = C(right, 0)[1] - 1.1 * simulation.u,
+    plane = (u, z, v = 0) => [...C(u, v), z],
+    foot = (u, z) => [C(u, 0)[0], base, z];
+  // 木製楔形斜板
+  kitFace([foot(left, 1.5), foot(right, 1.5), plane(right, 1.5), plane(left, 1.5)], '#b89464', true, true);
+  kitFace([foot(left, -1.5), foot(left, 1.5), plane(left, 1.5), plane(left, -1.5)], '#b89464', true, true);
+  kitFace([foot(right, 1.5), foot(right, -1.5), plane(right, -1.5), plane(right, 1.5)], '#b89464', true, true);
+  kitFlush();
+  polygon([plane(left, 1.5), plane(right, 1.5), plane(right, -1.5), plane(left, -1.5)], '#dfc18e', '#8b7440');
+  kitFlush();
+  for (let u = Math.ceil(left); u <= right; u++) {
+    segment(plane(u, 1.1), plane(u, 1.5), '#5b4a22', u ? 1.2 : 2.2);
+    if (u >= 0 && u % (right > 14 ? 5 : 2) === 0) label(plane(u, 1.6), u + ' m', '#5b4a22', 10, true);
+  }
+  kitFlush();
+  if (slope > 0) {
+    const o = plane(right, 1.55);
+    kitArc(o, Math.min(2.2, 0.3 * (right - left)), Math.PI - a, Math.PI, '#7443ad', 2);
+    label([o[0] - 1.6, o[1] - 0.55, o[2]], 'α = ' + slope + '°', '#7443ad', 12);
+  }
+  // 木箱：坡面座標 (u, v)，翻倒時繞坡下角轉
+  const T = s.theta,
+    at = (x, y, z) => {
+      const u = x - b / 2,
+        q =
+          simulation.mode === 'tip'
+            ? [b / 2 + u * Math.cos(T) + y * Math.sin(T), -u * Math.sin(T) + y * Math.cos(T)]
+            : [x + start, y];
+      return plane(q[0], z, q[1]);
     };
-  // 斜面畫成實心楔形，底面落到地面，物塊才看得出是站在斜面上，而不是浮在空中。
-  const base = Math.min(0, plane(right, 0)[1], plane(left, 0)[1]) - 0.05,
-    foot = (u, z) => [plane(u, z)[0], base, z];
-  for (const z of [-2, 2])
-    polygon([plane(left, z), plane(right, z), foot(right, z), foot(left, z)], '#8fa59b', '#5f7a72');
-  polygon([plane(left, -2), plane(left, 2), foot(left, 2), foot(left, -2)], '#7b938a', '#5f7a72');
-  polygon([plane(left, -2), plane(right, -2), plane(right, 2), plane(left, 2)], '#b3c4b5', '#5f7a72');
-  for (let u = Math.ceil(left); u <= right; u++) segment(plane(u, -2), plane(u, 2), '#78938a55', 1);
-  const corners = [
-      [-b / 2, 0],
-      [b / 2, 0],
-      [b / 2, h],
-      [-b / 2, h]
-    ],
-    front = corners.map(q => point(q[0], q[1], 0.5)),
-    back = corners.map(q => point(q[0], q[1], -0.5));
-  polygon(back, '#7699b6');
-  polygon([back[1], front[1], front[2], back[2]], '#517c9f');
-  polygon([back[2], front[2], front[3], back[3]], '#a8cadd');
-  polygon(front, '#88afc8');
-  for (let i = 0; i < 4; i++) {
-    segment(front[i], front[(i + 1) % 4], '#385773', 1);
-    segment(back[i], front[i], '#385773', 1);
-  }
-  sphere([s.x, s.y, 0.54], 0.09, '#af4154');
-  label([s.x, s.y + 0.35, 0.6], '質心', '#874252', 11);
-  const groundY = 5 - s.x * Math.tan((params.slope * Math.PI) / 180),
-    projection = [s.x, groundY, 0.65];
-  segment([s.x, s.y, 0.65], projection, '#b68436', 1.4, true);
-  sphere(projection, 0.075, '#b68436');
-  label(projection, '重力作用線投影', '#96723a', 10);
-  const support = C(s.supportAlong, 0),
-    a = (params.slope * Math.PI) / 180,
-    scale = Math.max(0.6, Math.min(1.6, h * 0.45));
-  sphere([support[0], support[1], 0.62], 0.085, '#267b69');
+  kitGroup([s.x, s.y, 0], () => {
+    kitBlock(at, [-b / 2, b / 2], [0, h], [-0.7, 0.7], '#c98f4e');
+    const k = 0.1 * Math.min(b, h);
+    for (const [x0, x1, y0, y1] of [
+      [-b / 2, b / 2, 0, k],
+      [-b / 2, b / 2, h - k, h],
+      [-b / 2, -b / 2 + k, 0, h],
+      [b / 2 - k, b / 2, 0, h]
+    ])
+      kitBlock(at, [x0, x1], [y0, y1], [0.7, 0.76], '#a06b32');
+    segment(at(-b / 2 + k, k, 0.72), at(b / 2 - k, h - k, 0.72), '#a06b32', 4);
+  });
+  // 重心鉛垂線：落在底面內就不會倒
+  const drop = [s.x, 5 - s.x * tan, 0.85],
+    inside =
+      Math.abs(simulation.mode === 'tip' ? s.projectionAlong - b / 2 : 0) < 1e-9 &&
+      s.projectionAlong - start <= b / 2 + 1e-9;
+  segment([s.x, s.y, 0.85], drop, '#a8291f', 2.4, true);
+  sphere([s.x, s.y, 0.85], 0.11, '#a8291f');
+  sphere(drop, 0.08, '#a8291f');
+  label([s.x, s.y + 0.15, 0.85], '重心', '#a8291f', 11);
+  segment(at(-b / 2, 0, 0.8), at(b / 2, 0, 0.8), '#267b69', 5);
+  label(plane(start + b / 2, 0.9, -0.1), inside ? '' : '鉛垂線越過底邊', '#a8291f', 11);
   if ($('forces').checked) {
-    const at = [support[0], support[1], 0.7];
-    arrow(at, [at[0] + Math.sin(a) * scale, at[1] + Math.cos(a) * scale, 0.7], '#267b69', 'N ' + s.N.toFixed(1) + ' N');
-    if (Math.abs(s.friction) > 1e-7) {
-      const sign = Math.sign(s.friction);
-      arrow(
-        at,
-        [at[0] + sign * Math.cos(a) * scale, at[1] - sign * Math.sin(a) * scale, 0.7],
-        '#a76d33',
-        'f ' + s.friction.toFixed(1) + ' N'
-      );
-    }
-    arrow([s.x, s.y, -0.65], [s.x, s.y - scale, -0.65], '#a44e62', 'mg');
+    const q = [...C(s.supportAlong, 0), 0.9],
+      k = Math.max(0.7, Math.min(1.7, h * 0.5)) / (params.m * 9.81),
+      n = [Math.sin(a) * s.N * k, Math.cos(a) * s.N * k],
+      f = [Math.cos(a) * s.friction * k, -Math.sin(a) * s.friction * k];
+    arrow(q, [q[0] + n[0], q[1] + n[1], 0.9], '#267b69', 'N ' + s.N.toFixed(1) + ' N');
+    if (Math.abs(s.friction) > 1e-7)
+      arrow(q, [q[0] + f[0], q[1] + f[1], 0.9], '#a76d33', 'f ' + Math.abs(s.friction).toFixed(1) + ' N');
+    arrow([s.x, s.y, 0.9], [s.x, s.y - params.m * 9.81 * k, 0.9], '#a44e62', 'mg');
   }
-  const status =
-    simulation.mode === 'stable' ? '平衡／臨界' : simulation.mode === 'slide' ? '底面滑動' : '繞坡下角翻倒';
-  label(
-    [s.x, s.y + h * 0.6 + 1, 0],
-    status + ' · α滑 ' + s.slipAngle.toFixed(1) + '° · α倒 ' + s.tipAngle.toFixed(1) + '°',
-    '#526c77',
-    12
-  );
-  label(plane(left, 2), '固定坡角 ' + params.slope + '°；分力箭頭為方向示意', '#526c77', 10);
+  const ratio = b / h,
+    first = params.mus < ratio ? '滑動' : '翻倒',
+    m = simulation.mode;
+  kitBars(simulation.board, 8.4 * simulation.u, 4.8 * simulation.u, {
+    title: '坡度先超過哪一個門檻？',
+    max: Math.max(tan, params.mus, ratio) * 1.05,
+    rows: [
+      { name: '坡度 tanα', value: tan, color: '#7443ad', text: tan.toFixed(2) },
+      { name: '滑動 μs', value: params.mus, color: '#c0602a', text: params.mus.toFixed(2) },
+      { name: '翻倒 b/h', value: ratio, color: '#2f76b5', text: ratio.toFixed(2) }
+    ],
+    marks: [{ value: tan, color: '#7443ad' }],
+    caption:
+      (m === 'stable' ? '兩個門檻都沒超過：靜止' : m === 'slide' ? '先超過 μs：滑下' : '先超過 b/h：翻倒') +
+      '；慢慢抬高時先' +
+      first +
+      '（' +
+      Math.min(s.slipAngle, s.tipAngle).toFixed(1) +
+      '°）'
+  });
 }

@@ -141,4 +141,10 @@
     metric('heatCal', '吸熱量（熱化學卡）', 'cal'),
     metric('energyResidual', '能量收支殘差', 'J')
   ];
+  M.helpers.near(
+    'joule-experiment',
+    { yaw: -0.28, pitch: 0.2 },
+    p => ({ bounds: { min: [-5.8, 0, -1.8], max: [13.4, p.h + 3, 1.8] } }),
+    '看能量長條：重錘落地後，「水與筒吸熱」還會增加嗎？多出來的能量從哪一條來？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

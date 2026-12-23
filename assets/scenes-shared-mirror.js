@@ -1,46 +1,61 @@
 'use strict';
+// 頭、腳的光各在「眼到頭」「眼到腳」的一半高度反射，所以鏡子只要身高的一半，和離鏡多遠無關。
 function drawSharedMirror(s) {
   const sim = simulation,
-    p = params;
-  box([0, (sim.bottom + sim.top) / 2, 0], [0.025, sim.top - sim.bottom, 2.4], '#a4ced3');
-  for (const y of [sim.bottom, sim.top]) segment([0, y, -1.2], [0, y, 1.2], '#c49b55', 3);
-  for (const z of [-1.2, 1.2]) segment([0, sim.bottom, z], [0, sim.top, z], '#c49b55', 3);
+    p = params,
+    colors = ['#2f8390', '#b5566d'],
+    wide = 1.2;
+  polygon(
+    [
+      [0, sim.bottom, -wide],
+      [0, sim.top, -wide],
+      [0, sim.top, wide],
+      [0, sim.bottom, wide]
+    ],
+    'rgba(150,200,212,.4)',
+    '#6fa3b0'
+  );
+  const at = kitFrame([0, 0, 0]);
+  for (const y of [sim.bottom, sim.top])
+    kitGroup([0, y, 0], () => kitBlock(at, [-0.03, 0.03], [y - 0.03, y + 0.03], [-wide, wide], kitPalette.darkWood));
+  for (const z of [-wide, wide])
+    kitGroup([0, sim.top / 2, z], () =>
+      kitBlock(at, [-0.03, 0.03], [0, sim.top + 0.03], [z - 0.03, z + 0.03], kitPalette.darkWood)
+    );
+  kitRuler([0.05, 0, wide + 0.05], 'y', 0, Math.ceil(5 * Math.max(sim.top, 2)) / 5, 0.2, { width: 0.2, every: 2 });
   sim.persons.forEach((q, j) => {
-    const col = j ? '#b66f83' : '#39959f',
-      eye = [q.x, q.eye, q.z];
-    for (const sign of [1, -1]) {
-      const x = sign * q.x,
-        color = sign === 1 ? col : '#8dabb0';
-      segment([x, 0, q.z], [x, q.height, q.z], color, 5);
-      sphere([x, q.height - 0.09, q.z], 0.09, color);
-      segment([x, q.height * 0.68, q.z - 0.18], [x, q.height * 0.68, q.z + 0.18], color, 3);
-    }
-    sphere(eye, 0.045, '#dfac55');
-    label([q.x, q.height + 0.25, q.z], (j ? '乙' : '甲') + ' ' + (q.full ? '全身可見' : '部分／不可見'), col, 11);
-    if (q.visibleLow <= q.visibleHigh) segment([-q.x, q.visibleLow, q.z], [-q.x, q.visibleHigh, q.z], col, 7);
-    if (p.required) {
-      segment([0.07, q.low, q.z], [0.07, q.high, q.z], col, 5);
-      label([0.1, q.high + 0.1, q.z], (j ? '乙' : '甲') + '所需 ' + (q.height / 2).toFixed(2) + ' m', col, 10);
-    }
+    const color = colors[j],
+      eye = [q.x, q.eye, q.z],
+      name = j ? '乙' : '甲';
+    kitPerson([q.x, 0, q.z], { size: q.height / 1.71, yaw: Math.PI, color });
+    kitGhost([-q.x, q.height / 2, q.z], q.full ? 0.6 : 0.3, () =>
+      kitPerson([-q.x, 0, q.z], { size: q.height / 1.71, color })
+    );
+    sphere(eye, 0.04, '#f4c64e');
+    label([q.x, q.height + 0.14, q.z], name + ' ' + Math.round(100 * q.height) + ' cm', color, 12);
+    label([-q.x, q.height + 0.14, q.z], q.full ? '看得到全身' : '只看到一部分', q.full ? '#3f9270' : '#b0563f', 12);
+    if (q.visibleLow <= q.visibleHigh && !q.full)
+      segment([-q.x, q.visibleLow, q.z + 0.3], [-q.x, q.visibleHigh, q.z + 0.3], color, 5);
+    if (p.required) segment([0.05, q.low, q.z], [0.05, q.high, q.z], color, 6);
     if (p.rays)
       for (const path of q.paths) {
         if (!path.visible) continue;
-        segment(path.object, path.hit, col, 1);
-        segment(path.hit, eye, col, 1);
-        segment(path.hit, path.image, col, 1, true);
-        sphere(path.hit, 0.035, col);
-        const u = s.phase < 0.5 ? s.phase * 2 : (s.phase - 0.5) * 2,
-          a = s.phase < 0.5 ? path.object : path.hit,
-          b = s.phase < 0.5 ? path.hit : eye;
-        sphere(
-          a.map((v, k) => v + (b[k] - v) * u),
-          0.035,
-          '#e4b96e'
-        );
+        kitRay([path.object, path.hit, eye], color, { width: 1.8, at: s.phase, r: 0.035 });
+        segment(path.hit, path.image, color, 1.2, true);
+        sphere(path.hit, 0.035, color);
       }
   });
-  if (p.required) {
-    segment([0, s.minimumBottom, -1.4], [0, s.minimumTop, -1.4], '#b38949', 3);
-    label([0, s.minimumTop + 0.3, -1.4], '共用最小鏡高 ' + s.minimumHeight.toFixed(2) + ' m', '#b38949', 12);
-  }
+  if (p.required)
+    kitDimension(
+      [0, s.minimumBottom, -wide - 0.2],
+      [0, s.minimumTop, -wide - 0.2],
+      [0.06, 0, 0],
+      '兩人共用至少 ' + s.minimumHeight.toFixed(2) + ' m',
+      '#8a6a35'
+    );
+  const rows = sim.persons.flatMap((q, j) => [
+    { name: (j ? '乙' : '甲') + '身高', value: q.height, color: colors[j], text: q.height.toFixed(2) + ' m' },
+    { name: '需要的鏡', value: q.height / 2, color: '#c79a46', text: (q.height / 2).toFixed(2) + ' m' }
+  ]);
+  kitBars([sim.boardX, sim.boardY, -1.5], 2.6, 1.35, { title: '照全身要多高的鏡子？', max: 2.2, rows });
 }

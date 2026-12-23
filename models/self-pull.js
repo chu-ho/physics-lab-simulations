@@ -117,4 +117,8 @@
     metric('work', '系統機械能輸入', 'J'),
     metric('requiredNormal', '同動所需支持力', 'N')
   ];
+  M.helpers.near('self-pull', { yaw: -0.2, pitch: 0.12 }, () => ({
+    displayPoint: s => [0.2, s.y, 0.4],
+    bounds: { min: [-2.7, -0.1, -1.2], max: [10.2, 5.8, 1.2] }
+  }));
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

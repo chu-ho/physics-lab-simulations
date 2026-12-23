@@ -122,4 +122,19 @@
     'models/two-charges.js'
   );
   M.defs.find(d => d.id === 'two-charges').initialView = { yaw: 0, pitch: 0 };
+  M.helpers.near(
+    'two-charges',
+    { yaw: 0, pitch: 0 },
+    (p, sim) => ({
+      bounds: { min: [-7, -6.8, -1], max: [15.6, 6.8, 1] },
+      dragHandles: [
+        {
+          hit: [p.probeX, p.probeY, 0],
+          plane: { point: [0, 0, 0], normal: [0, 0, 1] },
+          toParams: q => ({ probeX: q[0], probeY: q[1] })
+        }
+      ]
+    }),
+    '拖曳探測點，找出兩支分電場大小相等、合電場卻不為 0 的位置。那裡的兩個電位相加又是多少？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

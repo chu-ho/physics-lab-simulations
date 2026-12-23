@@ -45,4 +45,10 @@
     },
     'models/parallel-capacitor.js'
   );
+  M.helpers.near(
+    'parallel-capacitor',
+    { yaw: -0.42, pitch: 0.16 },
+    () => ({ bounds: { min: [-3.4, -0.2, -1.6], max: [8.3, 4.9, 2.2] } }),
+    '板距加大時，兩種接線的電能一個變小、一個變大。能量從哪裡來，又到哪裡去？'
+  );
 })(globalThis.Mechanics);

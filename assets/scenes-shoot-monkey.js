@@ -1,77 +1,125 @@
 'use strict';
+// 猴子鬆手同時開槍：子彈偏離瞄準線的距離，永遠等於猴子落下的距離。
 function drawShootMonkey(s) {
   const p = params,
-    r = Math.max(0.18, Math.min(0.45, p.D * 0.012)),
+    u = simulation.u,
+    r = 0.16 * u,
+    a = (simulation.aimAngle * Math.PI) / 180,
     mx = s.x2,
-    target = [mx, s.y2, 0];
-  box([-0.6, p.h / 2, 0], [0.5, p.h, 0.7]);
-  const a = (simulation.aimAngle * Math.PI) / 180;
-  segment([0, p.h, 0], [Math.cos(a) * 1.5, p.h + Math.sin(a) * 1.5, 0], '#46616a', 6);
-  segment([0, p.h, 0], [p.D, p.H, 0], '#cf7632', 1, true);
-  segment([p.D + 1, 0, -0.8], [p.D + 1, p.H + 1, -0.8], '#607a82', 3);
-  segment([p.D + 1, p.H + 1, -0.8], [p.D, p.H + 1, 0], '#607a82', 3);
-  if (t === 0) segment([p.D, p.H + 1, 0], [p.D, p.H, 0], '#607a82', 2);
-  sphere([s.x, s.y, 0], s.collided ? r * 0.7 : Math.max(0.28, r), '#168579');
-  sphere([mx, s.y2 + 0.55, 0], 0.45, '#99664a');
-  sphere([mx, s.y2 + 1.2, 0], 0.38, '#b8865e');
-  for (const side of [-1, 1]) {
-    sphere([mx + side * 0.4, s.y2 + 1.23, 0], 0.16, '#99664a');
-    segment([mx, s.y2 + 0.7, 0], [mx + side * 0.7, s.y2 + 0.25, 0], '#815d46', 4);
-    segment([mx, s.y2 + 0.25, 0], [mx + side * 0.35, s.y2, 0], '#815d46', 4);
+    far = simulation.far,
+    hit = simulation.hitTime;
+  kitSlab([-2.2 * u, far + 1.5 * u], [-1.6 * u, 1.6 * u], 0, '#a3c08c', '#7b8f62');
+  kitRuler([0, 0.01, 0.85 * u], 'x', 0, p.D, nice(p.D / 6), { width: 0.6 * u });
+  kitFlush();
+  // 樹：樹幹在目標後方，橫枝伸到猴子手的位置
+  const tx = p.D + 1.5 * u,
+    grip = p.H + 1.62 * u;
+  kitGroup([tx, p.H / 2, -0.9 * u], () => {
+    kitCylinder([tx, 0, -0.9 * u], [tx, grip + 0.5 * u, -0.9 * u], 0.3 * u, '#8a6742', { r2: 0.18 * u, sides: 12 });
+    kitCylinder([tx, grip - 0.25 * u, -0.9 * u], [p.D - 0.5 * u, grip + 0.08 * u, 0], 0.12 * u, '#8a6742', {
+      r2: 0.06 * u,
+      sides: 9
+    });
+    for (const [x, y, z, q] of [
+      [0, 1.2, -0.9, 0.95],
+      [0.8, 0.8, -1.2, 0.75],
+      [-0.8, 0.95, -1.2, 0.7]
+    ])
+      sphere([tx + x * u, grip + y * u, z * u], q * u, '#5f9a5b');
+  });
+  kitBlock(
+    kitFrame([0, 0, 0]),
+    [-0.45 * u, 0.35 * u],
+    [0, Math.max(0.05, p.h - 0.25 * u)],
+    [-0.4 * u, 0.4 * u],
+    '#7f8f95'
+  );
+  kitCannon([0, p.h, 0], a, 1.5 * u);
+  // 瞄準線（沒有重力時的路徑）與初始視線
+  const seenTo = Math.min(t, hit ?? simulation.bulletGround),
+    aim = q => [p.v * Math.cos(a) * q, p.h + p.v * Math.sin(a) * q, 0],
+    reach = Math.max(0.2, Math.min(simulation.airEnd, hit ?? (p.D / Math.max(1e-6, p.v * Math.cos(a))) * 1.05));
+  kitLine([aim(0), aim(reach)], '#cf7632', 1.6, true);
+  // 等時間的落差：左邊量子彈、右邊量猴子
+  const dt = nice(reach / 9) || reach / 9;
+  for (let q = dt; q <= Math.min(seenTo, reach, simulation.monkeyGround) + 1e-9; q += dt) {
+    const c = aim(q),
+      d = 0.5 * p.g * q * q;
+    segment(c, [c[0], c[1] - d, 0], '#7443ad', 2.4);
+    segment([p.D + 0.75 * u, p.H, 0], [p.D + 0.75 * u, p.H - d, 0], '#7443ad', 1.4);
+    segment([p.D + 0.55 * u, p.H - d, 0], [p.D + 0.95 * u, p.H - d, 0], '#7443ad', 2.4);
+    sphere([c[0], c[1] - d, 0], 0.6 * r, '#7fbfb3');
   }
-  segment([mx - 0.2, s.y2, 0], [mx + 0.2, s.y2, 0], '#cf7632', 2);
-  if (!s.collided) label([s.x, s.y + r * 2, 0], '子彈', '#168579', 11);
-  label([mx, s.y2 + 1.85, 0], s.collided ? '命中後共同運動 · 子彈已嵌入' : '猴子（質點標於腳下）', '#a65b29', 11);
-  label([p.D, p.H + 1.5, 0], '初始瞄準位置 · ' + p.H + ' m', '#526c77', 11);
-  if ($('trail').checked) {
-    let prev = [p.D, p.H, 0];
-    for (let i = 1; i <= 60; i++) {
-      const q = simulation.sample((t * i) / 60),
-        next = [q.x2, q.y2, 0];
-      segment(prev, next, '#cf763270', 1, true);
-      prev = next;
+  // 猴子：質點在腳下
+  const y = s.y2,
+    fur = '#8a5a3c',
+    skin = '#d9a97e',
+    up = t === 0 || (!s.monkeyGrounded && !s.collided);
+  kitGroup([mx, y + 0.8 * u, 0], () => {
+    kitCylinder([mx, y + 0.35 * u, 0], [mx, y + 0.95 * u, 0], 0.27 * u, fur, { r2: 0.2 * u, sides: 12 });
+    for (const k of [-1, 1]) {
+      kitCylinder([mx + 0.12 * k * u, y + 0.4 * u, 0], [mx + 0.2 * k * u, y + 0.02 * u, 0.05 * u], 0.07 * u, fur, {
+        sides: 8
+      });
+      kitCylinder(
+        [mx + 0.18 * k * u, y + 0.88 * u, 0],
+        up ? [mx + 0.32 * k * u, y + 1.6 * u, 0] : [mx + 0.5 * k * u, y + 0.5 * u, 0.1 * u],
+        0.06 * u,
+        fur,
+        { sides: 8 }
+      );
+      sphere([mx + 0.27 * k * u, y + 1.2 * u, 0], 0.09 * u, skin);
     }
+  });
+  sphere([mx, y + 1.17 * u, 0], 0.27 * u, fur);
+  sphere([mx, y + 1.12 * u, 0.16 * u], 0.18 * u, skin);
+  sphere([s.x, s.y, 0], s.collided ? r * 0.7 : r, '#2b6f83');
+  if ($('trail').checked && !s.collided)
+    kitLine(
+      [
+        [p.D, p.H, 0],
+        [mx, y, 0]
+      ],
+      '#b07a4a',
+      1.4,
+      true
+    );
+  label([mx, y - 0.45 * u, 0], s.collided ? '命中後一起落下' : '猴子', '#8a4f25', 11, true);
+  if (s.collided && s.impactAge < 0.4) {
+    const q = s.impactAge / 0.4;
+    for (let i = 0; i < 12; i++) {
+      const b = (i * TAU) / 12,
+        c = [mx + Math.cos(b) * u, y + Math.sin(b) * u];
+      segment(
+        [mx + (c[0] - mx) * (0.3 + q), y + (c[1] - y) * (0.3 + q), 0.1],
+        [mx + (c[0] - mx) * (0.8 + q), y + (c[1] - y) * (0.8 + q), 0.1],
+        '#edb335',
+        3 * (1 - q) + 0.5
+      );
+    }
+    label([mx, y + 2.3 * u, 0], '命中！', '#a65b29', 14);
   }
   if ($('vectors').checked && !s.monkeyGrounded && !s.collided)
-    arrow(target, [mx + s.vx2 * velocityScale, s.y2 + s.vy2 * velocityScale, 0], quantityColors.velocity, 'v猴');
+    arrow([mx, y, 0], [mx, y + s.vy2 * velocityScale, 0], quantityColors.velocity, 'v猴');
   if ($('forces').checked && !s.monkeyGrounded && !s.collided)
-    arrow(target, [mx, s.y2 + s.fy2 * forceScale, 0], '#8b5ac4', '重力猴');
-  if (s.collided && s.impactAge < 0.4) {
-    const u = s.impactAge / 0.4,
-      R = 0.35 + u * 1.8,
-      shade = u < 0.55 ? '#edb335' : '#cf7632';
-    for (let i = 0; i < 20; i++) {
-      const a = (i * Math.PI) / 10,
-        b = ((i + 1) * Math.PI) / 10;
-      segment(
-        [mx + R * Math.cos(a), s.y2 + R * Math.sin(a), 0.06],
-        [mx + R * Math.cos(b), s.y2 + R * Math.sin(b), 0.06],
-        shade,
-        3 * (1 - u) + 0.5
-      );
-    }
-    for (let i = 0; i < 10; i++) {
-      const a = (i * Math.PI) / 5,
-        inner = 0.2 + u * 0.8,
-        outer = inner + 0.55 * (1 - u);
-      segment(
-        [mx + inner * Math.cos(a), s.y2 + inner * Math.sin(a), 0.1],
-        [mx + outer * Math.cos(a), s.y2 + outer * Math.sin(a), 0.1],
-        shade,
-        3
-      );
-      sphere(
-        [mx + R * 1.1 * Math.cos(a), s.y2 + R * 1.1 * Math.sin(a), Math.sin(i) * u * 0.5],
-        0.055 * (1 - u) + 0.015,
-        shade
-      );
-    }
-    label([mx, s.y2 + 2.5, 0], '命中！', '#a65b29', 13);
-  }
-  if (simulation.hitTime !== null) {
-    const hit = simulation.sample(simulation.hitTime);
-    if (!s.collided)
-      label([hit.x, hit.y + r * 3, 0], '預測命中 ' + simulation.hitTime.toFixed(2) + ' s', '#8b5ac4', 11);
-  } else
-    label([p.D / 2, p.H + 2, 0], '空中不相遇 · 最小距離 ' + simulation.closestAir.toFixed(2) + ' m', '#a65b29', 11);
+    arrow([mx, y, 0], [mx, y + s.fy2 * forceScale, 0], '#a44e62', '重力');
+  const q = Math.min(t, hit ?? simulation.airEnd),
+    drop = p.h + p.v * Math.sin(a) * q - simulation.sample(Math.max(0, q - 1e-9)).y,
+    fall = 0.5 * p.g * q * q,
+    full = Math.max(1e-6, 0.5 * p.g * (hit ?? simulation.airEnd) ** 2),
+    m = v => v.toFixed(2) + ' m';
+  kitBars([-11 * u, 0.3 * u, -0.6 * u], 8.2 * u, 4.6 * u, {
+    title: '兩者各落下多少（' + q.toFixed(2) + ' s）',
+    max: full,
+    rows: [
+      { name: '子彈低於瞄準線', value: drop, color: '#2b6f83', text: m(drop) },
+      { name: '猴子落下', value: fall, color: '#b0693a', text: m(fall) }
+    ],
+    caption:
+      hit !== null
+        ? '都是 ½gt²，所以 ' + hit.toFixed(2) + ' s 時相遇'
+        : p.offset === 0
+          ? '落差相同，但相遇前就先落地了'
+          : '落差相同，但沒瞄準：最近仍差 ' + simulation.closestAir.toFixed(2) + ' m'
+  });
 }

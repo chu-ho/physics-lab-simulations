@@ -182,4 +182,20 @@
     metric('loss', '累積碰撞耗能', 'J'),
     metric('clearance', '球心距接觸邊界', 'm')
   ];
+  M.helpers.near(
+    'ring-ball',
+    { yaw: -0.1, pitch: 0.62 },
+    (p, sim) => {
+      const b = sim.bounds,
+        f = [b.min[0] + 0.4, b.max[0] - 0.4, b.min[2] + 0.4, b.max[2] - 0.4];
+      const boardW = Math.max(8, 0.45 * (f[1] - f[0]));
+      return {
+        field: f,
+        boardW,
+        boardZ: (f[2] + f[3]) / 2,
+        bounds: { min: [f[0], 0, f[2]], max: [f[1] + boardW + 1, 0.6 * boardW + 0.4, f[3]] }
+      };
+    },
+    '紫色短線每 0.5 秒標一次合質心：間距相等嗎？碰撞的那一刻，它有沒有轉彎或變慢？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

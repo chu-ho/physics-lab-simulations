@@ -216,4 +216,17 @@
     metric('vy', '上塊速度 ↑', 'm/s'),
     metric('vy2', '下塊速度 ↑', 'm/s')
   ];
+  M.helpers.near(
+    'vertical-spring-pair',
+    { yaw: -0.16, pitch: 0.12 },
+    (p, sim) => {
+      const unit = Math.max(0.8, sim.bounds.max[1] / 9);
+      return {
+        ...M.helpers.withUnit(sim, unit),
+        displayPoint: s => [0, s.y, 0.6],
+        bounds: { min: [-2.4 * unit, -0.6 * unit, -0.8], max: [11.6 * unit, sim.bounds.max[1], 0.8] }
+      };
+    },
+    '圖上秤的讀數什麼時候降到零？放手前的額外壓力改成總重量的 1 倍時，曲線最低點在哪裡？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

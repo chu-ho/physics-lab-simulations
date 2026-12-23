@@ -95,4 +95,19 @@
     },
     'models/image-drawing.js'
   );
+  M.helpers.near(
+    'image-drawing',
+    { yaw: -0.2, pitch: 0.13 },
+    (p, sim) => ({
+      dragHandles: [
+        {
+          hit: [-p.u, 4 + p.height / 2, 0],
+          plane: { point: [0, 0, 0], normal: [0, 0, 1] },
+          toParams: q => ({ u: -q[0] })
+        }
+      ],
+      bounds: { min: [-sim.extent, 0.2, -0.5], max: [sim.extent, 8.6, 0.5] }
+    }),
+    '拖曳蠟燭慢慢靠近凸透鏡，經過 F 的前後各停一次：三條光線原來交在哪一側？過了 F 之後，要靠虛線還是實線才會相交？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

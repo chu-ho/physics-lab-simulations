@@ -75,4 +75,10 @@
     'models/hydrogen-orbitals.js'
   );
   M.defs.find(d => d.id === 'hydrogen-orbitals').defaultPlotMode = 'position';
+  M.helpers.near(
+    'hydrogen-orbitals',
+    { yaw: -0.3, pitch: 0.14 },
+    () => ({ bounds: { min: [-3.4, -1.2, -3], max: [10.1, 7.4, 3] } }),
+    '剛播放時的十幾個點看得出軌域形狀嗎？電子雲是電子走過的軌跡，還是很多次測量的統計？'
+  );
 })(globalThis.Mechanics);

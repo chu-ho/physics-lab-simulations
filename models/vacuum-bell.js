@@ -153,4 +153,10 @@
     metric('acousticAmplitude', '傳聲振幅比', ''),
     metric('bellDisplacement', '鈴體示意位移', 'm')
   ];
+  M.helpers.near(
+    'vacuum-bell',
+    { yaw: -0.25, pitch: 0.16 },
+    () => ({ bounds: { min: [-2.1, -0.4, -2], max: [11.6, 5.1, 2] } }),
+    '抽氣時看三條長條：哪一條沒有變？既然鈴還在敲，聲音為什麼變小？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

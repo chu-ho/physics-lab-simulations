@@ -291,4 +291,10 @@
     metric('pairHits', '粒子碰撞次數', '次'),
     metric('totalWallImpulse', '六壁累積衝量', 'N·s')
   ];
+  M.helpers.near(
+    'ideal-gas',
+    { yaw: -0.4, pitch: 0.22 },
+    p => ({ bounds: { min: [-p.L / 2, 0, -p.L / 2], max: [2.7 * p.L, 1.25 * p.L, p.L / 2] } }),
+    '壓力—時間圖一開始為什麼跳動得厲害，後來才貼近虛線？把粒子數加到 1000 再比較。'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

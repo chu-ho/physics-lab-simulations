@@ -126,4 +126,10 @@
     },
     'models/celestial-sphere.js'
   );
+  M.helpers.near(
+    'celestial-sphere',
+    { yaw: 2.55, pitch: 0.28 },
+    () => ({ bounds: { min: [-5.6, -5.2, -5.6], max: [5.6, 6.5, 5.6] }, displayPoint: s => [-s.x, s.y, s.z] }),
+    '把觀測緯度改成 0° 和 90°，恆星軌跡和地平面的夾角怎麼變？在赤道和北極，各有多少星星永遠看不到？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

@@ -130,4 +130,16 @@
     metric('U', '相對平衡位能', 'J'),
     metric('E', '機械能', 'J')
   ];
+  M.helpers.near('floating-block-shm', { yaw: -0.35, pitch: 0.16 }, (p, sim) => {
+    const { min, max } = sim.bounds,
+      low = Math.min(min[1], 1.2);
+    let farthest = 0;
+    for (let i = 0; i <= 600; i++) farthest = Math.max(farthest, Math.abs(sim.sample((sim.duration * i) / 600).q));
+    return {
+      tankFloor: low,
+      boardX: 4.5,
+      farthest,
+      bounds: { min: [-2.9, Math.min(low, 0.8), -1.3], max: [9.9, Math.max(max[1], 7.2), 1.3] }
+    };
+  });
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

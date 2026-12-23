@@ -83,4 +83,39 @@
       return sim;
     }
   );
+  M.helpers.near(
+    'relative-motion',
+    { yaw: -0.16, pitch: 0.16 },
+    (p, sim) => {
+      // 四種參考系的活動範圍聯集：切換觀察者時器材大小不變。
+      let wide = 0,
+        lo = 0,
+        hi = 0,
+        y0 = 0,
+        y1 = 0;
+      for (const frame of ['ground', 'cart', 'red', 'blue']) {
+        const xs = [],
+          ys = [];
+        for (let i = 0; i <= 40; i++) {
+          const s = sim.inFrame((sim.duration * i) / 40, frame);
+          xs.push(s.x, s.x2, s.cartX);
+          ys.push(s.y, s.y2, s.cartY);
+        }
+        wide = Math.max(wide, (Math.max(...xs) - Math.min(...xs)) / 15, (Math.max(...ys) - Math.min(...ys)) / 10);
+        lo = Math.min(lo, ...xs);
+        hi = Math.max(hi, ...xs);
+        y0 = Math.min(y0, ...ys);
+        y1 = Math.max(y1, ...ys);
+      }
+      const u = Math.max(0.6, wide);
+      return {
+        u,
+        bounds: {
+          min: [lo - 2.4 * u, y0 - 1.5 * u, -1.2 * u],
+          max: [hi + 12.6 * u, Math.max(y1 + 2 * u, y0 + 12.9 * u), 1.2 * u]
+        }
+      };
+    },
+    '切換到紅球觀察者：紫色虛線（兩球連線）的方向有沒有轉？右圖各點間距相等代表什麼？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

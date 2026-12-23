@@ -48,4 +48,10 @@
     },
     'models/quantum-well.js'
   );
+  M.helpers.near(
+    'quantum-well',
+    { yaw: 0, pitch: 0.06 },
+    () => ({ bounds: { min: [-6.4, -0.6, -0.5], max: [6.8, 6, 0.5] } }),
+    '井裡的波在兩側牆壁一定是 0。數一數 n = 1 到 n = 3 各有幾個半波，為什麼沒有 n = 1.5 的能階？'
+  );
 })(globalThis.Mechanics);

@@ -1,84 +1,110 @@
 'use strict';
+// 入射光一到界面就分成兩道：反射與透射的比例隨入射角、偏振方向改變，兩者相加永遠是 100%。
 function drawFresnel(s) {
   const sim = simulation,
     p = params,
     cy = 2,
+    top = 1.45,
+    R = 3.1,
     origin = [0, cy, 0],
-    backdropStart = primitives.length;
-  for (const [a, b, col] of [
-    [-4, 0, '#a2b7b8'],
-    [0, 4, '#a9bca3']
-  ])
-    polygon(
-      [
-        [a, 0.01, -4],
-        [b, 0.01, -4],
-        [b, 0.01, 4],
-        [a, 0.01, 4]
-      ],
-      col
+    at = kitFrame([0, 0, 0]);
+  // 分光計轉台：半圓的介質 2 與角度刻度
+  kitCylinder([0, 0.15, 0], [0, top - 0.25, 0], 0.5, kitPalette.dark, { sides: 20 });
+  kitBlock(at, [-1.5, 1.5], [0, 0.15], [-1.1, 1.1], kitPalette.dark);
+  kitFlush();
+  kitCylinder([0, top - 0.25, 0], [0, top - 0.05, 0], R + 0.25, '#c9d3d2', { sides: 48 });
+  kitFlush();
+  const half = (from, y, r) =>
+    Array.from({ length: 25 }, (_, i) => {
+      const a = from + (Math.PI * i) / 24;
+      return [r * Math.cos(a), y, r * Math.sin(a)];
+    });
+  polygon(half(-Math.PI / 2, top, R * 0.62), '#a9d3dc', '#4f94a5');
+  kitFlush();
+  polygon(half(-Math.PI / 2, top + 0.3, R * 0.62), 'rgba(160,212,224,.5)', '#4f94a5');
+  polygon(
+    [
+      [0, top, -R * 0.62],
+      [0, top, R * 0.62],
+      [0, top + 0.3, R * 0.62],
+      [0, top + 0.3, -R * 0.62]
+    ],
+    'rgba(120,190,206,.55)',
+    '#4f94a5'
+  );
+  for (let a = 0; a < 360; a += 10) {
+    const c = Math.cos((a * Math.PI) / 180),
+      d = Math.sin((a * Math.PI) / 180),
+      major = a % 30 === 0;
+    segment(
+      [R * c, top, R * d],
+      [(R + (major ? 0.22 : 0.13)) * c, top, (R + (major ? 0.22 : 0.13)) * d],
+      '#46565e',
+      1.4
     );
-  const backdrop = primitives.splice(backdropStart);
-  for (const item of backdrop) item.paint();
-  segment([0, 0.02, -4], [0, 0.02, 4], '#6b8c90', 2);
-  segment([-1, cy, 0], [1, cy, 0], '#799397', 1, true);
-  label([-2, 0.6, -3.5], 'n₁=' + p.n1, '#688993', 11);
-  label([2, 0.6, -3.5], 'n₂=' + p.n2, '#688993', 11);
+    const angle = a > 180 ? 360 - a : a;
+    if (major) label([(R + 0.5) * c, top, (R + 0.5) * d], Math.min(angle, 180 - angle) + '°', '#46565e', 10, true);
+  }
+  segment([-R, top, 0], [R, top, 0], '#33464f', 1.4, true);
+  label([-1.2, top, 2.2], 'n₁＝' + p.n1.toFixed(2), '#33464f', 12);
+  label([1.1, top + 0.3, 1.1], 'n₂＝' + p.n2.toFixed(2), '#1f5f74', 12);
   for (const branch of ['incident', 'reflected', 'transmitted']) {
     if ((branch === 'reflected' && !p.reflection) || (branch === 'transmitted' && !p.transmission)) continue;
     const dir = sim.dirs[branch];
     if (!dir) continue;
     const power = branch === 'incident' ? 1 : branch === 'reflected' ? s.reflectance / 100 : s.transmittance / 100,
-      color = branch === 'incident' ? '#bba05b' : branch === 'reflected' ? '#b77997' : '#5d9f99',
+      color = branch === 'incident' ? '#c98a1e' : branch === 'reflected' ? '#b5476f' : '#2f8390',
       sign = branch === 'incident' ? -1 : 1,
-      end = dir.map((v, j) => v * sign * 3.2 + (j === 1 ? cy : 0));
-    segment(origin, end, color, 1 + 3 * Math.sqrt(power));
+      end = dir.map((v, j) => v * sign * 3 + (j === 1 ? cy : 0));
+    if (power > 1e-4) segment(origin, end, color, 1 + 7 * Math.sqrt(power));
     label(
-      end,
-      (branch === 'incident' ? '入射' : branch === 'reflected' ? '反射' : '透射') +
-        ' ' +
-        (100 * power).toFixed(1) +
-        '%',
+      end.map((v, j) => (j === 1 ? v + 0.55 : v)),
+      { incident: '入射 ', reflected: '反射 ', transmitted: '透射 ' }[branch] + (100 * power).toFixed(1) + '%',
       color,
-      12
+      13
     );
-    if (p.polarization !== 2) {
-      let previousE, previousB;
-      for (let j = 0; j <= 120; j++) {
-        const l = (sign * 3 * j) / 120,
-          base = dir.map((v, k) => v * l + (k === 1 ? cy : 0)),
-          e = sim.electric(branch, l, t),
-          pos = base.map((v, k) => v + 0.35 * e[k]);
-        if (previousE) segment(previousE, pos, color, 1.5);
-        previousE = pos;
-        if (p.magnetic) {
-          const b = sim.magnetic(branch, l, t),
-            point = base.map((v, k) => v + 0.22 * b[k]);
-          if (previousB) segment(previousB, point, '#738ab4', 1);
-          previousB = point;
-        }
-      }
-    }
+    if (branch === 'incident')
+      kitSource(end, { yaw: Math.atan2(-dir[2], dir[0]), size: 0.6, height: 0.2, beam: '#f3d27a' });
+    if (p.polarization === 2) continue;
+    const wave = (f, k) =>
+      Array.from({ length: 81 }, (_, j) => {
+        const l = (sign * 2.8 * j) / 80,
+          e = f(branch, l, t);
+        return dir.map((v, i) => v * l + (i === 1 ? cy : 0) + k * e[i]);
+      });
+    kitLine(wave(sim.electric, 0.35), color, 1.8);
+    if (p.magnetic) kitLine(wave(sim.magnetic, 0.22), '#5b6fa8', 1.4);
   }
-  label(
-    [0, 3.7, 0],
-    sim.coef.tir
-      ? '全反射：R=100%，無傳播透射光'
-      : p.polarization === 2
-        ? '非偏振：s/p功率平均'
-        : '局部偏振電場；可開啟相對cB',
-    '#b08a50',
-    13
-  );
+  sphere(origin, 0.07, '#33464f');
+  const [Rs, Rp] = [sim.curveS, sim.curveP];
+  kitGraph([-3.1, 2.9, -3.2], 6.2, 2.9, {
+    title: '反射掉多少？隨入射角改變',
+    x: [0, 90],
+    y: [0, 100],
+    xLabel: '入射角 °',
+    yLabel: '反射 %',
+    curves: [
+      { points: Rs, color: '#7a5fae' },
+      { points: Rp, color: '#3f9270' }
+    ],
+    marks: [
+      ...(Number.isFinite(s.brewster) && s.brewster < 89
+        ? [{ x: s.brewster, color: '#3f9270', text: 'p 光不反射' }]
+        : []),
+      ...(p.n2 < p.n1 ? [{ x: (Math.asin(p.n2 / p.n1) * 180) / Math.PI, color: '#c79a46', text: '臨界角' }] : [])
+    ],
+    dots: [{ x: p.angle, y: s.reflectance }],
+    caption: sim.coef.tir ? '全反射：沒有光透過去' : '紫：s 偏振　綠：p 偏振　紅點：現在'
+  });
   if (sim.coef.tir)
     label(
-      [0, 3.35, 0],
-      's相位 ' +
+      [0, 1, 2.4],
+      '反射後相位：s ' +
         ((Math.atan2(sim.coef.rs.im, sim.coef.rs.re) * 180) / Math.PI).toFixed(1) +
-        '° · p相位 ' +
+        '°，p ' +
         ((Math.atan2(sim.coef.rp.im, sim.coef.rp.re) * 180) / Math.PI).toFixed(1) +
         '°',
-      '#967d9f',
+      '#7a5fae',
       11
     );
 }

@@ -156,4 +156,16 @@
     metric('loss', '法向碰撞耗能', 'J'),
     metric('energyAccount', '機械能＋耗能', 'J')
   ];
+  M.helpers.near(
+    'rough-bounce',
+    { yaw: -0.14, pitch: 0.12 },
+    (p, sim) => {
+      const u = Math.max(1, p.H / 4.5);
+      return {
+        displayPoint: s => [s.x, s.y, 0],
+        bounds: { min: [sim.xmin, -0.5, -1.5], max: [sim.xmax + 8.8 * u, Math.max(p.H + 0.9, 5.6 * u), 1.5] }
+      };
+    },
+    '比較長條：每次碰撞前後，水平速度和自轉各改變多少？哪一個組合的長度沒有變？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

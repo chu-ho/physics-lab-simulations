@@ -60,4 +60,10 @@
   M.defs.find(d => d.id === 'blackbody-radiation').defaultPlotMode = 'position';
   // 光譜畫在 xy 平面，預設正對它看，曲線才不會被透視壓扁。
   M.defs.find(d => d.id === 'blackbody-radiation').initialView = { yaw: 0, pitch: 0.12 };
+  M.helpers.near(
+    'blackbody-radiation',
+    { yaw: 0, pitch: 0.1 },
+    () => ({ bounds: { min: [-4.7, -0.6, -1.1], max: [4.7, 6.8, 1.2] } }),
+    '溫度 3000 K 的爐子，峰值落在可見光左邊還是右邊？為什麼白熾燈泡很燙，發出的可見光卻不多？'
+  );
 })(globalThis.Mechanics);

@@ -1,33 +1,61 @@
 'use strict';
+// 牛頓大砲：水平初速由圓軌道速率加到逃逸速率，軌道由圓、橢圓變成拋物線；切換後可看圓錐截面。
 function drawProjectileCone(s) {
-  const sim = simulation;
-  if (params.view) {
-    const A = [0, sim.apexY, 0],
-      R = sim.coneRadius;
-    for (let j = 0; j < 24; j++) {
-      const a = (j * TAU) / 24,
-        b = ((j + 1) * TAU) / 24;
-      segment(A, [R * Math.cos(a), 0, R * Math.sin(a)], '#6badaf40', 1);
-      if (j % 2 === 0)
-        polygon(
-          [A, [R * Math.cos(a), 0, R * Math.sin(a)], [R * Math.cos(b), 0, R * Math.sin(b)]],
-          '#4c9fa018',
-          '#77b7b520'
-        );
+  const sim = simulation,
+    p = params,
+    u = sim.u,
+    A = [0, sim.apexY, 0],
+    Q = sim.coneRadius;
+  if (p.view) {
+    const rim = a => [Q * Math.cos(a), 0, Q * Math.sin(a)];
+    for (let j = 0; j < 36; j++) {
+      const a = (j * TAU) / 36;
+      polygon([A, rim(a), rim(a + TAU / 36)], j % 2 ? '#7fc4c21c' : '#4c9fa026', '#6badaf30');
     }
-    ring([0, 0, 0], R, 'xz', '#559a9b80', 1);
-    if (params.showPlane) {
+    ring([0, 0, 0], Q, 'xz', '#559a9b', 1.4);
+    kitFlush();
+    if (p.showPlane) {
       const L = sim.planeExtent;
-      polygon([sim.embed(-L, -L), sim.embed(L, -L), sim.embed(L, L), sim.embed(-L, L)], '#b6c96d28', '#9baf6e60');
+      polygon([sim.embed(-L, -L), sim.embed(L, -L), sim.embed(L, L), sim.embed(-L, L)], '#e9d27a55', '#a8903f');
+      kitFlush();
     }
-  } else sphere(sim.focus, params.R, '#4b819d');
-  let prev = null;
-  for (const q of sim.outline) {
-    if (q && prev) segment(prev, q, '#d6ad3b', 2);
-    prev = q;
+  } else {
+    sphere(sim.focus, p.R * 0.985, '#4f86a3');
+    kitFlush();
   }
-  sphere(sim.focus, 0.1, '#a67cbd');
-  label(sim.focus, '引力焦點', '#9467ac', 11);
-  sphere(point(s), 0.12, '#e09054');
-  label([s.x, s.y + 0.5, s.z], params.q === 2 ? '拋物線' : params.q === 1 ? '圓' : '橢圓', '#b08033', 11);
+  let run = [];
+  for (const q of [...sim.outline, null])
+    if (q) run.push(q);
+    else {
+      if (run.length > 1) kitLine(run, '#c08c22', 2.6);
+      run = [];
+    }
+  if (p.view) {
+    sphere(sim.focus, 0.1 * u, '#7443ad');
+    label(sim.focus, '引力中心', '#7443ad', 11);
+  }
+  const start = sim.sample(0);
+  sphere([start.x, start.y, start.z], 0.12 * u, '#46565e');
+  label([start.x, start.y + 0.25 * u, start.z], '發射點', '#33464f', 10, true);
+  sphere(point(s), 0.2 * u, '#e8703a');
+  const names = p.q >= 2 - 1e-9 ? '拋物線' : p.q <= 1 + 1e-9 ? '圓' : '橢圓',
+    far = q => q / (2 - q);
+  kitGraph([sim.boardX, 0.5 * u, 0], 9.4 * u, 6.4 * u, {
+    title: '最遠能到幾倍起始距離？（橫軸 v²／v圓²）',
+    x: [1, 2],
+    y: [0, 12],
+    xLabel: '',
+    yLabel: '最遠／最近',
+    curves: [{ f: far, to: 1.847, color: '#c08c22', width: 3 }],
+    marks: [
+      { x: 1, color: '#267b69', text: '圓' },
+      { x: 2, color: '#a8291f', text: '逃逸' }
+    ],
+    dots: p.q < 1.85 ? [{ x: p.q, y: far(p.q), color: '#e8703a' }] : [{ x: p.q, y: 12, color: '#e8703a' }],
+    caption:
+      names +
+      '：偏心率 ' +
+      s.eccentricity.toFixed(2) +
+      (p.q >= 2 - 1e-9 ? '，不再回來' : '，最遠 ' + (far(p.q) * p.R).toFixed(1) + ' m')
+  });
 }

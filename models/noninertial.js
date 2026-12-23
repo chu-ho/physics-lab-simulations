@@ -90,4 +90,17 @@
     metric('worldX', '慣性 x 位置', 'm'),
     metric('worldZ', '慣性 z 位置', 'm')
   ];
+  M.helpers.near(
+    'noninertial',
+    { yaw: -0.1, pitch: 0.85 },
+    (p, sim) => {
+      const extent = sim.bounds.max[0];
+      return {
+        extent,
+        displayPoint: s => [s.x, 0.09 * extent, s.z],
+        bounds: { min: [-extent, 0, -extent], max: [3.3 * extent, 0.3 * extent, extent] }
+      };
+    },
+    '右盤（地面觀點）的路徑是直線還是曲線？左盤（轉盤觀點）呢？彎曲是真實力造成的嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

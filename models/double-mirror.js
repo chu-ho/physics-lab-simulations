@@ -126,4 +126,31 @@
     },
     'models/double-mirror.js'
   );
+  M.helpers.near(
+    'double-mirror',
+    { yaw: -0.24, pitch: 0.72 },
+    (p, sim) => {
+      const boardZ = Math.min(sim.bounds.min[2], -2.4) - 0.2,
+        middle = (sim.bounds.min[0] + sim.bounds.max[0]) / 2;
+      return {
+        boardX: middle - 2.5,
+        boardZ,
+        dragHandles: [
+          {
+            hit: [sim.object[0], 0.8, sim.object[1]],
+            plane: { point: [0, 0.8, 0], normal: [0, 1, 0] },
+            toParams: q => ({
+              objectR: Math.hypot(q[0], q[2]),
+              objectAngle: (100 * Math.atan2(q[2], q[0]) * 180) / Math.PI / p.angle
+            })
+          }
+        ],
+        bounds: {
+          min: [Math.min(sim.bounds.min[0], middle - 2.7), 0, boardZ],
+          max: [Math.max(sim.bounds.max[0], middle + 2.7), 2.4, sim.bounds.max[2]]
+        }
+      };
+    },
+    '拖曳物體繞著交線走，看地上的圓：物體和所有的像離兩鏡交線的距離相同嗎？反射兩次的像，紅球和藍球還是左右相反嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

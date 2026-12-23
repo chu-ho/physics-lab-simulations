@@ -142,4 +142,19 @@
     metric('displacement', '短繩段質心位移', 'm'),
     metric('probeAcceleration', '短繩段質心加速度', 'm/s²')
   ];
+  M.helpers.near(
+    'string-wave-energy',
+    { yaw: -0.15, pitch: 0.14 },
+    (p, sim) => {
+      const u = p.lambda / 4,
+        stretch = (0.5 * u) / (p.A * (p.mode === 2 ? 2 : 1));
+      return {
+        stretch,
+        displayPoint: s => [s.x, 1.35 * u + stretch * (s.y - sim.base), s.z],
+        scaleNote: '繩子上下位移放大顯示；能量、張力與 CSV 仍採 SI。',
+        bounds: { min: [-p.lambda - 0.3 * u, 0, -0.6 * u], max: [p.lambda + 0.3 * u, 4.6 * u, 0.6 * u] }
+      };
+    },
+    '對照曲線與正下方的繩子：行波的能量集中在波峰，還是繩子最斜、經過平衡位置的地方？駐波呢？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

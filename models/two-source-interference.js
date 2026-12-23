@@ -138,4 +138,24 @@
     metric('particleAcceleration', '追蹤點加速度', 'm/s²'),
     metric('relativeIntensity', '平方包絡／最大值', '')
   ];
+  M.helpers.near(
+    'two-source-interference',
+    { yaw: -0.45, pitch: 0.5 },
+    (p, sim) => {
+      const boardY = sim.base + 2.8;
+      return {
+        boardY,
+        // 倍率開到 5、兩波峰相加時的波面也要在取景範圍內。
+        bounds: { min: [-7.2, sim.base - 10 * p.A - 0.2, -7], max: [7.2, boardY + 5, 7] },
+        dragHandles: [
+          {
+            hit: [p.trackX, sim.base, p.trackZ],
+            plane: { point: [0, sim.base, 0], normal: [0, 1, 0] },
+            toParams: q => ({ trackX: q[0], trackZ: q[2] })
+          }
+        ]
+      };
+    },
+    '拖曳探針沿著虛線（節線）走：兩段路程都在變，波程差的零頭卻一直是多少？改走亮帶中央再讀一次。'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

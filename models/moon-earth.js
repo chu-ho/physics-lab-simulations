@@ -102,4 +102,7 @@
     metric('orbitAngle', '公轉角（慣性）', 'rad'),
     metric('spinAngle', '自轉角（慣性）', 'rad')
   ];
+  M.helpers.near('moon-earth', { yaw: -0.5, pitch: 0.48 }, () => ({
+    bounds: { min: [-6.4, 1.2, -6.4], max: [8.6, 7.8, 8.6] }
+  }));
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

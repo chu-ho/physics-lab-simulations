@@ -133,4 +133,17 @@
   );
   M.defs.find(d => d.id === 'diffraction-amplitudes').defaultPlotMode = 'position';
   M.defs.find(d => d.id === 'diffraction-amplitudes').initialView = { yaw: 0, pitch: 0 };
+  M.helpers.near(
+    'diffraction-amplitudes',
+    { yaw: 0, pitch: 0 },
+    (p, sim) => ({
+      twoGroups: sim.at(0).sums.every(c => c.re * c.re + c.im * c.im > 1e-12),
+      fields: Array.from({ length: 401 }, (_, i) => {
+        const x = -15 + (30 * i) / 400;
+        return [x, sim.at(x * 0.001).sums];
+      }),
+      bounds: { min: [-12.2, -6.2, -0.2], max: [12.2, 11.4, 0.2] }
+    }),
+    '播放到屏上最暗的地方：這時小箭頭排成什麼形狀，讓起點和終點幾乎重合？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

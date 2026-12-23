@@ -142,4 +142,7 @@
       metric('E', '四重物機械能', 'J'),
       metric('supportWork', '支承外力作功', 'J')
     ]);
+  M.helpers.near('moving-atwood', { yaw: -0.16, pitch: 0.1 }, (p, sim) => ({
+    bounds: { min: [-4.2, 0, -1.5], max: [18.1, Math.max(12, sim.sample(sim.duration).supportY) + 3, 1.5] }
+  }));
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

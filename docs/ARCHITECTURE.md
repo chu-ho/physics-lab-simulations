@@ -18,17 +18,19 @@ library.html + assets/library.js
 
 ## 共用頁的載入順序
 
+共用器材零件在 `assets/scenes-kit.js`（`kit` 開頭的函式：滑車、汽車、人、桌子、直尺、滑輪、槽碼、支架、彈簧、氣墊軌道、自行車、透明圓筒、溫度計、指針錶、繩子、蠟燭、眼睛、透鏡、光具座、光源、光線、平面小圖 `kitInset`、磁鐵、線圈、電池、電阻、燈泡、電荷記號、球面貼圖 `kitGlobe`、光子、原子核，以及場景內的函數圖 `kitGraph`、長條 `kitBars` 與位置—時間板 `kitWorldline`），由目錄產生器自動判斷哪些實驗要載入。基礎力學、轉動與振動共 33 題的場景在 `assets/scenes-basic-{motion,force,energy,circular,rotation,vibration}.js`；器材大小、把手與預設視角由 `mechanics-models.js` 末段的 `near(id, view, extras, question)` 設定（`models/*.js` 透過 `M.helpers.near` 使用；`question` 是補上的探究題），不影響運動計算。新場景優先使用這些零件。
+
 原站運動學新題拆成 `models/airplane-drop.js`、`models/safe-parabola.js`、`models/relative-motion.js`、`models/shoot-monkey.js`。對應繪圖位於 `assets/scenes-<id>.js`，在通用場景之後、controls 初始化之前載入，通用場景的 case 負責轉呼叫。各題獨立物理驗證為 `tests/verify-<id>.cjs`，也由 verify-all 執行。`docs/routes.json` 的 sceneExtensions、modelVerifiers 讓上下文路由直接帶到小檔案。
 
 核心模型之後、應用程式之前載入 `models/extended-mechanics.js`（分布質量彈簧、腳踏車）及 `models/wave-optics.js`（雙狹縫）。擴充檔透過 `Mechanics.register` 註冊，最後一個參數記錄來源檔；Node 核心入口會載入相同擴充，避免瀏覽器與驗證器清單不同。新增領域優先放在對應擴充檔，路由工具依定義的 `source` 定位。
 
-| 順序 | 檔案 | 責任／主要搜尋符號 |
-|---|---|---|
-| 1 | `mechanics-models.js` | 無 DOM 的模型、參數、教學內容；`add('id'`、`trajectory`、`integrated` |
-| 2 | `assets/mechanics-app.js` | DOM、實驗切換、取樣、讀值、圖表與取景；`selectExperiment`、`setup`、`updateUI`、`drawPlot`、`fitCamera` |
-| 3 | `assets/renderer.js` | 三維向量、相機、投影及繪圖原件；`project`、`polygon`、`segment`、`label`、`sphere`、`arrow` |
-| 4 | `assets/mechanics-scenes.js` | 裝置與實驗場景；`apparatus` 的 `case`、`render`、`bungeeMarkers` |
-| 5 | `assets/mechanics-controls.js` | 按鈕、手勢、動畫、匯出及初始化；`setPlotVisible`、`frame`、`zoom` |
+| 順序 | 檔案                           | 責任／主要搜尋符號                                                                                      |
+| ---- | ------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| 1    | `mechanics-models.js`          | 無 DOM 的模型、參數、教學內容；`add('id'`、`trajectory`、`integrated`                                   |
+| 2    | `assets/mechanics-app.js`      | DOM、實驗切換、取樣、讀值、圖表與取景；`selectExperiment`、`setup`、`updateUI`、`drawPlot`、`fitCamera` |
+| 3    | `assets/renderer.js`           | 三維向量、相機、投影及繪圖原件；`project`、`polygon`、`segment`、`label`、`sphere`、`arrow`             |
+| 4    | `assets/mechanics-scenes.js`   | 裝置與實驗場景；`apparatus` 的 `case`、`render`、`bungeeMarkers`                                        |
+| 5    | `assets/mechanics-controls.js` | 按鈕、手勢、動畫、匯出及初始化；`setPlotVisible`、`frame`、`zoom`                                       |
 
 這些是依序載入且共享 lexical scope 的傳統 script，不是獨立 ES modules。變更載入順序前先確認符號依賴，例如 `fitCamera` 依賴投影函式，初始化在最後執行。`mechanics-models.js` 另外支援 CommonJS，供 Node 驗證器使用。
 
@@ -98,13 +100,13 @@ simulation.events / markers → 事件文字 / 高度標線
 
 library.html 的 `#learning-map` 由 `assets/atlas.js` 的 `mountAtlas` 掛載，載入順序為 learning-map.js → course-route.js → star-map.js → atlas.js → library.js。
 
-| 檔案 | 責任 |
-|---|---|
+| 檔案                     | 責任                                                                                                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `assets/learning-map.js` | 唯一的章節資料：`learningBranches`、`buildLearningMap`、`prerequisites`、`learningFocus`、`aliases`、`experimentPrerequisites`、`learningActivities` |
-| `assets/atlas.js` | 共用篩選列（主線、搜尋、課本章節）、路線圖／星圖切換（localStorage 記憶）、`#map-章節/實驗` 深連結 |
-| `assets/course-route.js` | `createCourseRoute`：四欄路線、19 個站點與實驗列表 |
-| `assets/star-map.js` | `starLayout` 依資料計算星座版面（固定、無亂數）；`createStarMap` 處理 SVG 縮放平移、三層聚焦、標籤避讓與側欄 |
-| `assets/atlas.css` | 入口、路線圖與星圖樣式；星圖文字以 `--u`（每像素對應的座標單位）換算成固定螢幕大小 |
+| `assets/atlas.js`        | 共用篩選列（主線、搜尋、課本章節）、路線圖／星圖切換（localStorage 記憶）、`#map-章節/實驗` 深連結                                                   |
+| `assets/course-route.js` | `createCourseRoute`：四欄路線、19 個站點與實驗列表                                                                                                   |
+| `assets/star-map.js`     | `starLayout` 依資料計算星座版面（固定、無亂數）；`createStarMap` 處理 SVG 縮放平移、三層聚焦、標籤避讓與側欄                                         |
+| `assets/atlas.css`       | 入口、路線圖與星圖樣式；星圖文字以 `--u`（每像素對應的座標單位）換算成固定螢幕大小                                                                   |
 
 沒有 JavaScript 時只顯示 `<noscript>` 提示（模擬本身也需要 JavaScript）。驗證：`tests/verify-learning-map.cjs`（資料）、`tests/verify-course-route.cjs`（入口與路線圖）、`tests/verify-star-map.cjs`（星圖）。
 

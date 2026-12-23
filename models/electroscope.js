@@ -128,4 +128,10 @@
     },
     'models/electroscope.js'
   );
+  M.helpers.near(
+    'electroscope',
+    { yaw: -0.2, pitch: 0.12 },
+    () => ({ bounds: { min: [-6.4, 0, -1.5], max: [7.2, 6.2, 1.5] } }),
+    '讓帶電棒靠近但不接觸：金屬球和金箔上的電荷符號相同還是相反？為什麼「驗電器合計」還是 0，金箔卻會張開？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

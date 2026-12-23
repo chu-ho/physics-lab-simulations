@@ -78,4 +78,10 @@
     metric('voltageL', '電感電壓', 'V'),
     metric('voltageC', '電容電壓', 'V')
   ];
+  M.helpers.near(
+    'rlc-resonance',
+    { yaw: 0, pitch: 0.04 },
+    () => ({ bounds: { min: [-7.1, -0.4, -0.3], max: [6.1, 5.8, 0.6] } }),
+    '把頻率調到共振頻率：相量圖上的電感與電容電壓有什麼關係？燈泡為什麼這時最亮？'
+  );
 })(globalThis.Mechanics);

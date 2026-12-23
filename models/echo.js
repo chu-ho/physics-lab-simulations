@@ -108,4 +108,10 @@
     metric('returning', '耳邊回聲包絡', ''),
     metric('audioGain', '音訊包絡（非相干）', '')
   ];
+  M.helpers.near(
+    'echo',
+    { yaw: -0.2, pitch: 0.16 },
+    () => ({ bounds: { min: [-1, 0, -1.6], max: [11.6, 8, 1.6] } }),
+    '縮短距離，直到回聲長條的左端碰到灰區邊界：這時離山壁幾公尺？和「0.1 s 內聲音走的路程的一半」差在哪裡？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

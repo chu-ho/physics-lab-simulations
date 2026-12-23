@@ -157,4 +157,10 @@
   const d = M.defs.find(d => d.id === 'sound-elements');
   d.defaultPlotMode = 'position';
   d.plotMetrics = [metric('peakBound', '振幅上界', ''), metric('partialCount', '部分音數', '')];
+  M.helpers.near(
+    'sound-elements',
+    { yaw: -0.15, pitch: 0.1 },
+    p => ({ bounds: { min: [-8.4, p.spectrum ? 0 : 0.3, -0.9], max: [6.4, 7.8, 0.9] } }),
+    '只調振幅、只調基頻、只換音色，各做一次：白線、紅虛線、頻譜線條的位置，分別是哪一個改變？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

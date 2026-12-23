@@ -55,4 +55,12 @@
     },
     'models/gauss-surface.js'
   );
+  M.helpers.near(
+    'gauss-surface',
+    { yaw: -0.15, pitch: 0.15 },
+    (p, sim) => ({
+      bounds: { min: [-7.5, -0.4, -2.4], max: [5.2, 5.3, 2.4] }
+    }),
+    '電荷移到球外後，仍有電場線穿過球面。數一數穿入和穿出的條數，為什麼兩者一定相等？'
+  );
 })(globalThis.Mechanics);

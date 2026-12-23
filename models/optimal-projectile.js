@@ -127,4 +127,29 @@
     },
     'models/optimal-projectile.js'
   );
+  M.helpers.near(
+    'optimal-projectile',
+    { yaw: -0.14, pitch: 0.16 },
+    (p, sim) => {
+      const b = sim.bounds,
+        lo0 = Math.min(0, sim.selected.x),
+        hi0 = Math.max(sim.optimal.x, sim.selected.x),
+        u = Math.max(0.3, (hi0 - lo0) / 16, (b.ymax - b.ymin) / 12),
+        field = [lo0 - 1.8 * u, hi0 + 1.4 * u],
+        at = x => sim.slopeAt(x),
+        ground = Math.min(at(field[0]), at(field[1])),
+        boardY = at(field[1]) + 0.3 * u;
+      return {
+        u,
+        field,
+        boardY,
+        bounds: {
+          ...b,
+          min: [field[0], ground, -1.6 * u],
+          max: [field[1] + 11 * u, Math.max(b.ymax + 1.8 * u, boardY + 6.8 * u), 1.6 * u]
+        }
+      };
+    },
+    '把發射高度設成 0、坡角設成 0：右圖曲線是否左右對稱？再調高發射點，哪兩個仰角會射到同一個地方？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

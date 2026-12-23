@@ -132,4 +132,10 @@
     metric('omega', '桌面角速度', 'rad/s'),
     metric('rdot', '徑向速度', 'm/s')
   ];
+  M.helpers.near(
+    'hole-table',
+    { yaw: -0.2, pitch: 0.26 },
+    () => ({ bounds: { min: [-7.4, -0.3, -7], max: [17, 10, 7] }, displayPoint: s => [s.x, 8.25, s.z] }),
+    '右圖的紅點在哪兩個半徑之間來回？把切向速度調到讓紅點停在曲線谷底，軌道變成什麼形狀？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

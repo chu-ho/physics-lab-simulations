@@ -112,4 +112,15 @@
     metric('U', '質點重力位能', 'J'),
     metric('E', '系統機械能', 'J')
   ];
+  M.helpers.near('recoiling-wedge', { yaw: -0.18, pitch: 0.16 }, (p, sim) => {
+    const u = Math.max(0.5, sim.width / 5.5, sim.height / 5),
+      end = sim.sample(sim.duration).wedgeX,
+      field = [end - sim.width / 2 - 1.4 * u, sim.width / 2 + 1.4 * u];
+    return {
+      u,
+      field,
+      displayPoint: s => [s.x, s.y + 0.2 * u, 0],
+      bounds: { min: [field[0], -0.1, -1.4 * u], max: [field[1], sim.height + 5.7 * u, 1.4 * u] }
+    };
+  });
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

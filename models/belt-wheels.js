@@ -61,4 +61,10 @@
     },
     'models/belt-wheels.js'
   );
+  M.helpers.near(
+    'belt-wheels',
+    { yaw: -0.2, pitch: 0.16 },
+    () => ({ bounds: { min: [-7.2, 0, -1], max: [7.2, 10.4, 2.4] } }),
+    '看上方兩塊長條：哪兩輪的輪緣速率一樣？哪兩輪的角速度一樣？各是什麼東西把它們綁在一起？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

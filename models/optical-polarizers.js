@@ -57,4 +57,10 @@
     'models/optical-polarizers.js'
   );
   M.defs.at(-1).defaultPlotMode = 'position';
+  M.helpers.near(
+    'optical-polarizers',
+    { yaw: -0.52, pitch: 0.2 },
+    () => ({ bounds: { min: [-5.6, 0, -1.2], max: [5.4, 6.3, 1.2] } }),
+    '末片轉到 90°、移除中片時光被擋住；把 45° 的中片插回去，光反而變多。看中片前後的波，它把振動方向改成什麼？'
+  );
 })(globalThis.Mechanics);

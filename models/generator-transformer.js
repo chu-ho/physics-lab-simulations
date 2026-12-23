@@ -54,4 +54,10 @@
     metric('primaryCurrent', '一次側電流', 'A'),
     metric('torque', '發電機所需外力矩', 'N·m')
   ];
+  M.helpers.near(
+    'generator-transformer',
+    { yaw: -0.22, pitch: 0.18 },
+    () => ({ bounds: { min: [-4.3, -0.1, -1.5], max: [10.4, 4.9, 2.4] } }),
+    '線圈面和磁場垂直時磁通最大，燈泡卻最暗。輸出電壓跟磁通的大小有關，還是跟磁通的變化快慢有關？'
+  );
 })(globalThis.Mechanics);

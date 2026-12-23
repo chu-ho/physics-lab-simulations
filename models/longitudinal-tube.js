@@ -167,4 +167,35 @@
     metric('energyDensity', '聲能密度', 'J/m³'),
     metric('energyFlux', '瞬時聲強', 'W/m²')
   ];
+  M.helpers.near(
+    'longitudinal-tube',
+    { yaw: -0.22, pitch: 0.16 },
+    (p, sim) => {
+      const u = p.L / 8,
+        tubeR = 0.75 * u,
+        tubeY = 1.5 * u,
+        boardY = tubeY + 1.45 * tubeR,
+        pulse = p.mode === 2 || p.mode === 3,
+        k =
+          p.mode <= 1
+            ? (2 * Math.PI) / p.lambda
+            : pulse
+              ? 30 / p.L
+              : ((p.mode === 4 ? p.n - 0.5 : p.n) * Math.PI) / p.L,
+        // 倍率 4 時的放大程度：看得出疏密，薄片又不會互相穿過。
+        reach = Math.min(0.12 * p.L, 0.55 / k) / (0.02 * (p.mode && p.mode < 4 ? 2 : 1)),
+        show = (q, parameters) => (q * reach * parameters.gain) / 4;
+      return {
+        tubeR,
+        tubeY,
+        boardY,
+        show,
+        displayPoint: (s, parameters) => [s.referenceX + show(s.displacement, parameters), tubeY, 0],
+        scaleNote:
+          '軸向位移大幅放大並依拉桿再調整；紅為壓力升高、藍為降低，曲線各自歸一化。讀值與 CSV 為 SI。播放每秒前進 0.02 物理秒。',
+        bounds: { min: [-p.L / 2 - 0.3 * u, 0, -tubeR], max: [p.L / 2 + 0.4 * u, boardY + 3.4 * u, tubeR] }
+      };
+    },
+    '沿著綠色虛線往上看：位移曲線為零的地方，壓力曲線在哪裡？開口和閉口各屬於哪一種？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

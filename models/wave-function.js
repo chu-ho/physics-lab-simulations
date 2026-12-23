@@ -84,4 +84,10 @@
     metric('slope', '追蹤點空間斜率', ''),
     metric('phase', '追蹤點相位', 'rad')
   ];
+  M.helpers.near(
+    'wave-function',
+    { yaw: -0.5, pitch: 0.34 },
+    () => ({ bounds: { min: [-7.2, 0.6, 0], max: [7.2, 7.6, 9.5] } }),
+    '暫停後比較兩張圖的紅點：為什麼高度一定相同？再播放，哪一張圖的形狀會移動、哪一張只是越畫越長？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

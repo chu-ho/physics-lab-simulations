@@ -173,4 +173,10 @@
     metric('friction', '水平摩擦力', 'N'),
     metric('margin', '摩擦餘裕', 'N')
   ];
+  M.helpers.near(
+    'bike-turn',
+    { yaw: -0.5, pitch: 0.24 },
+    () => ({ hidePrimary: true, displayPoint: s => [s.contactX + 1.1, 0.95, s.contactZ] }),
+    '看受力圖：N 與 f 的合力線有沒有通過質心？把初傾角偏移調成 +10° 再比較。'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

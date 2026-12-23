@@ -148,4 +148,22 @@
     },
     'models/shoot-monkey.js'
   );
+  M.helpers.near(
+    'shoot-monkey',
+    { yaw: -0.16, pitch: 0.12 },
+    (p, sim) => {
+      const u = Math.max(p.D / 15, p.H / 9, 0.5),
+        far = Math.max(p.D + 2 * u, sim.sample(sim.duration).x);
+      return {
+        u,
+        far,
+        airEnd: Math.min(sim.freeBulletGround, sim.freeMonkeyGround),
+        bounds: { min: [-11.4 * u, 0, -1.7 * u], max: [far + 1.6 * u, p.H + 4 * u, 1.7 * u] },
+        dragHandles: [
+          { hit: [p.D, p.H, 0], plane: { point: [0, 0, 0], normal: [0, 0, 1] }, toParams: q => ({ D: q[0], H: q[1] }) }
+        ]
+      };
+    },
+    '比較紫色線段：每個時刻子彈低於瞄準線的距離，和猴子落下的距離有什麼關係？改變初速後還成立嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

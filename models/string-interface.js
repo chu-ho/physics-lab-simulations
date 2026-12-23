@@ -101,4 +101,13 @@
     metric('reflectedEnergyFraction', '反射能量比例', ''),
     metric('transmittedEnergyFraction', '透射能量比例', '')
   ];
+  M.helpers.near(
+    'string-interface',
+    { yaw: -0.18, pitch: 0.16 },
+    (p, sim) => {
+      const boardY = sim.base + Math.max(1.2, 5 * p.A * Math.max(1, sim.coefficients.T) + 0.35);
+      return { boardY, bounds: { min: [-8.6, 0, -1], max: [8.6, boardY + 3.2, 1] } };
+    },
+    '線密度比設成 0.25，透射振幅比入射還大。把算式切到「能量」：透射能量超過 100% 了嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

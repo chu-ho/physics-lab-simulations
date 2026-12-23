@@ -1,60 +1,72 @@
 'use strict';
+// 焦耳實驗：重錘放出的位能，一筆一筆變成轉動、落地損失與水溫。
 function drawJouleExperiment(s) {
-  const H = params.h + 2;
+  const H = params.h + 2,
+    R = params.R;
+  kitSlab([-5, 5], [-1.8, 1.8], -0.02, '#cdbb98', '#a08a63');
+  kitFlush();
   for (const side of [-1, 1]) {
-    const x = side * 4,
-      z = side * params.R;
-    ring([x, H, z], 0.3, 'xy', '#667e87', 3);
-    segment([side * params.R, H, z], [x, H, z], '#b69b60', 2);
-    // 落地後繩子仍連到重錘，只是鬆弛：畫成向外微彎的折線。
-    if (!s.grounded) segment([x, H, z], [x, s.y + 0.35, z], '#b69b60', 2);
-    else {
-      const mid = [x + side * 0.35, (H + s.y + 0.35) / 2, z];
-      segment([x, H, z], mid, '#b69b60', 2);
-      segment(mid, [x, s.y + 0.35, z], '#b69b60', 2);
-    }
-    box([x, 0.125, z], [1.1, 0.25, 1.1]);
-    box([x, s.y, z], [0.7, 0.7, 0.7]);
-    label([x, s.y + 0.8, z], params.m + ' kg', '#63808a', 11);
-  }
-  segment([0, 0.6, 0], [0, H + 0.5, 0], '#657d85', 3);
-  ring([0, H, 0], params.R, 'xz', '#ab9359', 3);
-  for (const y of [0.8, 1.5, 2.2])
-    for (let j = 0; j < 4; j++) {
-      const a = s.theta + (j * TAU) / 4,
-        b = a + 0.25;
-      polygon(
+    const x = side * 4;
+    kitGroup([side * 4.6, H / 2, -0.5], () => {
+      kitCylinder([side * 4.7, 0, -0.5], [side * 4.7, H, -0.5], 0.08, kitPalette.steel, { sides: 10 });
+      kitCylinder([side * 4.7, H, -0.5], [x, H, 0], 0.06, kitPalette.steel, { sides: 8 });
+    });
+    kitPulley([x, H, 0], 0.32, -side * (s.drop / 0.32), { width: 0.14 });
+    segment([side * 0.05, H + 0.32, 0.02], [x, H + 0.32, 0.02], '#8a6a35', 2);
+    const rope = x + side * 0.33,
+      top = s.y + 0.25;
+    if (!s.grounded) segment([rope, H, 0], [rope, top, 0], '#8a6a35', 2);
+    else
+      kitLine(
         [
-          [0.15 * Math.cos(a), y, 0.15 * Math.sin(a)],
-          [1.1 * Math.cos(a), y, 1.1 * Math.sin(a)],
-          [1.1 * Math.cos(b), y, 1.1 * Math.sin(b)],
-          [0.15 * Math.cos(b), y, 0.15 * Math.sin(b)]
+          [rope, H, 0],
+          [rope + side * 0.3, (H + top) / 2, 0],
+          [rope, top, 0]
         ],
-        '#b97953',
-        '#976b50'
+        '#8a6a35',
+        2
       );
-    }
-  for (let j = 0; j < 32; j++) {
-    const a = (j * TAU) / 32,
-      b = ((j + 1) * TAU) / 32;
-    polygon(
-      [
-        [1.4 * Math.cos(a), 0.3, 1.4 * Math.sin(a)],
-        [1.4 * Math.cos(b), 0.3, 1.4 * Math.sin(b)],
-        [1.4 * Math.cos(b), 2.6, 1.4 * Math.sin(b)],
-        [1.4 * Math.cos(a), 2.6, 1.4 * Math.sin(a)]
-      ],
-      '#6aaac02a',
-      '#6aaac038'
-    );
+    const low = kitWeight([rope, top, 0], params.m, { size: 0.5 });
+    label([rope + side * 0.1, low - 0.18, 0.4], params.m + ' kg', '#7a5a1c', 11);
   }
-  ring([0, 2.6, 0], 1.4, 'xz', '#699eae', 2);
-  ring([0, 0.3, 0], 1.4, 'xz', '#699eae', 2);
-  const maxDelta = simulation.idealTemperature - params.T0,
-    f = maxDelta ? s.deltaT / maxDelta : 0;
-  segment([2.3, 0.5, 0], [2.3, 3.3, 0], '#8e9a9c', 5);
-  segment([2.3, 0.5, 0], [2.3, 0.5 + 2.8 * f, 0], '#c86b58', 3);
-  label([2.3, 3.8, 0], s.temperature.toFixed(3) + ' °C', '#b96e54', 11);
-  label([2.3, 0.2, 0], params.T0.toFixed(2) + '→' + simulation.idealTemperature.toFixed(2) + ' °C', '#7d868a', 10);
-  label([0, 3, 1.5], '吸熱 ' + s.heat.toFixed(1) + ' J', '#4d8998', 11);
+  kitRuler([-5.7, 0, 0], 'y', 0, params.h, 0.5, { width: 0.3 });
+  // 量熱筒與攪拌葉
+  kitVessel([0, 0.3, 0], 1.35, 2.4, { level: 2 }, () => {
+    kitCylinder([0, 0.3, 0], [0, 2.6, 0], 0.07, kitPalette.steel, { sides: 10 });
+    for (const y of [0.7, 1.3, 1.9])
+      for (let j = 0; j < 4; j++) {
+        const a = s.theta + (j * TAU) / 4,
+          c = Math.cos(a),
+          n = Math.sin(a);
+        kitFace(
+          [
+            [0.08 * c, y - 0.18, 0.08 * n],
+            [1.05 * c, y - 0.18, 1.05 * n],
+            [1.05 * c, y + 0.18, 1.05 * n],
+            [0.08 * c, y + 0.18, 0.08 * n]
+          ],
+          '#c77f4d',
+          true,
+          true
+        );
+      }
+  });
+  kitCylinder([0, 2.6, 0], [0, H + 0.6, 0], 0.07, kitPalette.steel, { sides: 10 });
+  kitCylinder([0, H + 0.12, 0], [0, H + 0.5, 0], R, kitPalette.brass, { sides: 22 });
+  const rise = simulation.idealTemperature - params.T0;
+  kitThermometer([1.75, 0.35, 0.6], 2.6, rise ? s.deltaT / rise : 0, s.temperature.toFixed(3) + ' °C');
+  label([2.6, 0.75, 0.6], '滿刻度 +' + rise.toFixed(2) + ' °C', '#5f6f75', 10, true);
+  const most = 2 * params.m * 9.81 * params.h,
+    J = v => v.toFixed(1) + ' J';
+  kitBars([5.9, 0.4, -0.6], 7.4, Math.max(4.4, H - 0.4), {
+    title: '重錘放出的位能到哪裡去了？',
+    max: most,
+    rows: [
+      { name: '放出位能', value: s.work, color: '#7443ad', text: J(s.work) },
+      { name: '水與筒吸熱', value: s.heat, color: '#c8543f', text: J(s.heat) },
+      { name: '重錘＋轉軸動能', value: s.K, color: '#3f7fb5', text: J(s.K) },
+      { name: '落地損失', value: s.loss, color: '#8b7a5c', text: J(s.loss) }
+    ],
+    caption: '溫升 = 吸熱 ÷ ' + simulation.heatCapacity.toFixed(0) + ' J/K = ' + s.deltaT.toFixed(3) + ' °C'
+  });
 }

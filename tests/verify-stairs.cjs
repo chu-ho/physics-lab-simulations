@@ -7,3 +7,15 @@ for(const speed of [1,6,15,30])for(const angle of [0,30,45,90])for(const e of [0
  t=p.T;updateUI();render();
 }
 `,sandbox);console.log('PASS: script, rendering and 48 parameter combinations; no terrain penetration.');
+// 「梯緣連線」判斷的階數必須和碰撞計算的第一次落點一致。
+vm.runInContext(`
+let compared=0;
+for(const speed of [1,3.5,6,9,14])for(const angle of [0,20,45,70,85])for(const size of [.5,1,1.3,2])for(const count of [3,10,16]){
+ $('v').value=speed;$('angle').value=angle;$('size').value=size;$('count').value=count;setup();
+ const first=firstLanding(p),name=first.n>p.count?'地面':'第 '+first.n+' 階';
+ if(Math.abs(first.ratio-Math.round(first.ratio))<1e-6)continue;
+ if(p.hits[0].name!==name)throw Error('first landing '+JSON.stringify({speed,angle,size,count,hit:p.hits[0].name,name}));compared++;
+}
+if(compared<290)throw Error('too few cases');
+console.log('PASS: first landing step matches collision result in '+compared+' cases.');
+`,sandbox);

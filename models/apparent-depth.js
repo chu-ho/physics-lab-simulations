@@ -99,4 +99,29 @@
     },
     'models/apparent-depth.js'
   );
+  M.helpers.near(
+    'apparent-depth',
+    { yaw: -0.2, pitch: 0.16 },
+    (p, sim) => ({
+      clip: { min: [sim.bounds.min[0], 0, -1], max: sim.bounds.max },
+      boardX: sim.bounds.max[0] + 0.6,
+      dragHandles: [
+        {
+          hit: [p.eyeX, sim.eyeY, 0],
+          plane: { point: [0, 0, 0], normal: [0, 0, 1] },
+          toParams: q => ({ eyeX: q[0], eyeHeight: Math.abs(q[1] - sim.level) })
+        },
+        {
+          hit: sim.object,
+          plane: { point: [0, 0, 0], normal: [0, 0, 1] },
+          toParams: q => ({ objectX: q[0], depth: Math.abs(q[1] - sim.level) })
+        }
+      ],
+      bounds: {
+        min: [sim.bounds.min[0] - 0.2, -0.3, -0.9],
+        max: [sim.bounds.max[0] + 4.9, Math.max(sim.level + 1, sim.eyeY + 0.5, sim.object[1] + 0.5), 0.9]
+      }
+    }),
+    '拖曳眼睛由物體正上方移到側面，紫色的像是往上升還是往下沉？手要伸進水裡抓魚，該瞄準像的上方還是下方？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

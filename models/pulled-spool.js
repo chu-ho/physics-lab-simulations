@@ -96,4 +96,17 @@
   );
   const d = M.defs.find(x => x.id === 'pulled-spool');
   d.plotMetrics = [...d.metrics, metric('normal', '所需正向力', 'N'), metric('frictionLimit', '靜摩擦上限', 'N')];
+  M.helpers.near(
+    'pulled-spool',
+    { yaw: -0.2, pitch: 0.12 },
+    (p, sim) => {
+      const end = sim.sample(sim.duration).x,
+        boardY = sim.sample(0).tangentY + 3.4 * Math.sin(sim.pullAngle) + 0.7;
+      return {
+        boardY,
+        bounds: { min: [Math.min(0, end) - 3.4, -0.6, -1], max: [Math.max(0, end) + 5.5, boardY + 4.4, 1] }
+      };
+    },
+    '把仰角由 0° 拉到 80°：紅虛線（拉力作用線）碰到地面的位置，什麼時候剛好通過接地點？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

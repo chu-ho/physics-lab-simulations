@@ -68,4 +68,10 @@
     },
     'models/pn-junction.js'
   );
+  M.helpers.near(
+    'pn-junction',
+    { yaw: -0.14, pitch: 0.24 },
+    () => ({ bounds: { min: [-3.5, -1.5, -1], max: [9, 5.9, 1] } }),
+    '慢慢加大順向偏壓，看耗盡區、障壁和電流點：電流為什麼不是等比例增加，而是到某個電壓附近才快速變大？'
+  );
 })(globalThis.Mechanics);
