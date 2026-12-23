@@ -91,4 +91,22 @@
     },
     'models/shared-mirror.js'
   );
+  M.helpers.near(
+    'shared-mirror',
+    { yaw: -0.45, pitch: 0.16 },
+    (p, sim) => {
+      const boardY = Math.max(sim.top, sim.persons[0].height, sim.persons[1].height) + 0.35;
+      return {
+        boardX: -1.3,
+        boardY,
+        dragHandles: sim.persons.map((q, j) => ({
+          hit: [q.x, 0.6 * q.height, q.z],
+          plane: { point: [0, 0.6 * q.height, 0], normal: [0, 1, 0] },
+          toParams: v => ({ ['distance' + (j + 1)]: v[0] })
+        })),
+        bounds: { min: [sim.bounds.min[0], 0, -1.5], max: [sim.bounds.max[0], boardY + 1.55, 1.5] }
+      };
+    },
+    '拖曳甲靠近鏡子，再走遠：粗線標出的「所需鏡面」有沒有跟著變長或變短？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

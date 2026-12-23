@@ -97,4 +97,12 @@
     },
     'models/dolly-zoom.js'
   );
+  M.helpers.near(
+    'dolly-zoom',
+    { yaw: -0.5, pitch: 0.2 },
+    (p, sim) => ({
+      imageMax: Math.max(...Array.from({ length: 41 }, (_, i) => sim.sample((sim.duration * i) / 40).subjectImageMM))
+    }),
+    '用「移動加變焦」播放，看兩側的房子：攝影機往後退的時候，房子看起來是靠近主角還是遠離主角？房子真的有移動嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

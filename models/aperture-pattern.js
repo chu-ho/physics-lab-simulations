@@ -122,4 +122,16 @@
     },
     'models/aperture-pattern.js'
   );
+  M.helpers.near(
+    'aperture-pattern',
+    { yaw: -0.62, pitch: 0.2 },
+    (p, sim) => ({
+      brightCurve: Array.from({ length: 321 }, (_, i) => {
+        const v = p.span * (i / 160 - 1);
+        return [v, sim.intensity(v * 0.001)];
+      }),
+      bounds: { min: [-7, -0.4, -4], max: [6.3, 11.6, 4] }
+    }),
+    '把孔寬縮小一半：紅虛線標的第一個暗處離中央變遠還是變近？光斑因此變寬還是變窄？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

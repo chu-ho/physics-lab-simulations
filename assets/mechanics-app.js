@@ -692,7 +692,6 @@ function framePositions() {
   if (def.kind === 'bungee') positions.push([-8, 0, -2], [22, params.h + 10, 2], [0, params.h - params.L / 2, 0]);
   if (def.kind === 'bicycle')
     for (const s of plotSamples) positions.push([s.x - 1.3, 0, -0.6], [s.x + 1.3, params.R + 1.7, 0.6]);
-  if (def.kind === 'double-slit') positions.push([-6.5, 1, -4], [simulation.screenX, 8, 4]);
   if (def.kind === 'shm-projection') positions.push([-params.A - 1, 0, -0.5], [params.A + 1, 2 * params.A + 2.5, 0.5]);
   // frameBounds()：場景版面會隨可用區長寬比改變時（例如矮寬視窗改橫排），由模型依目前版面給取景範圍。
   const box = typeof simulation.frameBounds === 'function' ? simulation.frameBounds() : simulation.bounds;

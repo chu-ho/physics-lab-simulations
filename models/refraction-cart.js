@@ -163,4 +163,22 @@
     },
     'models/refraction-cart.js'
   );
+  M.helpers.near(
+    'refraction-cart',
+    { yaw: -0.16, pitch: 0.82 },
+    (p, sim) => {
+      const wide = sim.bounds.max[0] - sim.bounds.min[0],
+        boardW = Math.min(wide, 0.62 * wide);
+      return {
+        clip: sim.bounds,
+        boardW,
+        boardX: (sim.bounds.min[0] + sim.bounds.max[0] - boardW) / 2,
+        bounds: {
+          min: [sim.bounds.min[0], 0, sim.bounds.min[2]],
+          max: [sim.bounds.max[0], 0.5 * boardW, sim.bounds.max[2]]
+        }
+      };
+    },
+    '入射角設成 0°（正對著開過去）再播放：車子還會轉彎嗎？從兩個輪子進入新地面的先後說明原因。'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

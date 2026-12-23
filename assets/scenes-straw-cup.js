@@ -71,7 +71,75 @@ function drawStrawCup(s) {
     strawRasterKey = key;
   }
   ctx.drawImage(strawRaster, 0, 0, W, H);
-  if (p.truth) segment(sim.bottom, sim.top, '#c78652', 3, true);
-  label([0, sim.height + 1, 0], (p.shape ? '長方形' : '圓柱') + '容器 · n=' + p.n.toFixed(2), '#a5804b', 13);
-  label([0, sim.height + 0.7, 0], p.truth ? '虛線：真實吸管位置' : '旋轉視角比較水上／水下條紋外觀', '#839a9c', 11);
+  drawStrawGlass(sim, p);
+  if (p.truth) {
+    segment(sim.bottom, sim.top, '#d3372c', 3.5, true);
+    label(
+      sim.top.map((v, j) => (j === 1 ? v + 0.18 : v)),
+      '虛線：吸管真正的位置',
+      '#a8402f',
+      12
+    );
+  }
+  // 光由水中射向空氣時的偏折：n＝1 時是 45° 斜線，n 越大彎得越多。
+  const angle = a => (Math.asin(Math.min(1, p.n * Math.sin((a * Math.PI) / 180))) * 180) / Math.PI,
+    limit = (Math.asin(1 / p.n) * 180) / Math.PI;
+  kitGraph([sim.radius + 0.75, 0.25, 0], 3, 2.3, {
+    title: '光離開水時彎多少？',
+    x: [0, 60],
+    y: [0, 90],
+    xLabel: '水中 °',
+    yLabel: '空氣中 °',
+    curves: [
+      { f: a => a, color: '#8fa3a8', width: 1.6, dashed: true },
+      { f: angle, to: Math.min(60, limit), color: '#3f7fb5', width: 3 }
+    ],
+    dots: [{ x: 30, y: angle(30) }],
+    caption: '水中 30° → 空氣中 ' + (30 < limit ? angle(30).toFixed(1) + '°' : '出不來')
+  });
+  label([0, -0.12, sim.radius + 0.35], (p.shape ? '長方形' : '圓柱') + '杯，液體 n＝' + p.n.toFixed(2), '#24424d', 13);
+}
+// 杯壁：不參與折射計算，只把杯子的輪廓畫出來。
+function drawStrawGlass(sim, p) {
+  const r = sim.radius,
+    rim = sim.height + 0.45,
+    line = (pts, w) => kitLine(pts, 'rgba(76,112,122,.75)', w);
+  if (!p.shape) {
+    for (const [y, w] of [
+      [0, 3],
+      [sim.height, 1.6],
+      [rim, 3]
+    ])
+      ring([0, y, 0], r, 'xz', w > 2 ? '#5f8791' : '#7fb0bd', w);
+    const c = Math.hypot(right[0], right[2]) || 1,
+      d = [(right[0] / c) * r, (right[2] / c) * r];
+    for (const k of [-1, 1])
+      line(
+        [
+          [k * d[0], 0, k * d[1]],
+          [k * d[0], rim, k * d[1]]
+        ],
+        2.4
+      );
+    return;
+  }
+  const corner = [
+    [-r, -r],
+    [r, -r],
+    [r, r],
+    [-r, r]
+  ];
+  for (const y of [0, sim.height, rim])
+    line(
+      [...corner, corner[0]].map(([x, z]) => [x, y, z]),
+      y === sim.height ? 1.6 : 2.8
+    );
+  for (const [x, z] of corner)
+    line(
+      [
+        [x, 0, z],
+        [x, rim, z]
+      ],
+      2.4
+    );
 }

@@ -160,4 +160,16 @@
     },
     'models/layered-refraction.js'
   );
+  M.helpers.near(
+    'layered-refraction',
+    { yaw: -0.14, pitch: 0.86 },
+    (p, sim) => {
+      const z = sim.segments.flatMap(q => [q.start[1], q.end[1]]),
+        middle = (Math.min(...z) + Math.max(...z)) / 2,
+        half = Math.max(1.5, (Math.max(...z) - Math.min(...z)) / 2 + 0.5),
+        pathZ = [middle - half, middle + half];
+      return { pathZ, bounds: { min: [-1.3, -0.4, pathZ[0] - 0.3], max: [4.3, 1.6, pathZ[1]] } };
+    },
+    '把第 1 層和第 4 層的折射率設成一樣：光離開時的方向和進來時的方向有什麼關係？中間兩層怎麼改都一樣嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

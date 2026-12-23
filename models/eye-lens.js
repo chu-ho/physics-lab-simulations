@@ -95,4 +95,10 @@
     'models/eye-lens.js'
   );
   M.defs.find(d => d.id === 'eye-lens').initialView = { yaw: Math.PI / 2, pitch: 0 };
+  M.helpers.near(
+    'eye-lens',
+    { yaw: Math.PI / 2, pitch: 0 },
+    null,
+    '凸透鏡、物體放在 1 m 處，把視角拉遠再拉近：右下圖中的像有沒有跟著你移動？你從鏡中看到的大小有沒有變？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

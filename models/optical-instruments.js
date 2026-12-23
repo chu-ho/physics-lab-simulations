@@ -212,4 +212,26 @@
     },
     'models/optical-instruments.js'
   );
+  M.helpers.near(
+    'optical-instruments',
+    { yaw: -0.18, pitch: 0.14 },
+    (p, sim) => {
+      const [lo, hi] = [sim.bounds.min, sim.bounds.max],
+        middle = (lo[0] + hi[0]) / 2,
+        rim = Math.max(...sim.elements.map(e => e.radius * sim.S)),
+        boardY = sim.cy + Math.max(rim, 0.6) + 0.75,
+        boardW = Math.max(5.4, 0.36 * (hi[0] - lo[0]));
+      return {
+        clip: sim.bounds,
+        boardX: middle - boardW / 2,
+        boardY,
+        boardW,
+        bounds: {
+          min: [Math.min(lo[0], middle - 0.52 * boardW), Math.max(0, sim.cy - Math.max(rim, 1.2) - 0.8), -0.6],
+          max: [Math.max(hi[0], middle + 0.52 * boardW), boardY + 0.5 * boardW, 0.6]
+        }
+      };
+    },
+    '拖動兩鏡間距的拉桿，讓紅色的出射光變平行：這時「兩片間距」和「兩個 f 相加」兩條長條一樣長嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

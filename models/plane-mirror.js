@@ -64,4 +64,28 @@
     },
     'models/plane-mirror.js'
   );
+  M.helpers.near(
+    'plane-mirror',
+    { yaw: -0.5, pitch: 0.36 },
+    (p, sim) => {
+      const front = sim.bounds.max[2] + 0.1;
+      return {
+        rulerZ: front,
+        dragHandles: [
+          {
+            hit: [p.objectX, 1, 0],
+            plane: { point: [0, 1, 0], normal: [0, 1, 0] },
+            toParams: q => ({ objectX: q[0] })
+          },
+          {
+            hit: [p.eyeX, 1.4, p.eyeZ],
+            plane: { point: [0, 1.4, 0], normal: [0, 1, 0] },
+            toParams: q => ({ eyeX: q[0], eyeZ: q[2] })
+          }
+        ],
+        bounds: { min: [...sim.bounds.min], max: [sim.bounds.max[0], 4.8, front + 0.9] }
+      };
+    },
+    '拖曳人往旁邊走，直到有一個像看不到：這時眼睛到那個像的虛線，是穿過鏡面，還是從鏡框外面通過？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

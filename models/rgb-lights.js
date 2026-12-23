@@ -75,4 +75,10 @@
     'models/rgb-lights.js'
   );
   M.defs.find(d => d.id === 'rgb-lights').initialView = { yaw: 0, pitch: 0.06 };
+  M.helpers.near(
+    'rgb-lights',
+    { yaw: -0.12, pitch: 0.12 },
+    () => ({ bounds: { min: [-6, -1.7, -0.3], max: [6, 6, 1.6] } }),
+    '只留青色和黃色濾片（洋紅擋 0%）：兩片重疊處剩下哪一種光？用右下圖的剩餘光量說明原因。'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

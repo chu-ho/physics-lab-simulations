@@ -135,4 +135,35 @@
   );
   M.defs.find(d => d.id === 'optical-grating').defaultPlotMode = 'position';
   M.defs.find(d => d.id === 'optical-grating').initialView = { yaw: 0, pitch: 1.15 };
+  M.helpers.near(
+    'optical-grating',
+    { yaw: 0, pitch: 0.82 },
+    (p, sim) => {
+      const n = sim.branches[0].n,
+        middle = (Math.atan2(n[2], n[0]) * 180) / Math.PI + (p.mode ? 180 : 0),
+        curveFrom = middle - 90 > 90 ? middle - 450 : middle - 90,
+        deg = o => (Math.atan2(o.direction[2], o.direction[0]) * 180) / Math.PI,
+        wrap = a => curveFrom + ((((a - curveFrom) % 360) + 360) % 360);
+      return {
+        curveFrom,
+        curves: sim.wavelengths.map((w, i) =>
+          [
+            ...Array.from({ length: 721 }, (_, j) => curveFrom + j / 4),
+            ...sim.branches[i].orders.map(o => wrap(deg(o)))
+          ]
+            .sort((a, b) => a - b)
+            .map(a => [a, M.GratingOptics.response(p, a, w).intensity])
+        ),
+        dragHandles: [
+          {
+            hit: [9 * Math.cos((p.probe * Math.PI) / 180), 0.2, 9 * Math.sin((p.probe * Math.PI) / 180)],
+            plane: { point: [0, 0.2, 0], normal: [0, 1, 0] },
+            toParams: q => ({ probe: (Math.atan2(q[2], q[0]) * 180) / Math.PI })
+          }
+        ],
+        bounds: { min: [-10.2, -0.5, -11.8], max: [10.2, 3, 10.2] }
+      };
+    },
+    '縫數由 5 加到 40：圖上的尖峰變胖還是變瘦？尖峰的位置有沒有移動？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

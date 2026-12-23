@@ -124,4 +124,22 @@
     'models/optical-parallax.js'
   );
   M.defs.find(d => d.id === 'optical-parallax').defaultPlotMode = 'position';
+  M.helpers.near(
+    'optical-parallax',
+    { yaw: -0.3, pitch: 0.34 },
+    (p, sim) => ({
+      clip: sim.bounds,
+      dragHandles: p.eyeView
+        ? []
+        : [
+            {
+              hit: [sim.sign * sim.marker, sim.cy, 0],
+              plane: { point: [0, sim.cy, 0], normal: [0, 1, 0] },
+              toParams: q => ({ marker: sim.sign * q[0], align: 0 })
+            }
+          ],
+      bounds: { min: [sim.bounds.min[0], 0, -2], max: [sim.bounds.max[0], 2 * sim.cy + 2.3, 2] }
+    }),
+    '拖曳標示棒到像的後方，再拖到前方：眼睛往右移時，棒相對於像分別往哪邊跑？兩種情形的方向相同嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

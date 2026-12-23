@@ -223,4 +223,14 @@
     'models/dancing-image.js'
   );
   M.defs.find(d => d.id === 'dancing-image').defaultPlotMode = 'position';
+  M.helpers.near(
+    'dancing-image',
+    { yaw: -0.14, pitch: 0.12 },
+    (p, sim) => ({
+      clip: sim.bounds,
+      boardX: (sim.bounds.min[0] + sim.bounds.max[0]) / 2 - 3.5,
+      bounds: { min: [sim.bounds.min[0], 0.2, -0.5], max: [sim.bounds.max[0], 10, 0.5] }
+    }),
+    '把物體設成等速、朝透鏡移動，讓它通過焦點：圖上紫線在哪一刻斷開？斷開前後，像在透鏡的哪一側、正立還是倒立？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

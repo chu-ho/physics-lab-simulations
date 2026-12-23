@@ -125,4 +125,17 @@
     'models/fresnel.js'
   );
   M.defs.find(d => d.id === 'fresnel').defaultPlotMode = 'position';
+  M.helpers.near(
+    'fresnel',
+    { yaw: -0.3, pitch: 0.5 },
+    (p, sim) => {
+      const curve = f => Array.from({ length: 91 }, (_, i) => [i, f(Math.min(89.9, i))]);
+      return {
+        curveS: curve(a => 100 * M.Fresnel.calculate(p.n1, p.n2, a).Rs),
+        curveP: curve(a => 100 * M.Fresnel.calculate(p.n1, p.n2, a).Rp),
+        bounds: { min: [-3.4, 0, -3.4], max: [3.4, 5.6, 3.4] }
+      };
+    },
+    '偏振選 p，慢慢加大入射角到圖上「p 光不反射」的虛線：反射那道光還在嗎？改成 s 偏振再看同一個角度。'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

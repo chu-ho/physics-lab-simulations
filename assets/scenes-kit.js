@@ -880,3 +880,155 @@ function kitHeat(f) {
       .join('')
   );
 }
+
+// ── 光學器材 ──
+// 淡化顯示：鏡中的虛像、對照用的位置。
+function kitGhost(center, alpha, fn) {
+  const before = primitives.length;
+  kitGroup(center, fn);
+  const item = primitives.at(-1);
+  if (primitives.length === before || item.depth < scale * 1e-4) return;
+  const paint = item.paint;
+  item.paint = () => {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    paint();
+    ctx.restore();
+  };
+}
+// 蠟燭：base 為底部中心，h 為火焰頂端的高度，負值為倒立的像；ghost 時畫成淡色的像。
+function kitCandle(base, h, { ghost = false, width = 0.11, color = '#c8543f' } = {}) {
+  const [x, y, z] = base,
+    k = Math.abs(h),
+    r = k * width,
+    draw = () => {
+      kitCylinder([x, y, z], [x, y + 0.66 * h, z], r, color, { sides: 14 });
+      segment([x, y + 0.66 * h, z], [x, y + 0.74 * h, z], '#3b3f42', 1.6);
+      sphere([x, y + 0.82 * h, z], 0.09 * k, '#f09a35');
+      sphere([x, y + 0.92 * h, z], 0.055 * k, '#f6cf5c');
+    };
+  if (k < 1e-4) return;
+  if (ghost) kitGhost([x, y + h / 2, z], 0.5, draw);
+  else kitGroup([x, y + h / 2, z], draw);
+}
+// 眼睛：look 為注視方向。
+function kitEye(c, look, r = 0.2, color = '#3f7fb5') {
+  const n = norm(look),
+    u = norm(cross(n, Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])),
+    v = cross(n, u),
+    disc = (d, R, fill) =>
+      polygon(
+        Array.from({ length: 16 }, (_, i) =>
+          c.map((x, j) => x + d * n[j] + R * (u[j] * Math.cos((i * TAU) / 16) + v[j] * Math.sin((i * TAU) / 16)))
+        ),
+        fill,
+        fill
+      );
+  kitGroup(
+    c,
+    () => {
+      sphere(c, r, '#f4f1ea');
+      if (dot(n, vector(eye, c)) > r) {
+        disc(r * 0.84, r * 0.54, color);
+        disc(r * 0.95, r * 0.28, '#1d2529');
+      }
+    },
+    true
+  );
+}
+// 薄透鏡：光軸沿 x，bulge 為中央單側厚度，負值為凹透鏡；down 給到光具座的支桿底端。
+function kitLens(c, R, bulge, { down = null, color = '150,200,214', rim = '#5f93a0' } = {}) {
+  const [x, y, z] = c,
+    side = (s, q) => s * (bulge >= 0 ? bulge * (1 - q * q) : -bulge * (0.25 + q * q)),
+    circle = (dx, q) =>
+      Array.from({ length: 28 }, (_, i) => [
+        x + dx,
+        y + R * q * Math.sin((i * TAU) / 28),
+        z + R * q * Math.cos((i * TAU) / 28)
+      ]);
+  if (down !== null) kitPost(x, down, y - R, z);
+  for (const s of [-1, 1])
+    for (const q of [1, 0.8, 0.5]) polygon(circle(side(s, q), q), 'rgba(' + color + ',.15)', 'rgba(' + color + ',.55)');
+  for (const s of [-1, 1]) kitLine([...circle(side(s, 1), 1), circle(side(s, 1), 1)[0]], rim, 2.4);
+}
+// 光具座上的支桿與滑座：由 y0 到 y1。
+function kitPost(x, y0, y1, z = 0) {
+  if (y1 - y0 < 0.02) return;
+  kitGroup([x, (y0 + y1) / 2, z], () => {
+    kitBlock(kitFrame([x, y0, z]), [-0.16, 0.16], [0, 0.12], [-0.2, 0.2], kitPalette.dark);
+    kitCylinder([x, y0 + 0.1, z], [x, y1, z], 0.035, kitPalette.steel, { sides: 8 });
+  });
+}
+// 光具座：頂面在 y，前緣附刻度（以 x = 0 為零點）。
+function kitBench([x0, x1], y, step = 1, { every = 1, width = 0.7, unit = 'm', show = Math.abs } = {}) {
+  const at = kitFrame([0, 0, 0]);
+  for (const x of [x0 + 0.4, x1 - 0.4])
+    if (y > 0.35) kitBlock(at, [x - 0.12, x + 0.12], [0, y - 0.15], [-width / 2, width / 2], kitPalette.dark);
+  kitBlock(at, [x0, x1], [y - 0.15, y], [-width / 2, width / 2], '#7f9097');
+  kitFlush();
+  kitRuler([0, y + 0.01, width * 0.1], 'x', x0, x1, step, { width: width * 0.38, every, unit, show });
+  kitFlush();
+}
+// 光源箱：出光口在 origin，朝區域座標 +x。
+function kitSource(origin, { yaw = 0, tilt = 0, size = 1, height = 0.4, color = '#4b5d66', beam = '#f3d27a' } = {}) {
+  const at = kitFrame(origin, { yaw, tilt });
+  kitGroup(at(-0.5 * size, 0, 0), () => {
+    kitBlock(at, [-size, -0.06 * size], [-height, height], [-0.35 * size, 0.35 * size], color);
+    kitBlock(at, [-0.06 * size, 0], [-0.86 * height, 0.86 * height], [-0.24 * size, 0.24 * size], beam);
+  });
+}
+// 沿折線行進的光；at 為亮點走過的比例（0–1）；color 為 null 時只畫亮點。
+function kitRay(pts, color, { width = 2, dashed = false, at = null, r = 0.06 } = {}) {
+  const len = pts.slice(1).map((q, i) => Math.hypot(...vector(q, pts[i])));
+  if (color) for (let i = 1; i < pts.length; i++) segment(pts[i - 1], pts[i], color, width, dashed);
+  if (at === null) return;
+  let left = at * len.reduce((a, b) => a + b, 0),
+    i = 0;
+  while (i < len.length - 1 && left > len[i]) left -= len[i++];
+  const f = len[i] > 0 ? Math.min(1, left / len[i]) : 0;
+  sphere(
+    pts[i].map((v, j) => v + (pts[i + 1][j] - v) * f),
+    r,
+    '#f4c64e'
+  );
+}
+// 貼在畫面右下角的平面小圖（不隨視角旋轉）；draw 收到 (0–1, 0–1) → 像素座標、寬、高。
+function kitInset(title, draw, { width = 300, ratio = 0.5 } = {}) {
+  const b = sceneBounds(),
+    w = Math.min(width, W * 0.5),
+    h = w * ratio,
+    x = W - w - 14,
+    y = b.bottom - h - 8;
+  ctx.save();
+  ctx.fillStyle = 'rgba(251,252,248,.93)';
+  ctx.strokeStyle = '#75868c';
+  ctx.lineWidth = 2;
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeRect(x, y, w, h);
+  ctx.fillStyle = '#24424d';
+  ctx.font = '600 ' + (W < 600 ? 10 : 12) + 'px system-ui';
+  ctx.textAlign = 'left';
+  ctx.fillText(title, x + 8, y + 16);
+  draw((u, v) => [x + u * w, y + (1 - v) * h], w, h);
+  ctx.restore();
+}
+// 平面小圖用的折線。
+function kitStroke(pts, color, width = 1.5, dashed = false) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.setLineDash(dashed ? [4, 4] : []);
+  ctx.beginPath();
+  pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+// 像屏下緣的橫向刻度：at(u) 把 −1～1 對到屏上位置，span 為半寬代表的長度。
+function kitScreenScale(at, span, unit = 'mm') {
+  const step = span > 25 ? 10 : span > 12 ? 5 : span > 6 ? 2 : 1,
+    drop = ([x, y, z], d) => [x, y - d, z];
+  kitLine([at(-1), at(1)], '#33464f', 2);
+  for (let v = -Math.floor(span / step) * step; v <= span + 1e-9; v += step) {
+    segment(at(v / span), drop(at(v / span), 0.16), '#33464f', 1.6);
+    label(drop(at(v / span), 0.42), v + (v + step > span ? ' ' + unit : ''), '#33464f', 10, true);
+  }
+}

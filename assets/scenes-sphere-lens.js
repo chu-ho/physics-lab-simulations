@@ -91,23 +91,123 @@ function drawSphereLens(s) {
     sphereRasterKey = key;
   }
   ctx.drawImage(sphereRaster, 0, 0, W, H);
-  ctx.font = '12px system-ui';
+  if (!p.mode) {
+    // 球座與刻度尺
+    kitRuler([0, 0.01, sim.radius + 0.4], 'x', -1.5, 1.5, 0.5, { width: 0.3, every: 1, show: Math.abs });
+    label([0, sim.center[1] + sim.radius + 0.25, 0], '玻璃球 n＝' + p.n.toFixed(2), '#24424d', 13);
+    drawSphereRays(p.n);
+  } else drawInnerView(s, p);
+}
+// 平行光穿過球的剖面：每條光在兩個球面各折一次，近軸光會聚在離球心 nR／2(n−1) 處。
+function drawSphereRays(n) {
+  const w = 4.6,
+    h = 2.9,
+    bend = (d, normal, eta) => {
+      const c = -(d[0] * normal[0] + d[1] * normal[1]),
+        k = 1 - eta * eta * (1 - c * c);
+      return k < 0 ? null : d.map((v, i) => eta * v + (eta * c - Math.sqrt(k)) * normal[i]);
+    };
+  kitBoard([1.95, 0.35, 0], w, h, '平行光穿過這顆球會怎樣？', at => {
+    // 球心在板上 (0.27, 0.55)，半徑佔寬度 0.17
+    const u = 0.17,
+      P = (x, y) => at(0.27 + u * x, 0.55 + ((u * w) / h) * y),
+      end = 4.1;
+    kitLine([P(-1.5, 0), P(end, 0)], '#93a4a8', 1.2, true);
+    polygon(
+      Array.from({ length: 36 }, (_, i) => P(Math.cos((i * TAU) / 36), Math.sin((i * TAU) / 36))),
+      'rgba(150,205,220,.45)',
+      '#4f94a5'
+    );
+    for (const y of [-0.8, -0.55, -0.3, 0.3, 0.55, 0.8]) {
+      const a = [-Math.sqrt(1 - y * y), y],
+        d = bend([1, 0], a, 1 / n),
+        reach = -2 * (a[0] * d[0] + a[1] * d[1]),
+        b = a.map((v, i) => v + reach * d[i]),
+        out = bend(
+          d,
+          b.map(v => -v),
+          n
+        ),
+        pts = [[-1.5, y], a, b];
+      if (out) {
+        let k = (end - b[0]) / out[0];
+        if (out[1]) k = Math.min(k, ((out[1] > 0 ? 1.35 : -1.35) - b[1]) / out[1]);
+        pts.push(b.map((v, i) => v + k * out[i]));
+      }
+      kitLine(
+        pts.map(q => P(...q)),
+        Math.abs(y) > 0.7 ? '#c8543f' : Math.abs(y) > 0.4 ? '#d99a1e' : '#3f9270',
+        1.9
+      );
+    }
+    const focus = n > 1 ? n / (2 * (n - 1)) : Infinity;
+    if (focus < end) kitDot(P(focus, 0), 0.05, '#24424d');
+    label(
+      at(0.5, 0.02),
+      n === 1
+        ? 'n＝1：光直直穿過，球像不存在'
+        : '焦點離球心 ' + focus.toFixed(2) + ' 個半徑' + (focus < 1 ? '（在球內）' : ''),
+      '#24424d',
+      12
+    );
+  });
+}
+// 由球內往外看：旁邊用剖面圖說明最斜的光能不能出去。
+function drawInnerView(s, p) {
+  ctx.font = '600 13px system-ui';
   ctx.textAlign = 'left';
   ctx.strokeStyle = '#edf3e9';
   ctx.lineWidth = 3;
-  const message = p.mode ? '內看外 · 深色為未連接球外的全反射方向' : '外看內 · 球面折射外觀 · n=' + p.n.toFixed(2),
-    textY = sceneBounds().top + 18;
-  ctx.strokeText(message, W <= 580 ? 64 : 20, textY);
-  ctx.fillStyle = '#496c76';
-  ctx.fillText(message, W <= 580 ? 64 : 20, textY);
-  if (p.math) {
-    ctx.fillStyle = '#edf3e9e6';
-    ctx.fillRect(15, 175, 240, 80);
-    ctx.fillStyle = '#486a74';
-    ctx.font = '12px system-ui';
-    ctx.textAlign = 'left';
-    ctx.fillText('內視 r/R=' + p.viewer + '% · n=' + p.n.toFixed(2), 25, 195);
-    ctx.fillText('最大入射 ' + s.maxIncidence.toFixed(1) + '° · 臨界 ' + s.criticalAngle.toFixed(1) + '°', 25, 218);
-    ctx.fillText('全立體角首界面TIR ' + s.tirFraction.toFixed(1) + '%', 25, 241);
-  }
+  const x = W <= 580 ? 64 : 20,
+    y = sceneBounds().top + 18,
+    text = '從玻璃球裡往外看：深色是光出不來的方向（全反射）';
+  ctx.strokeText(text, x, y);
+  ctx.fillStyle = '#24424d';
+  ctx.fillText(text, x, y);
+  kitInset(
+    '現在站的位置',
+    (at, w, h) => {
+      const [cx, cy] = at(0.24, 0.42),
+        r = 0.34 * h,
+        q = (p.viewer / 100) * r,
+        ok = s.maxIncidence <= s.criticalAngle;
+      ctx.fillStyle = 'rgba(150,205,220,.45)';
+      ctx.strokeStyle = '#4f94a5';
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, TAU);
+      ctx.fill();
+      ctx.stroke();
+      kitStroke(
+        [
+          [cx + q, cy],
+          [cx + q, cy - Math.sqrt(r * r - q * q)]
+        ],
+        ok ? '#3f9270' : '#c8543f',
+        2
+      );
+      kitStroke(
+        [
+          [cx, cy],
+          [cx + q, cy - Math.sqrt(r * r - q * q)]
+        ],
+        '#7d8d91',
+        1,
+        true
+      );
+      ctx.fillStyle = '#24424d';
+      ctx.beginPath();
+      ctx.arc(cx + q, cy, 4, 0, TAU);
+      ctx.fill();
+      ctx.font = '600 ' + (W < 600 ? 10 : 12) + 'px system-ui';
+      const line = (v, words, color) => {
+        ctx.fillStyle = color;
+        ctx.fillText(words, at(0.46, v)[0], at(0.46, v)[1]);
+      };
+      line(0.66, '最斜的光 ' + s.maxIncidence.toFixed(1) + '°', '#24424d');
+      line(0.48, '臨界角 ' + s.criticalAngle.toFixed(1) + '°', '#24424d');
+      line(0.28, ok ? '每個方向都看得出去' : '有些方向全反射', ok ? '#2f7a5a' : '#a8402f');
+      if (p.math) line(0.1, '全反射佔 ' + s.tirFraction.toFixed(1) + '% 的方向', '#24424d');
+    },
+    { width: 320, ratio: 0.46 }
+  );
 }

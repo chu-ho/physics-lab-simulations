@@ -117,4 +117,19 @@
     }
   );
   M.optics = { sinc };
+  M.helpers.near(
+    'double-slit',
+    { yaw: -0.62, pitch: 0.2 },
+    (p, sim) => ({
+      brightCurve: Array.from({ length: 321 }, (_, i) => {
+        const v = p.span * (i / 160 - 1);
+        return [v, sim.intensity(v * 0.001)];
+      }),
+      bounds: {
+        min: [sim.bounds.min[0], Math.min(0, sim.bounds.min[1]), -4.2],
+        max: [sim.bounds.max[0], 11.4, sim.bounds.max[2]]
+      }
+    }),
+    '看圖下方的路程差：白線掃過亮紋時，兩縫路程差接近幾個波長？掃過暗紋時呢？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

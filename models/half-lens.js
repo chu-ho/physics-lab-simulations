@@ -140,4 +140,31 @@
     },
     'models/half-lens.js'
   );
+  M.helpers.near(
+    'half-lens',
+    { yaw: -0.72, pitch: 0.2 },
+    (p, sim) => {
+      const tall = Math.max(sim.half, sim.R),
+        boardW = Math.max(2.9, 0.5 * (sim.u + sim.screenX)),
+        boardX = (sim.screenX - sim.u - boardW) / 2,
+        boardY = sim.cy + tall + 0.75;
+      return {
+        boardX,
+        boardY,
+        boardW,
+        dragHandles: [
+          {
+            hit: [-0.25, sim.cy + sim.R * sim.cut, 0],
+            plane: { point: [-0.25, 0, 0], normal: [1, 0, 0] },
+            toParams: q => ({ cover: (50 * (sim.cy + sim.R - q[1])) / sim.R })
+          }
+        ],
+        bounds: {
+          min: [-sim.u - 0.4, 0, -Math.max(sim.half, sim.R)],
+          max: [Math.max(sim.screenX, boardX + boardW), boardY + 0.62 * boardW, Math.max(sim.half, sim.R)]
+        }
+      };
+    },
+    '先顯示抽樣光線，再把遮光板往下拉：還有光線從透鏡下半部到達像的頂端嗎？這能說明為什麼像不會缺一半嗎？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

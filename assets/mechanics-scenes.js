@@ -732,53 +732,9 @@ function apparatus(s) {
     case 'bicycle':
       drawBicycleRide(s);
       break;
-    case 'double-slit': {
-      const color = spectralColor(p.lambda).map(c => Math.round(c * 255)),
-        beam = 'rgb(' + color.join(',') + ')',
-        gap = p.d * 0.004,
-        a = p.a * 0.004,
-        h = p.b * 0.004,
-        beta = (p.rotation * Math.PI) / 180,
-        sin = Math.sin(beta),
-        cos = Math.cos(beta),
-        tilt = (p.laserAngle * Math.PI) / 180,
-        yaw = (p.screenYaw * Math.PI) / 180,
-        sp = (u, v) => [simulation.screenX + u * Math.sin(yaw), v, u * Math.cos(yaw)],
-        ap = (u, v, x = -2) => [x, 4 + u * sin + v * cos, u * cos - v * sin],
-        holes = [
-          [-gap / 2 - a / 2, -gap / 2 + a / 2],
-          [gap / 2 - a / 2, gap / 2 + a / 2]
-        ],
-        rect = (u0, u1, v0, v1, fill = '#425965', x = -2) =>
-          polygon([ap(u0, v0, x), ap(u0, v1, x), ap(u1, v1, x), ap(u1, v0, x)], fill, '#29444c');
-      rect(-4, holes[0][0], -3, 3);
-      rect(holes[0][1], holes[1][0], -3, 3);
-      rect(holes[1][1], 4, -3, 3);
-      for (const [z0, z1] of holes) {
-        rect(z0, z1, -3, -h / 2);
-        rect(z0, z1, h / 2, 3);
-      }
-      if (p.medium) {
-        rect(holes[0][0], holes[0][1], -h / 2, h / 2, '#b5b0d4bb', -1.97);
-        rect(holes[1][0], holes[1][1], -h / 2, h / 2, '#9dd4c3bb', -1.97);
-        label(
-          ap(0, h / 2 + 0.5),
-          '兩片相位差 Δφ=' + ((simulation.platePhase * 180) / Math.PI).toFixed(1) + '°',
-          '#72a99a',
-          10
-        );
-      }
-      box([-6, 4, -4 * Math.tan(tilt)], [1, 0.5, 0.5]);
-      segment([-5.5, 4, -3.5 * Math.tan(tilt)], [-2, 4, 0], beam, 3);
-      texturedScreen(opticsTexture(), sp(-4, 7), 8, 6, [Math.sin(yaw), 0, Math.cos(yaw)]);
-      for (const u of [-gap / 2, gap / 2]) segment(ap(u, 0, -1.99), sp((s.probe_mm / p.span) * 4, 4), beam, 1, true);
-      segment(sp((s.probe_mm / p.span) * 4, 1), sp((s.probe_mm / p.span) * 4, 7), '#ffffff90', 1);
-      label(ap(0, 3.6), '雙狹縫 · 面內旋轉 ' + p.rotation + '°');
-      label([simulation.screenX, 7.4, 0], '屏距 ' + p.L.toFixed(1) + ' m · λ ' + p.lambda + ' nm');
-      label([-5.5, 5, 0], '入射傾角 ' + p.laserAngle.toFixed(2) + '°', '#628e9a', 10);
-      label([simulation.screenX, 1, 0], '掃描 ' + s.probe_mm.toFixed(2) + ' mm', '#355461', 11);
+    case 'double-slit':
+      drawDoubleSlit(s);
       break;
-    }
     case 'two-carts':
       drawPursuitRoad(s);
       break;

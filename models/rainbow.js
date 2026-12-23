@@ -151,4 +151,20 @@
     },
     'models/rainbow.js'
   );
+  M.helpers.near(
+    'rainbow',
+    { yaw: 0.95, pitch: 0.12 },
+    (p, sim) => ({
+      hideFloor: true,
+      bounds: p.view
+        ? { min: [sim.bounds.min[0], sim.bounds.min[1] - 1.5, -8], max: sim.bounds.max }
+        : {
+            get min() {
+              return [-11, p.cliff ? -8 : -3, -17];
+            },
+            max: sim.bounds.max
+          }
+    }),
+    '切到單水滴，慢慢移動光打中的位置，看小圖的紅點：在哪一段，移動很多但離開的角度幾乎不變？這和天空那個角度特別亮有什麼關係？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

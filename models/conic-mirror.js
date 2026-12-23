@@ -168,4 +168,35 @@
     },
     'models/conic-mirror.js'
   );
+  M.helpers.near(
+    'conic-mirror',
+    { yaw: -0.2, pitch: 0.12 },
+    (p, sim) => {
+      const boardX = sim.bounds.max[0] + 0.15 * p.size,
+        boardW = 1.55 * p.size,
+        cy = sim.height / 2,
+        boardY = cy - 0.5 * p.size;
+      return {
+        clip: sim.bounds,
+        crossings: sim.rays.filter(q => Number.isFinite(q.axis)).map(q => [q.hit[1], q.axis]),
+        boardX,
+        boardY,
+        boardW,
+        dragHandles: sim.parallel
+          ? []
+          : [
+              {
+                hit: [sim.source[0], cy + sim.source[1], 0],
+                plane: { point: [0, 0, 0], normal: [0, 0, 1] },
+                toParams: q => ({ offsetX: (q[0] - sim.sourceFocus) / p.size, offsetY: (q[1] - cy) / p.size })
+              }
+            ],
+        bounds: {
+          min: [sim.bounds.min[0], Math.min(0, sim.bounds.min[1]), -0.3],
+          max: [boardX + boardW + 0.1, Math.max(sim.height, boardY + 0.75 * boardW), 0.3]
+        }
+      };
+    },
+    '光源設成平行光，鏡形切到球面：右圖兩端（照在鏡面邊緣的光）越過主軸的位置，比中間的光更靠近鏡面還是更遠？'
+  );
 })(typeof module !== 'undefined' && module.exports ? require('../mechanics-models.js') : globalThis.Mechanics);

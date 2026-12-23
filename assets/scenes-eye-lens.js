@@ -1,7 +1,17 @@
 'use strict';
 let eyeLensRaster = null,
-  eyeLensKey = '';
+  eyeLensKey = '',
+  eyeLensSide = false;
+// 透鏡要從另一側透過去看，面鏡要站在物體這一側看：切換元件時把視角轉到看得到像的那一側。
 function drawEyeLens(s) {
+  if (eyeLensSide !== simulation.mirror) {
+    eyeLensSide = simulation.mirror;
+    if (eyeLensSide === eye[0] > 0) {
+      camera.yaw = -camera.yaw;
+      render();
+      return;
+    }
+  }
   const sim = simulation,
     p = params,
     G = Mechanics.ThinOptics,
@@ -81,33 +91,78 @@ function drawEyeLens(s) {
     eyeLensKey = key;
   }
   ctx.drawImage(eyeLensRaster, 0, 0, W, H);
-  const text =
-      ['凸透鏡', '凹透鏡', '透明薄板', '凹面鏡', '凸面鏡', '平面鏡'][p.kind] +
-      ' · ' +
-      (sim.image
-        ? (sim.image.real ? '實像' : '虛像') + ' m=' + sim.image.magnification.toFixed(2)
-        : '平行出射：像在無限遠'),
-    textY = sceneBounds().top + 18;
-  ctx.font = '12px system-ui';
-  ctx.textAlign = 'left';
-  ctx.strokeStyle = '#edf3e9';
-  ctx.lineWidth = 3;
-  ctx.strokeText(text, W <= 580 ? 64 : 20, textY);
-  ctx.fillStyle = '#4f727c';
-  ctx.fillText(text, W <= 580 ? 64 : 20, textY);
-  if (sim.mirror && eye[0] > 0) ctx.fillText('目前在鏡背面；請轉到物體側或按立體視角。', 20, textY + 22);
-  if (p.ghost && sim.image) {
-    const im = sim.image,
-      b = sim.bounds;
-    if (im.x >= b.min[0] && im.x <= b.max[0] && im.y >= b.min[1] && im.y <= b.max[1]) {
+  const im = sim.image,
+    names = ['凸透鏡', '凹透鏡', '透明板', '凹面鏡', '凸面鏡', '平面鏡'],
+    behind = sim.mirror && eye[0] > 0;
+  kitPost(0, 0, 2 - p.aperture);
+  // 側面圖：眼睛看到的方向，就是由像（不是由物）發出的光。
+  kitInset(
+    '側面看：' + names[p.kind],
+    (at, w) => {
+      const far = Math.max(4, p.u + 0.6, Math.min(9, Math.abs(eye[0]))),
+        k = (0.44 * w) / far,
+        [cx, cy] = at(0.5, 0.46),
+        P = (x, y) => [cx + k * x, cy - k * y],
+        clampX = x => Math.max(-far, Math.min(far, x)),
+        half = 0.6 * p.size,
+        bar = (x, y, color, dashed) => {
+          kitStroke([P(x, -y), P(x, y)], color, 3, dashed);
+          const g = Math.sign(y) * Math.min(5, k * Math.abs(y)),
+            q = P(x, y);
+          kitStroke([[q[0] - 4, q[1] + g], q, [q[0] + 4, q[1] + g]], color, 3);
+        },
+        word = (x, y, text, color) => {
+          ctx.fillStyle = color;
+          ctx.textAlign = 'center';
+          ctx.fillText(text, ...P(x, y));
+        };
+      ctx.font = '600 ' + (W < 600 ? 9 : 11) + 'px system-ui';
+      kitStroke([P(-far, 0), P(far, 0)], '#a9b7ba', 1);
+      kitStroke([P(0, -p.aperture), P(0, p.aperture)], sim.mirror ? '#4f7884' : '#5f93a0', 4);
+      bar(sim.objectX, half, '#c98a1e');
+      const base = Math.min(-0.5 - half, -0.9);
+      word(sim.objectX, base, '物', '#8a5a10');
+      if (im && Math.abs(im.x) <= far && Math.abs(half * im.magnification) < 0.4 * far) {
+        bar(im.x, half * im.magnification, '#8f4f8f', true);
+        word(im.x, base - 0.28 * (Math.abs(im.x - sim.objectX) < 1), im.real ? '實像' : '虛像', '#7a3f7a');
+      }
+      const e = P(clampX(eye[0]), 0);
+      ctx.fillStyle = '#f4f1ea';
+      ctx.strokeStyle = '#33464f';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(e[0], e[1], 6, 0, TAU);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#3f7fb5';
+      ctx.beginPath();
+      ctx.arc(e[0] - 3 * Math.sign(eye[0] || 1), e[1], 2.6, 0, TAU);
+      ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#24424d';
+      ctx.fillText(
+        im
+          ? '像是物的 ' + im.magnification.toFixed(2) + ' 倍（' + (im.magnification < 0 ? '倒立' : '正立') + '）'
+          : '出射光平行：像在無限遠',
+        ...at(0.03, 0.06)
+      );
+    },
+    { width: 340, ratio: 0.52 }
+  );
+  if (behind) {
+    ctx.font = '600 13px system-ui';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#a8402f';
+    ctx.fillText('現在站在鏡子背面，請轉到物體那一側', W <= 580 ? 64 : 20, sceneBounds().top + 18);
+  }
+  if (p.ghost && im) {
+    const b = sim.bounds;
+    if (im.x >= b.min[0] && im.x <= b.max[0] && im.y >= b.min[1] && im.y <= b.max[1])
       arrow(
         [im.x, 2 - 0.6 * p.size * im.magnification, 0],
         [im.x, 2 + 0.6 * p.size * im.magnification, 0],
-        '#a87598',
-        '構圖像'
+        '#8f4f8f',
+        '像的位置'
       );
-    } else {
-      ctx.fillText('構圖像超出觀察窗：x=' + im.x.toFixed(2) + ' m', 20, textY + 44);
-    }
   }
 }

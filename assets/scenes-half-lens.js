@@ -1,72 +1,86 @@
 'use strict';
+// 每個物點的光都通過整片透鏡：遮掉一半鏡面，屏上每個像點仍在，只是光少一半。
 function drawHalfLens(s) {
   const sim = simulation,
     p = params,
     R = sim.R,
     cy = sim.cy,
-    colors = ['#c99d53', '#688eb1', '#a47791'];
-  segment([-sim.u, cy, 0], [sim.screenX, cy, 0], '#75959b', 1, true);
-  ring([0, cy, 0], R, 'yz', '#73a2aa', 3);
-  if (p.cover > 0) {
-    const angle = Math.acos(sim.cut),
-      points = [];
-    for (let j = 0; j <= 80; j++) {
-      const a = -angle + (2 * angle * j) / 80;
-      points.push([-0.02, cy + R * Math.cos(a), R * Math.sin(a)]);
-    }
-    polygon(points, '#747f84');
-  }
-  for (const [id, o] of sim.objects.entries()) {
-    const col =
+    bench = 0.02,
+    hex = c =>
       '#' +
-      o.color
+      c
         .map(x =>
           Math.round(x * 255)
             .toString(16)
             .padStart(2, '0')
         )
         .join('');
-    sphere([-sim.u, cy + o.y, o.z], 0.055, col);
-    if (p.rays) {
-      const paths = sim.rays.filter(q => q.id === id),
-        skip = Math.max(1, Math.ceil(paths.length / 48));
-      for (let j = 0; j < paths.length; j += skip) {
-        const q = paths[j];
-        segment(q.object, q.hit, col, 1);
-        segment(q.hit, q.end, col, 1);
-      }
+  kitBench([-sim.u - 0.4, sim.screenX + 0.4], bench, 0.5, { every: 2, width: 0.6 });
+  segment([-sim.u, cy, 0], [sim.screenX, cy, 0], '#5d7a80', 1.2, true);
+  // 光源面板
+  kitPost(-sim.u, bench, cy - 0.75, 0);
+  polygon(
+    [
+      [-sim.u, cy - 0.75, -0.75],
+      [-sim.u, cy + 0.75, -0.75],
+      [-sim.u, cy + 0.75, 0.75],
+      [-sim.u, cy - 0.75, 0.75]
+    ],
+    'rgba(51,66,74,.3)',
+    '#33424a'
+  );
+  for (const [id, o] of sim.objects.entries()) {
+    const col = hex(o.color);
+    sphere([-sim.u, cy + o.y, o.z], 0.07, col);
+    if (!p.rays) continue;
+    const paths = sim.rays.filter(q => q.id === id),
+      skip = Math.max(1, Math.ceil(paths.length / 48));
+    for (let j = 0; j < paths.length; j += skip) {
+      segment(paths[j].object, paths[j].hit, col, 1);
+      segment(paths[j].hit, paths[j].end, col, 1);
     }
   }
-  const patches = [];
+  kitLens([0, cy, 0], R, 0.16, { down: bench });
+  if (p.cover > 0) {
+    // 由上往下插入的不透光板
+    const low = cy + R * sim.cut,
+      high = cy + R + 0.3;
+    kitGroup([-0.24, (low + high) / 2, 0], () =>
+      kitBlock(kitFrame([0, 0, 0]), [-0.28, -0.22], [low, high], [-R - 0.12, R + 0.12], '#59666c')
+    );
+    label([-0.25, high + 0.15, 0], '遮光板', '#33464f', 12);
+  }
+  const X = sim.screenX,
+    patches = [];
+  kitPost(X + 0.05, bench, cy - sim.half, 0);
   if (p.screen)
     patches.push({
       points: [
-        [sim.screenX, cy - sim.half, -sim.half],
-        [sim.screenX, cy + sim.half, -sim.half],
-        [sim.screenX, cy + sim.half, sim.half],
-        [sim.screenX, cy - sim.half, sim.half]
+        [X, cy - sim.half, -sim.half],
+        [X, cy + sim.half, -sim.half],
+        [X, cy + sim.half, sim.half],
+        [X, cy - sim.half, sim.half]
       ],
       color: '#18222a'
     });
   for (const bin of sim.bins) {
     const y = cy - sim.half + bin.iy * sim.pixelStep,
-      z = -sim.half + bin.iz * sim.pixelStep,
-      color =
-        'rgb(' +
-        bin.energy.map((e, j) => Math.round([24, 34, 42][j] + 210 * Math.min(1, e * p.exposure) ** 0.45)).join(',') +
-        ')';
+      z = -sim.half + bin.iz * sim.pixelStep;
     patches.push({
       points: [
-        [sim.screenX, y, z],
-        [sim.screenX, y + sim.pixelStep, z],
-        [sim.screenX, y + sim.pixelStep, z + sim.pixelStep],
-        [sim.screenX, y, z + sim.pixelStep]
+        [X, y, z],
+        [X, y + sim.pixelStep, z],
+        [X, y + sim.pixelStep, z + sim.pixelStep],
+        [X, y, z + sim.pixelStep]
       ],
-      color
+      color:
+        'rgb(' +
+        bin.energy.map((e, j) => Math.round([24, 34, 42][j] + 210 * Math.min(1, e * p.exposure) ** 0.45)).join(',') +
+        ')'
     });
   }
   const projected = patches.map(q => ({ ...q, points: q.points.map(project) })).filter(q => q.points.every(Boolean)),
-    center = project([sim.screenX, cy, 0]);
+    center = project([X, cy, 0]);
   if (center)
     primitives.push({
       depth: center.d,
@@ -81,19 +95,21 @@ function drawHalfLens(s) {
       }
     });
   label(
-    [0, cy + R + 0.45, 0],
-    '開孔 ' +
-      s.openPercent.toFixed(1) +
-      '% · ' +
-      (p.cover === 50 ? '遮半仍有完整像' : p.cover === 100 ? '全遮無光' : '每個物點仍用剩餘孔徑'),
-    '#ae8b51',
+    [X, cy + sim.half + 0.2, 0],
+    p.cover === 100 ? '沒有光到屏上' : p.screenRatio === 1 ? '像屏：像是完整的' : '像屏不在成像處：散成光斑',
+    '#24424d',
     12
   );
-  label(
-    [sim.screenX, cy + sim.half + 0.4, 0],
-    p.screenRatio === 1 ? '屏在成像平面：完整、光量改變' : '屏幕離焦：孔徑光斑',
-    '#889fa5',
-    11
-  );
-  label([-sim.u, cy + 1, 0], '物體取樣', '#b99254', 11);
+  label([-sim.u, cy + 0.95, 0], '發光物', '#24424d', 12);
+  const lit = new Set(sim.rays.map(q => q.id)).size,
+    all = sim.objects.length;
+  kitBars([sim.boardX, sim.boardY, 0], sim.boardW, 0.55 * sim.boardW, {
+    title: '遮住 ' + (100 - s.openPercent).toFixed(0) + '% 的鏡面以後',
+    max: 100,
+    rows: [
+      { name: '看得到的點', value: (100 * lit) / all, color: '#3f9270', text: lit + '／' + all },
+      { name: '屏上光量', value: s.openPercent, color: '#d99a1e', text: s.openPercent.toFixed(0) + '%' }
+    ],
+    caption: '像的大小：物的 ' + Math.abs(s.magnification).toFixed(2) + ' 倍'
+  });
 }
