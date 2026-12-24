@@ -285,6 +285,14 @@ document.addEventListener('visibilitychange', () => {
     updateUI();
   }
 });
+function downloadCSV(name, rows) {
+  const url = URL.createObjectURL(new Blob(['\ufeff' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' })),
+    a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 $('export').onclick = () => {
   const keys = [
       'x',
@@ -318,13 +326,9 @@ $('export').onclick = () => {
         .join(',')
     );
   }
-  const url = URL.createObjectURL(new Blob(['\ufeff' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' })),
-    a = document.createElement('a');
-  a.href = url;
-  a.download = def.id + '-data.csv';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadCSV(def.id + '-data.csv', rows);
 };
+labWire();
 setPlotVisible(false);
 const route = routeFromURL();
 selectExperiment(route.id, false, route.overrides);

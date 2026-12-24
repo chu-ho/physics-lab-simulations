@@ -150,6 +150,10 @@ async function main() {
     ['index.html', `location.pathname.endsWith('/library.html')`],
     ['library.html', `document.querySelectorAll('#cards > *').length === ${ids.length + 3}`],
     ['bungee.html', `location.pathname.endsWith('/mechanics.html') && def.id === 'bungee'`],
+    ...['', '&teacher=1'].map(q => [
+      'worksheet.html?experiment=ohm-multimeter' + q,
+      `document.querySelectorAll('#sheet table').length > 0`
+    ]),
     ...['projectile.html', 'staircase-projectile.html', 'inclined-projectile.html'].map(p => [
       p,
       canvasColors + ' >= 8'

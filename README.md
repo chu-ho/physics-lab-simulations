@@ -1,6 +1,6 @@
 # 物理互動實驗室 / 3D
 
-沿用深色控制面板、薄荷綠操作色與淺色 3D 場景，涵蓋高中與大一普通物理：187 個共用實驗加 3 個獨立拋體頁，共 190 個入口，範圍包括力學、熱學、波動與光學、電與磁、近代物理及天文。無外部網路依賴，直接以瀏覽器開啟即可使用。
+沿用深色控制面板、薄荷綠操作色與淺色 3D 場景，涵蓋高中與大一普通物理：189 個共用實驗加 3 個獨立拋體頁，共 192 個入口，範圍包括力學、熱學、波動與光學、電與磁、近代物理及天文。無外部網路依賴，直接以瀏覽器開啟即可使用。
 
 ## 開始使用
 
@@ -34,7 +34,7 @@
 
 執行 `node tests/verify-all.cjs`，不需安裝第三方套件，全套平行執行約 1–2 分鐘（只跑部分：`node tests/verify-all.cjs optical beats`）；最新數字看執行輸出，歷次結果記在 [docs/QA.md](docs/QA.md)：
 
-- 全部共用模型（目前 187 個）的參數組合，包括每個拉桿端點、同時極值與固定種子的混合設定。
+- 全部共用模型（目前 189 個）的參數組合，包括每個拉桿端點、同時極值與固定種子的混合設定。
 - 多數模型另有 `tests/verify-<id>.cjs` 獨立物理驗證；早期核心力學題的物理檢查集中在 `tests/verify-mechanics.cjs`。
 - 解析參考值、動量與能量守恆、摩擦臨界條件、F = ma、軌道能量與角動量、阻尼耗散、受迫振動功率及 RK4 收斂。
 - 新實驗的繪圖與播放、暫停、回放、參數更新、視角、追蹤、重設、說明與 CSV 操作流程；總覽搜尋、分類與本機連結。
@@ -51,7 +51,7 @@
 ## 檔案結構
 
 - library.html、assets/library.js：入口頁與可搜尋的實驗總覽；assets/atlas.*、course-route.js、star-map.js、learning-map.js：學習地圖（見架構文件）。
-- mechanics.html：187 個共用實驗的共用操作頁面，以 experiment 查詢參數切換。
+- mechanics.html：189 個共用實驗的共用操作頁面，以 experiment 查詢參數切換。
 - 根目錄的 `<id>.html`：轉址到 `mechanics.html?experiment=<id>` 的短入口，方便本機直接開啟。
 - mechanics-models.js：核心力學模型與 `Mechanics.register` 登錄機制；其餘模型在 `models/<id>.js`，共用核心為 `models/*-core.js`。
 - assets/scenes-<id>.js：各題的 3D 裝置繪圖；`tests/verify-<id>.cjs`：各題獨立物理驗證。

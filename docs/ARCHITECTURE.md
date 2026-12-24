@@ -38,6 +38,24 @@ library.html + assets/library.js
 
 `assets/mechanics-plots.js` 位於 app 之後、controls 之前載入，提供位置—能量多曲線與游標。一般時間圖仍由 app 繪製；額外圖表讀值透過 def.plotMetrics 擴充，不增加主畫面固定三項讀值的負擔。
 
+### 實驗數據模式
+
+`assets/mechanics-lab.js` 位於 app 之後。只有模型設定 `def.lab` 的實驗會出現側欄「實驗數據模式」，預設關閉；網址以 `lab=組別`（1–40）開啟，且不寫出待測量。目前用於 `microwave-bench` 與 `ohm-multimeter`。
+
+| `def.lab` 欄位        | 用途                                                                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hidden`              | 開啟後隱藏的參數 id；關閉時還原預設值                                                                                                           |
+| `unknown(group)`      | 依組別決定待測量，只能由 `group` 決定                                                                                                           |
+| `read(p, draw, bias)` | 回傳 `{ state, text, row, blocked }`：覆寫狀態、讀數文字、要記下的資料與不能記錄的原因。`draw(i)` 每筆重抽，`bias(name)` 同組固定，均為標準常態 |
+| `set(p)`              | 目前設定對應的資料表：`key, title, columns, x, y, results(fit), reference`，可加 `sort, average, hint, warn(rows)`                              |
+
+- `stateAt` 會套用 `labOverlay`，讀數列、場景與文字摘要因此使用同一個帶誤差的讀數。場景用 `labActive()` 判斷是否隱藏理論曲線與真值，用 `labBoard` 畫學生的數據點。
+- 模式開啟時不提供全程 CSV、推導與理論圖表；圖表面板改由 `drawLabPlot` 畫學生數據。
+- 資料表依實驗、組別與 `key` 分開，暫存在 `sessionStorage`。
+- 參數可設 `when(params)`，只在需要的模式顯示拉桿；值仍保留。
+
+`worksheet.html?experiment=<id>` 是學生學習單，加 `&teacher=1` 是教師指引。內容在 `assets/lab-sheets.js`，版面在 `assets/worksheet.js` 與 `assets/worksheet.css`，列印各為一頁 A4。新增 `def.lab` 時要同時新增學習單，由 `tests/verify-lab-mode.cjs` 檢查。
+
 ```text
 .workspace
   ├─ .simulation-column

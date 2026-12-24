@@ -1349,3 +1349,19 @@ function kitReserve(center, [r, y0, y1], aside = 0, below = 0) {
   if (aside) project(center.map((v, j) => v + right[j] * aside));
   if (below) project(center.map((v, j) => v - up[j] * below));
 }
+// 實驗數據模式的記錄板：只畫學生記下的點，不畫理論曲線（擬合直線在圖表面板）。
+function labBoard(corner, w, h) {
+  const set = def.lab.set(params),
+    points = labPoints(),
+    top = i => Math.max(...points.map(q => q[i]), 0) * 1.15 || 1;
+  kitGraph(corner, w, h, {
+    title: '你的數據',
+    x: [0, top(0)],
+    y: [0, top(1)],
+    curves: [],
+    dots: points.map(([x, y]) => ({ x, y })),
+    xLabel: set.x.unit || '',
+    yLabel: set.y.unit || '',
+    caption: points.length ? set.y.label + ' 對 ' + set.x.label : '按「記錄這一筆」，點會出現在這裡'
+  });
+}

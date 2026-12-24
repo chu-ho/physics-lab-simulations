@@ -474,6 +474,12 @@ function apparatus(s) {
     case 'internal-resistance':
       drawInternalResistance(s);
       break;
+    case 'ohm-multimeter':
+      drawOhmMultimeter(s);
+      break;
+    case 'microwave-bench':
+      drawMicrowaveBench(s);
+      break;
     case 'current-balance':
       drawCurrentBalance(s);
       break;

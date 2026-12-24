@@ -232,6 +232,21 @@ const ParamLevels = {
   fresnel: { n1: 1, n2: 1, angle: 1, polarization: 1, mix: 2, reflection: 2, transmission: 2, compare: 2 },
   'half-lens': { cover: 1, shape: 1, screen: 1, rays: 1, f: 2, ratio: 2, screenRatio: 2 },
   'optical-grating': { density: 1, lambda: 1, rotation: 1, mode: 1, colors: 2, N: 2, probe: 2, wavefront: 2 },
+  'microwave-bench': {
+    mode: 1,
+    grids: 1,
+    g1: 1,
+    g2: 1,
+    inc: 1,
+    arm: 1,
+    apex: 1,
+    dev: 1,
+    probe: 1,
+    f: 2,
+    n: 2,
+    rx: 2
+  },
+  'ohm-multimeter': { part: 1, slide: 1, cells: 1, rm: 1, conn: 1, vrange: 2, arange: 2, circuit: 2 },
   'internal-resistance': { emf: 1, r: 1, rmax: 1, n: 1, conn: 2, rv: 2, ra: 2 }
 };
 const PARAM_LEVEL_NAMES = ['入門', '探究', '進階'];

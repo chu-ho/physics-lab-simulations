@@ -12,6 +12,8 @@ const LibraryHighlights = {
     { id: 'two-charges', note: '電場、電力線與等位線' }
   ],
   recent: [
+    { id: 'microwave-bench', date: '2026-12-24', note: '新增，附學習單' },
+    { id: 'ohm-multimeter', date: '2026-12-24', note: '新增，附學習單' },
     { id: 'magnet-field-lines', date: '2026-12-01', note: '新增' },
     { id: 'ripple-tank', date: '2026-11-29', note: '新增' },
     { id: 'beats', date: '2026-11-29', note: '新增' },
@@ -21,9 +23,7 @@ const LibraryHighlights = {
     { id: 'kirchhoff-loops', date: '2026-11-29', note: '新增' },
     { id: 'joule-heating', date: '2026-11-29', note: '新增' },
     { id: 'meter-conversion', date: '2026-11-29', note: '新增' },
-    { id: 'internal-resistance', date: '2026-11-29', note: '新增' },
-    { id: 'vernier-micrometer', date: '2026-11-29', note: '新增' },
-    { id: 'ticker-tape', date: '2026-11-29', note: '新增' }
+    { id: 'internal-resistance', date: '2026-11-29', note: '新增' }
   ]
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = { LibraryHighlights };

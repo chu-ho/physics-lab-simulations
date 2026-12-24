@@ -1,0 +1,203 @@
+/* 學習單與教師指引：螢幕上是一張紙，列印時剛好一頁 A4 */
+@page {
+  size: A4;
+  margin: 10mm 12mm;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #e8ecea;
+  color: #1c2a30;
+  font:
+    10.5pt/1.55 'Noto Sans TC',
+    'Microsoft JhengHei',
+    'PingFang TC',
+    system-ui,
+    sans-serif;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 16px;
+  background: #14212a;
+}
+.toolbar :is(a, button, select) {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 14px;
+  border: 1px solid #39505a;
+  border-radius: 8px;
+  background: #22353f;
+  color: #ecf2f4;
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.toolbar #sheetPrint {
+  background: #8ee0c0;
+  color: #15392f;
+}
+.toolbar :focus-visible {
+  outline: 3px solid #ffb36b;
+  outline-offset: 2px;
+}
+#sheet {
+  max-width: 210mm;
+  margin: 16px auto;
+  padding: 10mm 12mm;
+  background: #fff;
+}
+h1 {
+  margin: 0 0 4px;
+  font-size: 16pt;
+  line-height: 1.35;
+}
+h2 {
+  margin: 9px 0 2px;
+  padding-bottom: 1px;
+  border-bottom: 1.2px solid #2f8a5f;
+  color: #1f6847;
+  font-size: 11.5pt;
+}
+p,
+ol,
+ul,
+dl {
+  margin: 2px 0;
+}
+ol,
+ul {
+  padding-left: 1.5em;
+}
+.who {
+  margin-bottom: 8px;
+}
+.question {
+  font-weight: 600;
+}
+.conclude li {
+  margin-bottom: 9px;
+}
+.data {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92mm;
+  gap: 6mm;
+  align-items: start;
+}
+table {
+  width: 100%;
+  margin: 3px 0 6px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 9pt;
+}
+caption {
+  text-align: left;
+  font-weight: 600;
+}
+th,
+td {
+  height: 8mm;
+  padding: 0 2px;
+  border: 1px solid #6b7c82;
+  text-align: center;
+  font-weight: 400;
+}
+tr > th:first-child {
+  width: 30%;
+  background: #eef4f1;
+}
+figure {
+  margin: 0;
+}
+figcaption {
+  font-size: 9pt;
+}
+svg {
+  display: block;
+  width: 100%;
+}
+.minor {
+  stroke: #cfdcd6;
+  stroke-width: 0.12;
+}
+.major {
+  stroke: #9db5aa;
+  stroke-width: 0.2;
+}
+.axis {
+  stroke: #1c2a30;
+  stroke-width: 0.5;
+}
+.teacher {
+  font-size: 9.5pt;
+  line-height: 1.5;
+}
+.teacher h2 {
+  margin-top: 6px;
+  font-size: 10.5pt;
+}
+.teacher th,
+.teacher td {
+  height: 5.5mm;
+  font-size: 8.5pt;
+}
+.teacher tr > th:first-child {
+  width: 15%;
+}
+.teacher li strong {
+  margin-right: 0.5em;
+}
+.flow {
+  display: grid;
+  grid-template-columns: 3.5em 1fr;
+}
+.flow dt {
+  font-weight: 600;
+}
+.flow dd {
+  margin: 0;
+}
+.credit {
+  margin-top: 6px;
+  color: #5a6a70;
+  font-size: 8pt;
+}
+@media (max-width: 700px) {
+  #sheet {
+    margin: 0;
+    padding: 16px;
+  }
+  .data {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .teacher table {
+    font-size: 7pt;
+  }
+}
+@media print {
+  body {
+    background: none;
+  }
+  .toolbar {
+    display: none;
+  }
+  #sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .data {
+    grid-template-columns: minmax(0, 1fr) 92mm;
+  }
+}

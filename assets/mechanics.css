@@ -491,3 +491,72 @@ header h1 {
     font-size: 17px;
   }
 }
+
+/* 實驗數據模式；手機版參數區是兩欄格線，這裡維持單欄 */
+.sidebar .lab-body {
+  display: block;
+}
+.lab-group input {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--control);
+  color: var(--ink);
+  font: inherit;
+}
+.lab-title {
+  display: block;
+  margin-bottom: 8px;
+  font-size: var(--fs-small);
+}
+.lab-wide {
+  width: 100%;
+}
+.lab-status:not(:empty) {
+  color: var(--orange);
+}
+.lab-scroll {
+  max-height: 240px;
+  overflow: auto;
+}
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+}
+.lab-table th,
+.lab-table td {
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.lab-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  color: var(--muted);
+  font-weight: 600;
+}
+.lab-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0;
+}
+.lab-actions button {
+  padding: 0 4px;
+  font-size: var(--fs-label);
+}
+.lab-lines {
+  white-space: pre-line;
+}
+.lab-links {
+  display: flex;
+  gap: 16px;
+}
+.lab-links a {
+  color: var(--mint);
+}

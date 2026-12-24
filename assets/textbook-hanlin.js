@@ -285,6 +285,8 @@
     'joule-heating': ['V1-5'],
     'meter-conversion': ['V1-3', 'V1-2'],
     'internal-resistance': ['V1-1', 'V1-2'],
+    'microwave-bench': ['IV3-5', 'III1-5', 'III3-1'],
+    'ohm-multimeter': ['V1-2', 'V1-3'],
     'vernier-micrometer': ['I1-1', 'I1-2'],
     'ticker-tape': ['I2-4', 'I2-3', 'I4-3'],
     'force-table': ['I3-1', 'I4-1', 'II2-1'],
