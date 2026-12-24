@@ -3,7 +3,7 @@
 // 檔案清單 = 核心依賴（docs/routes.json modelDependencies）＋ 被引用的其他模型 ＋ 模型檔 ＋ 場景檔（含場景間引用）。
 // 用法：node tools/build-catalog.cjs        重新產生
 //       node tools/build-catalog.cjs --check 確認 assets/catalog.js 與 HTML 的版本參數和目前檔案一致
-// 同時把 library.html、mechanics.html 引用的共用 js／css 蓋上內容雜湊 ?v=，不必手動改版本號。
+// 同時把 library.html、mechanics.html、worksheet.html 引用的共用 js／css 蓋上內容雜湊 ?v=，不必手動改版本號。
 //       node tools/build-catalog.cjs --report 列出每個實驗的檔案
 const fs = require('node:fs');
 const path = require('node:path');
@@ -16,7 +16,7 @@ const routes = JSON.parse(read('docs/routes.json'));
 const CORE = 'mechanics-models.js';
 // 不屬於單一實驗、由實驗頁固定載入的檔案
 const STATIC = ['mechanics-models.js', 'assets/catalog.js', 'assets/mechanics-audio.js', 'assets/textbook-hanlin.js',
-  'assets/derivations.js', 'assets/param-levels.js', 'assets/mechanics-app.js', 'assets/mechanics-plots.js', 'assets/renderer.js', 'assets/mechanics-scenes.js', 'assets/mechanics-annotations.js', 'assets/mechanics-measure.js', 'assets/experiment-loader.js', 'assets/mechanics-controls.js'];
+  'assets/derivations.js', 'assets/param-levels.js', 'assets/mechanics-app.js', 'assets/mechanics-lab.js', 'assets/mechanics-plots.js', 'assets/renderer.js', 'assets/mechanics-scenes.js', 'assets/mechanics-annotations.js', 'assets/mechanics-measure.js', 'assets/experiment-loader.js', 'assets/mechanics-controls.js'];
 // 只被特定實驗使用、但不是 scenes-*.js 的輔助檔
 const EXTRA = {'violin-fourier': ['assets/violin-import.js']};
 
@@ -138,7 +138,7 @@ if (process.argv.includes('--check')) {
   assert.equal(fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '', body, 'Run node tools/build-catalog.cjs');
 } else fs.writeFileSync(target, body);
 // 必須在 catalog.js 寫好之後，因為 catalog.js 本身也有版本參數。
-for (const page of ['library.html', 'mechanics.html']) {
+for (const page of ['library.html', 'mechanics.html', 'worksheet.html']) {
   const html = read(page);
   const stamped = html.replace(/\b(src|href)="((?:assets\/[\w.-]+|mechanics-models)\.(?:js|css))(?:\?v=[^"]*)?"/g,
     (match, attribute, file) => attribute + '="' + file + '?v=' + hash(file) + '"');

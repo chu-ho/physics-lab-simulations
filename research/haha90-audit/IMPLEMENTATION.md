@@ -6,7 +6,7 @@
 
 ## 現有檔案比對（2026-10-20）
 
-本地187個共用模型與3個獨立拋體頁面；數量依目前註冊模型產生。逐題功能對照、完成證據與未完成差異保存在各項existingComparison，不以相近題名當成已完成。
+本地189個共用模型與3個獨立拋體頁面；數量依目前註冊模型產生。逐題功能對照、完成證據與未完成差異保存在各項existingComparison，不以相近題名當成已完成。
 
 原站 116 題：**78 題核心已做出、15 題部分涵蓋、3 題僅相關模型、20 題未找到對應**。使用者新增 10 個方向另外計算，其中 10 個已有核心實作；其餘仍待製作。
 
@@ -149,7 +149,7 @@ core 表示核心題型已有實作，partial 表示部分功能，related 只�
 | user-moon-earth | 使用者新增 | 月地運動 | implemented | 核心已做出 | [月地運動與月相](../../moon-earth.html) | 月球公轉與同步自轉標記；月相、相位角及地球視角月相盤；傾角、交點與時間可調，區分恆星月與會合月 | 理想等速圓軌道，未含天秤動/地影/月面地形 |
 | user-sun-earth-moon | 使用者新增 | 日地月模型與日蝕月蝕 | implemented | 核心已做出 | [日地月：日蝕、月蝕與軌道交點](../../sun-earth-moon.html) | 日全蝕/日環蝕/月全蝕/錯過交點與自訂情境；可調月軌傾角/交點/相位/月地距離與觀察時間窗；本影、半影、偽本影與月相分開呈現，全景/地月近景 | 近軸中心截面相交教學判定，非地表可見地點/實際蝕日期/混合蝕預報；球面半影線性明暗示意 |
 
-## 目前專案全部 190 個實驗的反向索引
+## 目前專案全部 192 個實驗的反向索引
 
 | 本地實驗入口 | 程式來源 | 對應追蹤項目與涵蓋程度 |
 |---|---|---|
@@ -343,5 +343,7 @@ core 表示核心題型已有實作，partial 表示部分功能，related 只�
 | [拍頻：兩支音叉的疊加](../../beats.html) | [models/beats.js](../../models/beats.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
 | [Melde 弦振動：張力與駐波](../../melde-string.html) | [models/melde-string.js](../../models/melde-string.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
 | [兩音叉共鳴：能量經空氣交換](../../tuning-fork-resonance.html) | [models/tuning-fork-resonance.js](../../models/tuning-fork-resonance.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [微波實驗台：偏振、反射、折射與駐波](../../microwave-bench.html) | [models/microwave-bench.js](../../models/microwave-bench.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
+| [歐姆定律與三用電表](../../ohm-multimeter.html) | [models/ohm-multimeter.js](../../models/ohm-multimeter.js) | 目前清單無直接對應題目；保留為專案既有實驗 |
 
 機器可讀的需求、證據與下一步見 [implementation-plan.json](implementation-plan.json)。原站說明與截圖因授權未確認，不放在公開 repo。先更新 JSON 的 existingComparison 欄位，再執行 node tools/build-replication-tracker.cjs 產生本表。

@@ -123,7 +123,7 @@ const learningBranches = [
             '干涉與繞射',
             'double-slit aperture-pattern optical-grating diffraction-amplitudes thin-film newton-rings michelson'
           ],
-          ['偏振與色彩', 'fresnel rgb-lights optical-polarizers waveplate']
+          ['偏振與色彩', 'fresnel rgb-lights optical-polarizers waveplate microwave-bench']
         ]
       ]
     ]
@@ -174,7 +174,7 @@ const learningBranches = [
         [
           ['串並聯與 RC 暫態', 'circuit-rc wheatstone-bridge kirchhoff-loops meter-conversion'],
           ['交流與 RLC 共振', 'rlc-resonance'],
-          ['電動勢與電功率', 'emf-power joule-heating internal-resistance']
+          ['電動勢與電功率', 'ohm-multimeter emf-power joule-heating internal-resistance']
         ]
       ]
     ]
@@ -268,6 +268,8 @@ const aliases = {
   'kirchhoff-loops': '克希荷夫 Kirchhoff 節點定則 迴路定則 多迴路 網目分析 支路電流 電池充電 KCL KVL',
   'joule-heating': '焦耳定律 電流熱效應 量熱器 熱功當量 比熱 牛頓冷卻 I²R 電熱',
   'meter-conversion': '電表改裝 檢流計 分流電阻 倍增電阻 安培計 伏特計 量程 負載誤差 電表內阻 shunt multiplier',
+  'microwave-bench': '微波 金屬柵 偏振板 馬呂斯定律 反射定律 司乃耳 折射率 駐波 節點 波長 頻率 電磁波 橫波',
+  'ohm-multimeter': '歐姆定律 三用電表 安培計 伏特計 分壓 限流 可變電阻 小燈泡 非歐姆 I-V圖 內阻 短路 量程',
   'internal-resistance': '內電阻 電動勢 V-I圖 端電壓 最小平方法 線性擬合 電表接法 系統誤差 滑線變阻器',
   'vernier-micrometer': '游標尺 游標卡尺 螺旋測微器 分厘卡 千分尺 讀數 精度 零點誤差 有效數字 估讀 主尺 套筒 量具 測量',
   'ticker-tape': '打點計時器 紙帶 計數點 平均速度 瞬時速度 等加速度 v-t圖 x-t圖 逐差法 aT² 滑車 懸掛重物',
@@ -318,6 +320,7 @@ const experimentPrerequisites = {
   'kirchhoff-loops': [['emf-power', '先理解端電壓 V = ε − Ir 與電功率，再解多個電池的支路電流。']],
   'joule-heating': [['emf-power', '先理解電功率 P = I²R，再用量熱器量出電能轉成的熱。']],
   'meter-conversion': [['emf-power', '先理解串並聯電阻的分流與分壓，再改裝檢流計。']],
+  'microwave-bench': [['optical-polarizers', '先用偏振片讀懂馬呂斯定律，再用看得見條紋方向的金屬柵做同樣的實驗。']],
   'internal-resistance': [['emf-power', '先理解端電壓 V = ε − Ir，再由多組量測擬合出 ε 與 r。']],
   'vernier-micrometer': [['measurement-uncertainty', '先理解測量都有不確定度，再看儀器的最小刻度決定讀數精度。']],
   'ticker-tape': [['acceleration', '先理解等加速度直線運動的 x、v、a 關係，再從紙帶點距反推。']],
@@ -401,6 +404,18 @@ const learningActivities = {
     '改量程、負載電阻與分壓電阻並播放，電源電壓 8 秒內由 0 升到 ε。',
     '滿刻度時檢流計電流恰好是 I_g；看負載誤差—電阻圖。',
     '用伏特計測高電阻分壓時讀數明顯偏低，所以伏特計內阻要大。'
+  ],
+  'microwave-bench': [
+    '金屬條沿鉛直方向時，鉛直偏振的微波會通過還是被擋住？',
+    '把第一片設 90°，轉動第二片，看讀數怎麼隨夾角改變。',
+    '金屬條與電場平行時讀數為 0；兩片條互相平行時讀數為 100。',
+    '切到駐波模式，量出相鄰極小的間距，算波長與頻率；再開實驗數據模式自己量一次。'
+  ],
+  'ohm-multimeter': [
+    '電壓變成兩倍，定值電阻與小燈泡的電流都會變成兩倍嗎？',
+    '移動滑鍵，看兩個電表；再換成小燈泡。',
+    '定值電阻的 V ÷ I 幾乎不變；小燈泡越亮，V ÷ I 越大。',
+    '把伏特計內阻調到 1 kΩ，比較兩種正確接法的誤差；再開實驗數據模式量未知電阻。'
   ],
   'internal-resistance': [
     'V–I 圖的截距和斜率各代表什麼？',

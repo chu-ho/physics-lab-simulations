@@ -20,7 +20,9 @@ let W = 1,
 const experimentAudio = MechanicsAudio.create({ button: $('toggleSound'), status: $('soundStatus') });
 const camera = { yaw: -0.65, pitch: 0.48, zoom: 1, target: [0, 3, 0] };
 function stateAt(time) {
-  return simulation.inFrame ? simulation.inFrame(time, $('referenceFrame').value || 'ground') : simulation.sample(time);
+  return labOverlay(
+    simulation.inFrame ? simulation.inFrame(time, $('referenceFrame').value || 'ground') : simulation.sample(time)
+  );
 }
 // 圖表取樣與軌跡用的狀態：多粒子模型可提供 plotSample(t)，數值與 sample(t) 相同但不建立每顆粒子的資料。
 function plotState(time) {
@@ -229,6 +231,10 @@ function formatMetric(v, metric) {
   const { peak, count } = metricInfo.byKey.get(metric.key);
   return count && Number.isFinite(v) ? String(Math.round(v)) : format(v, peak);
 }
+// 實驗數據模式的讀數已照儀器刻度取整，直接用它的文字。
+function metricText(s, m) {
+  return labText(m.key) ?? formatMetric(s[m.key], m);
+}
 // 網址 #experiment=id&參數=值：可分享目前參數；只記錄與預設不同的參數。
 // 寫入一個參數並執行 setOnInput 連動（拉桿與場景拖曳共用）
 function assignParam(p, value) {
@@ -271,7 +277,8 @@ function applyDraggedParams(raw) {
 function shareURL() {
   const query = new URLSearchParams({ experiment: def.id }),
     base = Mechanics.defaults(def);
-  for (const p of def.params) if (params[p.id] !== base[p.id]) query.set(p.id, params[p.id]);
+  for (const p of def.params) if (params[p.id] !== base[p.id] && !labHides(p.id)) query.set(p.id, params[p.id]);
+  if (lab) query.set('lab', lab.group);
   return '#' + query.toString();
 }
 function syncURL() {
@@ -301,7 +308,9 @@ function paramBaseline(level) {
 }
 function hiddenChangedAt(level) {
   const baseline = paramBaseline(level);
-  return def.params.filter(p => paramLevelOf(def.id, p.id) > level && params[p.id] !== baseline[p.id]);
+  return def.params.filter(
+    p => paramLevelOf(def.id, p.id) > level && params[p.id] !== baseline[p.id] && !labHides(p.id)
+  );
 }
 function setupParamLevel() {
   // 分享網址或先前調整過的隱藏參數與該層應有值不同時，自動升到能看到它的層次（不記住）。
@@ -312,8 +321,11 @@ function applyParamLevel() {
   if (!def || !$('levelSwitch')) return;
   const available = paramLevelAvailable(),
     hiddenChanged = available ? hiddenChangedAt(paramLevel).length : 0;
+  // p.when(params)：只在某個模式用得到的拉桿，其他模式不顯示（值保留）。
   for (const p of def.params)
-    if ($('control-' + p.id)) $('control-' + p.id).hidden = available && paramLevelOf(def.id, p.id) > paramLevel;
+    if ($('control-' + p.id))
+      $('control-' + p.id).hidden =
+        (available && paramLevelOf(def.id, p.id) > paramLevel) || (!!p.when && !p.when(params)) || labHides(p.id);
   $('levelSwitch').hidden = !available;
   for (const level of [1, 2, 3]) {
     const button = $('level-' + level),
@@ -404,6 +416,7 @@ function selectExperiment(id, updateURL = true, overrides = {}) {
     const value = overrides[p.id] === '' ? NaN : +overrides[p.id];
     if (Number.isFinite(value)) params[p.id] = snapParam(p, value);
   }
+  labSelect(overrides.lab);
   if (def.initialView) Object.assign(camera, def.initialView);
   if (typeof annotationSelect === 'function') annotationSelect();
   if (typeof measureReset === 'function') measureReset();
@@ -670,6 +683,7 @@ function setup(fit, preserveAudio = false) {
     ' m。兩者採不同尺度。改參數後若裝置跑出畫面會自動重新取景；也可隨時按「完整取景」。';
   if (def.kind === 'orbit') $('scaleNote').textContent += ' 軌道模型合力按 1 kg 測試質點計。';
   if (simulation.scaleNote) $('scaleNote').textContent = simulation.scaleNote;
+  labRender();
   if (def.kind === 'bicycle')
     $('scaleNote').textContent +=
       ' 前後輪摩擦箭頭畫在觸地點，長度與大小成正比（本次最大摩擦力對應 0.75 m）；v 箭頭只比較快慢。';
@@ -885,6 +899,7 @@ function tightenFrame(bounds) {
 }
 function restoreDefaults() {
   params = Mechanics.defaults(def);
+  if (lab) labApplyUnknown();
   for (const p of def.params) $('param-' + p.id).value = params[p.id];
   setup(false);
   syncURL();
@@ -900,7 +915,7 @@ function updateUI() {
     ended = t >= simulation.duration;
   // 播放時間與物理時間不同的實驗（例如渦電流、量子井）主讀數顯示物理時間。
   $('time').textContent = format(Number.isFinite(s.physicalTime) ? s.physicalTime : t);
-  def.metrics.forEach((m, i) => ($('m' + i).textContent = formatMetric(s[m.key], m)));
+  def.metrics.forEach((m, i) => ($('m' + i).textContent = metricText(s, m)));
   updateEnergy(s);
   if (typeof measureUpdate === 'function' && (measureTool || stopwatch.on)) measureUpdate();
   $('timeline').value = simulation.duration ? (t / simulation.duration) * 1000 : 0;
@@ -935,7 +950,7 @@ function updateUI() {
 // 播放中不更新（狀態列已會報「實驗進行中」），避免螢幕閱讀器被數字洗版。
 let sceneSummaryTimer = null;
 function sceneSummaryText(s, ended) {
-  const parts = def.metrics.map(m => m.label + ' ' + formatMetric(s[m.key], m) + (m.unit ? ' ' + m.unit : ''));
+  const parts = def.metrics.map(m => m.label + ' ' + metricText(s, m) + (m.unit ? ' ' + m.unit : ''));
   if (energyInfo && $('energyToggle').checked) parts.push($('energyText').textContent);
   return (
     def.title +
@@ -992,6 +1007,10 @@ function drawPlot() {
   const g = c.getContext('2d');
   g.setTransform(d, 0, 0, d, 0, 0);
   g.clearRect(0, 0, w, h);
+  if (lab) {
+    drawLabPlot(g, w, h);
+    return;
+  }
   if (simulation.barPlot && $('plotMode').value === 'bars') {
     drawBarPlot(g, w, h, simulation.barPlot.data(stateAt(t), params));
     return;

@@ -2277,5 +2277,7 @@
     require('./models/beats.js');
     require('./models/melde-string.js');
     require('./models/tuning-fork-resonance.js');
+    require('./models/microwave-bench.js');
+    require('./models/ohm-multimeter.js');
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
