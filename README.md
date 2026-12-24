@@ -64,6 +64,7 @@
 - docs/EXPERIMENTS.md：全部實驗的文字索引與加入紀錄。
 - docs/QA.md：驗證範圍、證據與限制。
 - docs/DECISIONS.md：已定案的取捨與理由。
+- docs/HISTORY.md：目標、各階段經過、未定案事項與資料來源。
 
 ## 後續開發與上下文入口
 
@@ -80,6 +81,7 @@ node tools/context.cjs --task chart
 - [模型與驗證契約](docs/PHYSICS.md)：物理、事件、狀態及測試的要求。
 - [工作與交接流程](docs/WORKFLOWS.md)：新增題目、修正與長時間計畫的續作方式。
 - [決策紀錄](docs/DECISIONS.md)：為什麼這樣做、什麼情況才重新考慮。
+- [專案歷程](docs/HISTORY.md)：目標怎麼演變、每個階段做了什麼、還有什麼沒定案。
 - [長計畫索引](docs/plans/INDEX.md)：只載入目前相關的活動計畫。
 
 路由工具動態尋找行號，不自動讀入整份來源或執行模擬。修改文件、符號或入口後，以 `node tools/check-context.cjs` 檢查文件連結、模型與場景映射及 CLI 路由。

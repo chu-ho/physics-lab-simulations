@@ -70,6 +70,7 @@ node tools/context.cjs --task legacy-stairs
 
 ## 文件同步原則
 
+- 新的取捨改 DECISIONS；目標改變、階段完成或未定案事項有結果時，才更新 HISTORY。
 - 持續規則改 AGENTS；模型契約改 PHYSICS；任務路由改 routes.json；執行中狀態改對應計畫。
 - 不把同一份規格複製到每個文件，也不把臨時狀態寫成永久規則。
 - 檔名／符號／kind／入口或驗證依賴變動後，跑 `node tools/check-context.cjs`。
